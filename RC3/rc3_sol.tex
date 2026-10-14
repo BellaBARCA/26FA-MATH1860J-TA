@@ -1,0 +1,622 @@
+\documentclass[dvipsnames]{beamer}
+\usepackage[utf8]{inputenc}      % UTF-8编码支持
+\usepackage[T1]{fontenc}         % 字体编码
+\usepackage{amsmath,amssymb}  % 数学符号和环境（beamer自带proof/\qed，无需amsthm，避免冲突）
+\usepackage{graphicx}            % 图片插入
+\usepackage{xcolor}              % 颜色支持
+\usepackage{tikz}                % TikZ绘图
+\usepackage{framed}              % 框架环境
+\usepackage{tcolorbox}           % 彩色盒子（用于定理环境）
+\usepackage{verbatim}
+\usepackage{array}               % 表格高级功能
+\tcbuselibrary{skins, breakable, theorems}   % tcolorbox的定理/皮肤库（enhanced、drop shadow 需要 skins）
+\renewcommand{\familydefault}{\sfdefault}
+\usetheme{Madrid}
+\usecolortheme{dolphin}
+\makeatletter
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.37\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+      \usebeamerfont{author in head/foot}\insertshortauthor\expandafter\ifblank\expandafter{\beamer@shortinstitute}{}{~~(\insertshortinstitute)}
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.37\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+      \usebeamerfont{title in head/foot}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.26\paperwidth,ht=2.25ex,dp=1ex,center]{date in head/foot}%
+      \usebeamerfont{date in head/foot}\usebeamertemplate{page number in head/foot}\hspace*{2ex}%
+    \end{beamercolorbox}}%
+  \vskip0pt%
+}
+\makeatother
+\setbeamercolor{titlelike}{bg=Emerald!20, fg=JungleGreen!75!NavyBlue}
+\setbeamerfont{title}{series=\bfseries}
+%title page
+\setbeamercolor{subtitle}{fg=Emerald!70!white}
+\setbeamercolor{author}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{institute}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{date}{fg=Emerald!70!white}
+% footline
+\setbeamercolor{footline}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{author in head/foot}{bg=Emerald!10, fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{title in head/foot}{bg=Emerald!18, fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{page number in head/foot}{bg=Emerald!25, fg=JungleGreen!60!NavyBlue}
+\setbeamercolor{date in head/foot}{fg=Emerald, bg=Emerald!25}
+\setbeamercolor{navigation symbols}{fg=NavyBlue!50}
+% table of contents / items
+\setbeamercolor{structure}{fg=JungleGreen!80!NavyBlue}
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamercolor{section in toc}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{section number projected}{bg=BlueGreen, fg=NavyBlue}
+\setbeamercolor{item projected}{bg=BlueGreen, fg=NavyBlue}
+\setbeamercolor{item}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{subitem}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{subsubitem}{fg=JungleGreen!80!NavyBlue}
+\AtBeginDocument{
+  \color{JungleGreen!80!NavyBlue}
+}
+
+% Theorem-like environments not predefined by beamer
+\theoremstyle{plain}
+\newtheorem{proposition}[theorem]{\translate{Proposition}}
+\theoremstyle{definition}
+\newtheorem{exercise}[theorem]{\translate{Exercise}}
+\newtheorem{remark}[theorem]{\translate{Remark}}
+
+\title{MATH1860J Recitation Class 03}
+\subtitle{Exercise Solutions}
+\author{Shuhan Yu}
+\institute{SJTU Global College}
+\date{Fall Term 2026}
+
+\begin{document}
+
+\AtBeginSection[]
+{
+  {
+    \setbeamercolor{background canvas}{bg=Aquamarine!75}
+    \setbeamercolor{normal text}{fg=white}
+    \setbeamercolor{frametitle}{fg=white}
+
+    \begin{frame}[plain]
+      \vfill
+      {\bfseries\Large\color{white!60}
+        \thesection.~\insertsection
+
+        \vspace{0.3em}
+        \noindent
+        \textcolor{white}{\rule{0.58\paperwidth}{1pt}}%
+        \textcolor{white!45}{\rule{0.27\paperwidth}{1pt}}
+      }
+      \vfill
+    \end{frame}
+  }
+}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Solution to Exercise 01}
+\begin{proof}
+For $1\le j\le n$,
+\[
+ \frac1{\sqrt{n^2+n}}
+ \le \frac1{\sqrt{n^2+j}}
+ \le \frac1{\sqrt{n^2+1}}.
+\]
+Summing these $n$ inequalities gives
+\[
+ \frac{n}{\sqrt{n^2+n}}
+ \le s_n \le \frac{n}{\sqrt{n^2+1}},
+\]
+that is,
+\[
+ \underbrace{\frac1{\sqrt{1+1/n}}}_{\longrightarrow1}
+ \le s_n \le
+ \underbrace{\frac1{\sqrt{1+1/n^2}}}_{\longrightarrow1}.
+\]
+By the squeeze theorem,
+$\displaystyle\boxed{\lim_{n\to\infty}s_n=1}$.
+\end{proof}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 02 (1/4)}
+We prove the result in several steps.
+
+\medskip
+\noindent\textbf{Step 1: The sequence \((a_n)\) is nondecreasing and bounded above.}
+
+From the nesting condition
+\[
+[a_{n+1},b_{n+1}]\subseteq [a_n,b_n],
+\]
+we have, in particular,
+\[
+a_n\le a_{n+1}
+\qquad\text{and}\qquad
+b_{n+1}\le b_n
+\]
+for every \(n\). Hence \((a_n)\) is nondecreasing and \((b_n)\) is nonincreasing.
+
+Also, since \(a_n\le b_n\) for all \(n\), and \((b_n)\) is nonincreasing, we get
+\[
+a_n\le b_n\le b_1
+\]
+for all \(n\). Thus \((a_n)\) is nondecreasing and bounded above by \(b_1\). Therefore \((a_n)\) converges. Let
+\[
+c:=\lim_{n\to\infty}a_n.
+\]
+\end{frame}
+\begin{frame}{Solution to Exercise 02 (2/4)}
+\noindent\textbf{Step 2: The sequence \((b_n)\) converges to the same limit.}
+
+Since \((b_n)\) is nonincreasing and \(b_n\ge a_n\ge a_1\) for all \(n\), the sequence \((b_n)\) is nonincreasing and bounded below by \(a_1\). Hence \((b_n)\) converges. Let
+\[
+d:=\lim_{n\to\infty}b_n.
+\]
+Using the assumption
+\[
+\lim_{n\to\infty}(b_n-a_n)=0,
+\]
+and the limit laws,
+\[
+0=\lim_{n\to\infty}(b_n-a_n)
+=\lim_{n\to\infty}b_n-\lim_{n\to\infty}a_n
+=d-c.
+\]
+Thus \(d=c\). Therefore
+\[
+\lim_{n\to\infty}a_n=\lim_{n\to\infty}b_n=c.
+\]
+\end{frame}
+\begin{frame}{Solution to Exercise 02 (3/4)}
+\noindent\textbf{Step 3: The number \(c\) belongs to every interval.}
+
+Since \((a_n)\) is nondecreasing and converges to \(c\), we have
+\[
+a_n\le c
+\qquad\text{for all }n.
+\]
+Since \((b_n)\) is nonincreasing and converges to \(c\), we have
+\[
+c\le b_n
+\qquad\text{for all }n.
+\]
+Therefore
+\[
+a_n\le c\le b_n
+\qquad\text{for all }n,
+\]
+so
+\[
+c\in [a_n,b_n]
+\qquad\text{for all }n.
+\]
+
+\end{frame}
+\begin{frame}{Solution to Exercise 02 (4/4)}
+\noindent\textbf{Step 4: Uniqueness of \(c\).}
+
+Suppose there is another real number \(c'\) such that
+\[
+c'\in [a_n,b_n]
+\qquad\text{for all }n.
+\]
+Then
+\[
+a_n\le c'\le b_n
+\qquad\text{for all }n.
+\]
+Letting \(n\to\infty\), and using
+\[
+\lim_{n\to\infty}a_n=\lim_{n\to\infty}b_n=c,
+\]
+we obtain
+\[
+c\le c'\le c.
+\]
+Hence \(c'=c\). Therefore the real number \(c\) is unique.
+
+\medskip
+Combining Steps 1--4, there exists a unique real number \(c\) such that
+\[
+\lim_{n\to\infty}a_n=\lim_{n\to\infty}b_n=c.
+\]
+\end{frame}
+
+\begin{frame}{Solution to Exercise 03 (1/2)}
+\footnotesize
+\begin{proof}
+Let $a_n\to a$. We want to prove
+$\displaystyle c_n=\frac1n\sum_{j=1}^n a_j\to a$.
+Fix any $\varepsilon>0$. Convergence gives an integer $N\ge1$
+such that $|a_j-a|<\varepsilon/2$ for every $j>N$.
+Define the \emph{fixed} finite constant
+$C:=\sum_{j=1}^N|a_j-a|\ge0$.
+For $n>N$, split the sum into the first $N$ terms and the tail:
+\[
+ \begin{aligned}
+ |c_n-a|
+ &\le\frac1n\sum_{j=1}^n|a_j-a|\\
+ &=\frac{C}{n}+\frac1n\sum_{j=N+1}^n|a_j-a|\\
+ &<\frac{C}{n}+\frac{n-N}{n}\frac{\varepsilon}{2}
+ \le\frac{C}{n}+\frac\varepsilon2.
+ \end{aligned}
+\]
+\end{proof}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 03 (2/2)}
+\begin{proof}[Proof (continued)]
+The constant $C$ depends on $\varepsilon$ and the finitely many
+initial terms, but \textbf{not} on $n$.
+Choose $N'\ge N$ large enough that
+\[
+ n>N'\quad\Longrightarrow\quad
+ \frac{C}{n}<\frac{\varepsilon}{2}.
+\]
+Combining with the previous estimate, for every $n>N'$,
+\[
+ |c_n-a|<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}
+ =\varepsilon.
+\]
+Therefore $c_n\to a$.
+\end{proof}
+\begin{block}{Technique}
+After dividing by $n$, a \emph{fixed number} of exceptional early
+terms contributes $C/n\to0$.
+\end{block}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 04 (1/2)}
+\small
+\begin{proof}[Part (1): An alternating sequence]
+For $a_n=(-1)^n+1/n$, the even and odd subsequences satisfy
+\[
+ a_{2k}=1+\frac1{2k}\to1,\qquad
+ a_{2k-1}=-1+\frac1{2k-1}\to-1.
+\]
+Hence both $1$ and $-1$ are accumulation points.
+To exclude other points, any subsequence of $(a_n)$ contains
+infinitely many even indices or infinitely many odd indices.
+The corresponding subsubsequence tends to $1$ or $-1$.
+If the original subsequence converges, its limit must equal that value.
+Thus the accumulation-point set is
+\[
+ \boxed{\{-1,1\}}.
+\]
+\end{proof}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 04 (2/2)}
+\small
+\begin{proof}[Part (2): Sequence versus range set]
+By definition, $b_{2k}=1$ and $b_{2k-1}=1/k$. The even
+subsequence tends to $1$, while the odd subsequence tends to $0$:
+\[
+ b_{2k}\to1,\qquad b_{2k-1}\to0.
+\]
+No other subsequential limits are possible: a convergent
+subsequence has an infinite even-indexed or odd-indexed
+subsubsequence, whose limit is $1$ or $0$, respectively.
+Thus the \textbf{sequence} accumulation points are $\boxed{\{0,1\}}$.
+\medskip
+The \textbf{range set} is $\{1,1/2,1/3,\ldots\}$.
+Its only accumulation point is $\boxed{\{0\}}$:
+$1/k\to0$, but $1$ is isolated from all other distinct values.
+\end{proof}
+\end{frame}
+\begin{frame}{Solution to Exercise 05 - First Inequality}
+\[
+\underline{\lim}_{n\to\infty} x_n+\underline{\lim}_{n\to\infty} y_n
+\le \underline{\lim}_{n\to\infty}(x_n+y_n).
+\]
+
+For any \(n\ge 1\), we have
+\[
+\inf_{k\ge n} x_k \le x_m
+\quad\text{and}\quad
+\inf_{k\ge n} y_k \le y_m
+\qquad (m\ge n).
+\]
+Hence
+\[
+\inf_{k\ge n} x_k+\inf_{k\ge n} y_k
+\le x_m+y_m
+\qquad (m\ge n).
+\]
+Taking the infimum over \(m\ge n\), we get
+\[
+\inf_{k\ge n} x_k+\inf_{k\ge n} y_k
+\le \inf_{k\ge n}(x_k+y_k).
+\]
+Letting \(n\to\infty\),
+\[
+\underline{\lim}_{n\to\infty} x_n+\underline{\lim}_{n\to\infty} y_n
+\le \underline{\lim}_{n\to\infty}(x_n+y_n).
+\]
+\end{frame}
+\begin{frame}{Solution to Exercise 05 - Second Inequality}
+  \[
+\underline{\lim}_{n\to\infty}(x_n+y_n)
+\le \overline{\lim}_{n\to\infty} x_n+\underline{\lim}_{n\to\infty} y_n.
+\]
+
+For any \(m\ge n\),
+\[
+x_m+y_m \le \sup_{k\ge n} x_k + y_m.
+\]
+Taking the infimum over \(m\ge n\),
+\[
+\inf_{m\ge n}(x_m+y_m)
+\le \sup_{k\ge n} x_k + \inf_{m\ge n} y_m.
+\]
+Letting \(n\to\infty\),
+\[
+\underline{\lim}_{n\to\infty}(x_n+y_n)
+\le \overline{\lim}_{n\to\infty} x_n+\underline{\lim}_{n\to\infty} y_n.
+\]
+\end{frame}
+\begin{frame}{Solution to Exercise 05 - Third Inequality}
+  \[
+\overline{\lim}_{n\to\infty} x_n+\underline{\lim}_{n\to\infty} y_n
+\le \overline{\lim}_{n\to\infty}(x_n+y_n).
+\]
+
+For any \(m\ge n\),
+\[
+x_m+y_m \ge x_m+\inf_{k\ge n} y_k.
+\]
+Taking the supremum over \(m\ge n\),
+\[
+\sup_{m\ge n}(x_m+y_m)
+\ge \sup_{m\ge n} x_m+\inf_{k\ge n} y_k.
+\]
+Letting \(n\to\infty\),
+\[
+\overline{\lim}_{n\to\infty}(x_n+y_n)
+\ge \overline{\lim}_{n\to\infty} x_n+\underline{\lim}_{n\to\infty} y_n.
+\]
+This is the same as
+\[
+\overline{\lim}_{n\to\infty} x_n+\underline{\lim}_{n\to\infty} y_n
+\le \overline{\lim}_{n\to\infty}(x_n+y_n).
+\]
+\end{frame}
+\begin{frame}{Solution to Exercise 05 - Fourth Inequality}
+  \[
+\overline{\lim}_{n\to\infty}(x_n+y_n)
+\le \overline{\lim}_{n\to\infty} x_n+\overline{\lim}_{n\to\infty} y_n.
+\]
+
+For any \(m\ge n\),
+\[
+x_m+y_m \le \sup_{k\ge n} x_k+\sup_{k\ge n} y_k.
+\]
+Taking the supremum over \(m\ge n\),
+\[
+\sup_{m\ge n}(x_m+y_m)
+\le \sup_{k\ge n} x_k+\sup_{k\ge n} y_k.
+\]
+Letting \(n\to\infty\),
+\[
+\overline{\lim}_{n\to\infty}(x_n+y_n)
+\le \overline{\lim}_{n\to\infty} x_n+\overline{\lim}_{n\to\infty} y_n.
+\]
+\end{frame}
+\begin{frame}{Solution to Exercise 06 (1/2)}
+\begin{proof}[Part (1): Convergent $\Rightarrow$ Cauchy]
+Suppose $(a_n)$ converges to $a\in M$.
+Given $\varepsilon>0$, choose $N\in\mathbb N$ such that
+\[
+ \rho(a_n,a)<\frac\varepsilon2
+ \quad\text{for every }n>N.
+\]
+For any $m,n>N$, the triangle inequality yields
+\[
+ \begin{aligned}
+ \rho(a_m,a_n)
+ &\le\rho(a_m,a)+\rho(a,a_n)\\
+ &<\frac\varepsilon2+\frac\varepsilon2
+ =\varepsilon.
+ \end{aligned}
+\]
+This is exactly the Cauchy condition.
+\end{proof}
+\begin{alertblock}{Key move}
+Compare the two tail terms through the known limit $a$.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 06 (2/2)}
+\small
+\begin{proof}[Part (2): Cauchy $\Rightarrow$ bounded]
+Let $(a_n)$ be Cauchy. Apply the definition with $\varepsilon=1$.
+There is $N$ such that
+\[
+ \rho(a_m,a_n)<1\qquad(m,n>N).
+\]
+Choose $x=a_{N+1}$. Setting $m=N+1$ gives
+\[
+ \rho(a_n,x)<1\qquad(n>N).
+\]
+Only finitely many terms, $a_1,\ldots,a_N$, remain. Let
+\[
+ R:=1+\max\bigl\{1,\rho(a_1,x),\ldots,\rho(a_N,x)\bigr\}.
+\]
+Then $\rho(a_n,x)<R$ for \emph{every} $n$.
+Thus all terms lie in the metric ball $B_R(x)$,
+so $(a_n)$ is bounded.
+\end{proof}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 07 (1/2)}
+\small
+\begin{proof}
+Suppose for a contradiction that a Cauchy sequence $(a_n)$
+has two \emph{distinct} accumulation points $p$ and $q$.
+Set
+\[
+ d:=\rho(p,q)>0,\qquad\varepsilon:=\frac d3>0.
+\]
+Since $(a_n)$ is Cauchy, we can find $N$ such that
+\[
+ \rho(a_j,a_k)<\varepsilon\quad\text{for all }j,k>N.
+\]
+Because $p$ is an accumulation point of the \emph{sequence},
+some terms arbitrarily far along lie within $\varepsilon$ of $p$.
+Hence there is $j>N$ with $\rho(a_j,p)<\varepsilon$.
+Similarly, there is $k>N$ with
+$\rho(a_k,q)<\varepsilon$.
+\end{proof}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 07 (2/2)}
+\small
+\begin{proof}[Proof (continued)]
+Using the triangle inequality along the chain
+$p\to a_j\to a_k\to q$,
+\[
+ \begin{aligned}
+ \rho(p,q)
+ &\le\rho(p,a_j)+\rho(a_j,a_k)+\rho(a_k,q)\\
+ &<\varepsilon+\varepsilon+\varepsilon
+ =3\varepsilon\\
+ &=\rho(p,q).
+ \end{aligned}
+\]
+This is impossible. Therefore $(a_n)$ cannot have two distinct
+accumulation points.
+\[
+ \boxed{\text{A Cauchy sequence has at most one accumulation point.}}
+\]
+\end{proof}
+\begin{block}{Remark}
+A Cauchy sequence in an incomplete space may have \emph{no}
+accumulation point in that space.
+\end{block}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 08 (1/2)}
+\small
+\begin{proof}[Part (1): Three real sequences]
+\begin{enumerate}
+ \item $a_n=(-1)^n$ is \textbf{not Cauchy}.
+ For any $N$, choose an even $m>N$ and an odd $n>N$.
+ Then $|a_m-a_n|=2$, which violates the Cauchy condition
+ (take $\varepsilon=1$).
+ \medskip
+ \item $b_n=1/n$ is \textbf{Cauchy} because $b_n\to0$
+ and every convergent real sequence is Cauchy.
+ \medskip
+ \item $c_n=\sum_{j=1}^n2^{-j}=1-2^{-n}$ is
+ \textbf{Cauchy} because $c_n\to1$.
+\end{enumerate}
+\end{proof}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 08 (2/2)}
+\begin{proof}[Part (2): A non-complete metric space]
+The sequence $a_n=1/n$ lies entirely in $(0,1]$.
+It is Cauchy in the induced metric since it converges
+to $0$ in $\mathbb R$ (or directly by the Cauchy definition).
+However, it has \textbf{no limit in $(0,1]$}.
+Indeed, if $a_n\to L$ for some $L\in(0,1]$, then the same
+sequence in $\mathbb R$ would have limits $L$ and $0$, contradicting
+uniqueness of limits.
+Consequently,
+\[
+ \boxed{((0,1],|\cdot|)\text{ is not complete.}}
+\]
+\end{proof}
+\begin{block}{Remark}
+Completeness depends on both the points in the space and
+its distance function.
+\end{block}
+\end{frame}
+\begin{comment}
+\begin{frame}{Solution to Exercise 09 (1/2)}
+\small
+\begin{proof}[Part (1): Non-existence of a limit]
+Set $f(x)=\sin(1/x)$ for $x\ne0$. Take
+\[
+ x_n=\frac1{2\pi n},\qquad
+ y_n=\frac1{2\pi n+\pi/2}\qquad(n\ge1).
+\]
+Both $x_n$ and $y_n$ are nonzero and tend to $0$, but
+\[
+ f(x_n)=\sin(2\pi n)=0,
+ \qquad f(y_n)=\sin(2\pi n+\pi/2)=1.
+\]
+Thus the two sequences of function values have different limits.
+By the sequential criterion,
+\[
+ \boxed{\lim_{x\to0}\sin(1/x)\text{ does not exist.}}
+\]
+\end{proof}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 09 (2/2)}
+\small
+\begin{proof}[Part (2): Existence of a limit]
+Let $f(x)=x^2+5$. Take an \emph{arbitrary} sequence
+$(x_n)$ with $x_n\ne3$ and $x_n\to3$.
+By the algebra of sequence limits,
+\[
+ f(x_n)=x_n^2+5\longrightarrow3^2+5=14.
+\]
+Since the argument works for \emph{every} sequence approaching $3$
+through other domain points, the sequential criterion gives
+\[
+ \boxed{\lim_{x\to3}(x^2+5)=14.}
+\]
+\end{proof}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 10 (1/2)}
+\small
+\begin{proof}
+Let $f(x)=1/(3-x)$ and
+$\alpha=(3-\sqrt5)/2$. Note that $0<\alpha<1$ and
+$f(\alpha)=\alpha$.
+\textbf{Step 1: Invariant interval and well-definedness.}
+We prove by induction that $\alpha\le a_n\le2$.
+It holds for $a_1=2$. If $a_n\in[\alpha,2]$, then
+$3-a_n\ge1>0$, so $a_{n+1}$ is well-defined.
+As $f$ is increasing on $[\alpha,2]$,
+\[
+ \alpha=f(\alpha)\le a_{n+1}=f(a_n)
+ \le f(2)=1\le2.
+\]
+Thus the interval is invariant for the recurrence.
+\end{proof}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 10 (2/2)}
+\small
+\begin{proof}[Proof (continued)]
+\textbf{Step 2: Monotonicity.}
+Because $a_2=1<2=a_1$ and $f$ is increasing on
+$[\alpha,2]$, induction gives
+\[
+ a_{n+1}\le a_n\qquad\text{for all }n\ge1.
+\]
+\textbf{Step 3: Convergence and limit.}
+The sequence is decreasing and bounded below by $\alpha$,
+so $a_n\to L\in[\alpha,2]$.
+Passing to the limit in the recurrence (note $3-L\ge1$) gives
+\[
+ L=\frac1{3-L}
+ \iff L^2-3L+1=0
+ \iff L=\frac{3\pm\sqrt5}{2}.
+\]
+The larger root is greater than $2$; only $\alpha$ is in
+$[\alpha,2]$. Therefore
+\[
+ \boxed{\displaystyle\lim_{n\to\infty}a_n=\frac{3-\sqrt5}{2}.}
+\]
+\end{proof}
+\end{frame}
+\end{comment}
+\end{document}

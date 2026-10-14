@@ -1,0 +1,835 @@
+\documentclass[dvipsnames]{beamer}
+\usepackage[utf8]{inputenc}      % UTF-8编码支持
+\usepackage[T1]{fontenc}         % 字体编码
+\usepackage{amsmath,amssymb}  % 数学符号和环境（beamer自带proof/\qed，无需amsthm，避免冲突）
+\usepackage{graphicx}            % 图片插入
+\usepackage{xcolor}              % 颜色支持
+\usepackage{tikz}                % TikZ绘图
+\usepackage{framed}              % 框架环境
+\usepackage{tcolorbox}           % 彩色盒子（用于定理环境）
+\usepackage{verbatim}
+\usepackage{array}               % 表格高级功能
+\tcbuselibrary{skins, breakable, theorems}   % tcolorbox的定理/皮肤库（enhanced、drop shadow 需要 skins）
+\renewcommand{\familydefault}{\sfdefault}
+\usetheme{Madrid}
+\usecolortheme{dolphin}
+\makeatletter
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.37\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+      \usebeamerfont{author in head/foot}\insertshortauthor\expandafter\ifblank\expandafter{\beamer@shortinstitute}{}{~~(\insertshortinstitute)}
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.37\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+      \usebeamerfont{title in head/foot}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.26\paperwidth,ht=2.25ex,dp=1ex,center]{date in head/foot}%
+      \usebeamerfont{date in head/foot}\usebeamertemplate{page number in head/foot}\hspace*{2ex}%
+    \end{beamercolorbox}}%
+  \vskip0pt%
+}
+\makeatother
+\setbeamercolor{titlelike}{bg=Emerald!20, fg=JungleGreen!75!NavyBlue}
+\setbeamerfont{title}{series=\bfseries}
+%title page
+\setbeamercolor{subtitle}{fg=Emerald!70!white}
+\setbeamercolor{author}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{institute}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{date}{fg=Emerald!70!white}
+% footline
+\setbeamercolor{footline}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{author in head/foot}{bg=Emerald!10, fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{title in head/foot}{bg=Emerald!18, fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{page number in head/foot}{bg=Emerald!25, fg=JungleGreen!60!NavyBlue}
+\setbeamercolor{date in head/foot}{fg=Emerald, bg=Emerald!25}
+\setbeamercolor{navigation symbols}{fg=NavyBlue!50}
+% table of contents / items
+\setbeamercolor{structure}{fg=JungleGreen!80!NavyBlue}
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamercolor{section in toc}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{section number projected}{bg=BlueGreen, fg=NavyBlue}
+\setbeamercolor{item projected}{bg=BlueGreen, fg=NavyBlue}
+\setbeamercolor{item}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{subitem}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{subsubitem}{fg=JungleGreen!80!NavyBlue}
+\AtBeginDocument{
+  \color{JungleGreen!80!NavyBlue}
+}
+
+% Theorem-like environments not predefined by beamer
+\theoremstyle{plain}
+\newtheorem{proposition}[theorem]{\translate{Proposition}}
+\theoremstyle{definition}
+\newtheorem{exercise}[theorem]{\translate{Exercise}}
+\newtheorem{remark}[theorem]{\translate{Remark}}
+
+\title{MATH1860J Recitation Class 03}
+\subtitle{Sequences and Functions: Chapters 8-10}
+\author{Shuhan Yu}
+\institute{SJTU Global College}
+\date{Fall Term 2026}
+
+\begin{document}
+
+\AtBeginSection[]
+{
+  {
+    \setbeamercolor{background canvas}{bg=Aquamarine!75}
+    \setbeamercolor{normal text}{fg=white}
+    \setbeamercolor{frametitle}{fg=white}
+
+    \begin{frame}[plain]
+      \vfill
+      {\bfseries\Large\color{white!60}
+        \thesection.~\insertsection
+
+        \vspace{0.3em}
+        \noindent
+        \textcolor{white}{\rule{0.58\paperwidth}{1pt}}%
+        \textcolor{white!45}{\rule{0.27\paperwidth}{1pt}}
+      }
+      \vfill
+    \end{frame}
+  }
+}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+    \tableofcontents
+\end{frame}
+
+\section{Recap on RC2}
+\begin{frame}{Overview for RC2}
+\begin{itemize}
+  \item Complex Numbers
+  \item Functions and Maps
+  \item Basic Properties of Sequences 
+  \item Calculating the Limit of a Sequence
+  \item Lemmas on Accumulation Points, Subsequences, Convergence, Boundedness and Monotonicity
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Important Definitions - Example}
+Let
+\[
+A=\{x\in\mathbb Q:0\le x\le \sqrt2\}.
+\]
+Then \(A=[0,\sqrt2]\cap\mathbb Q\). Note that \(\sqrt2\notin A\), but \(0\in A\).
+
+Let
+\[
+a_n=1-\frac1n \qquad (n\in\mathbb N).
+\]
+Then \((a_n)\) is increasing, bounded above by \(1\), and converges to \(1\).
+\end{frame} 
+
+\begin{frame}
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.2cm}|}
+\hline
+\textbf{Name} & \textbf{Definition} & \textbf{Remarks / Example} \\
+\hline
+
+Upper bound (set) &
+\(M\) is an upper bound of \(A\) if \(\forall a\in A,\ a\le M\). &
+Every \(M\ge \sqrt{2}\) is an upper bound of \(A\). \\
+\hline
+
+Lower bound (set) &
+\(m\) is a lower bound of \(A\) if \(\forall a\in A,\ a\ge m\). &
+Every \(m\le 0\) is a lower bound of \(A\). \\
+\hline
+
+Supremum (set) &
+The least upper bound of \(A\). &
+\(\sup A=\sqrt{2}\), but \(\sqrt{2}\notin A\). \\
+\hline
+
+Infimum (set) &
+The greatest lower bound of \(A\). &
+\(\inf A=0\), and \(0\in A\). \\
+\hline
+
+Maximum (set) &
+An element \(M\in A\) such that \(\forall a\in A,\ a\le M\). &
+\(A\) has no maximum, because \(\sqrt{2}\notin A\). \\
+\hline
+
+Minimum (set) &
+An element \(m\in A\) such that \(\forall a\in A,\ a\ge m\). &
+\(\min A=0\). \\
+\hline
+\end{tabular}
+\end{frame}
+\begin{frame}
+  \small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.2cm}|}
+\hline
+\textbf{Name} & \textbf{Definition} & \textbf{Remarks / Example} \\
+\hline
+Limit point (set) &
+\(x\) is a limit point of \(A\) if every neighborhood of \(x\) contains infinitely many points of \(A\). &
+The set of limit points of \(A\) is \([0,\sqrt{2}]\). \\
+\hline
+
+Derived set (set) &
+The set of all limit points of \(A\). &
+\(A'=[0,\sqrt{2}]\). \\
+\hline
+
+Isolated point (set) &
+\(x\in A\) is isolated if there exists a neighborhood of \(x\) containing no other point of \(A\). &
+\(A\) has no isolated points. \\
+\hline
+
+Bounded above (set) &
+\(A\) is bounded above if it has at least one upper bound. &
+\(A\) is bounded above; e.g. \(\sqrt{2}\) is an upper bound. \\
+\hline
+
+Bounded below (set) &
+\(A\) is bounded below if it has at least one lower bound. &
+\(A\) is bounded below; e.g. \(0\) is a lower bound. \\
+\hline
+\end{tabular}
+\end{frame}
+
+\begin{frame}
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.2cm}|}
+\hline
+\textbf{Name} & \textbf{Definition} & \textbf{Remarks / Example} \\
+\hline
+
+Almost upper bound (set) &
+\(x\) is an almost upper bound of \(A\) if only finitely many \(y\in A\) satisfy \(y\ge x\). &
+The almost upper bounds of \(A\) are \([\sqrt{2},\infty)\). \\
+\hline
+
+Almost lower bound (set) &
+\(x\) is an almost lower bound of \(A\) if only finitely many \(y\in A\) satisfy \(y\le x\). &
+The almost lower bounds of \(A\) are \((-\infty,0]\). \\
+\hline
+
+Limit (sequence) &
+\(L=\lim_{n\to\infty}a_n\) if \(\forall \varepsilon>0\) \(\exists N\) s.t. \(n\ge N\Rightarrow |a_n-L|<\varepsilon\). &
+\(\displaystyle \lim_{n\to\infty}\left(1-\frac{1}{n}\right)=1\). \\
+\hline
+\end{tabular}
+\end{frame}
+\begin{frame}
+  \small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.2cm}|}
+\hline
+\textbf{Name} & \textbf{Definition} & \textbf{Remarks / Example} \\
+\hline
+Convergent (sequence) &
+A sequence is convergent if it has a finite limit. &
+\(a_n=1-\frac{1}{n}\) is convergent, with limit \(1\). \\
+\hline
+
+Divergent (sequence) &
+A sequence is divergent if it does not converge. &
+\(b_n=(-1)^n\) is divergent. \\
+\hline
+
+Bounded (sequence) &
+\((a_n)\) is bounded if \(\exists M>0\) s.t. \(|a_n|\le M\) for all \(n\). &
+\(a_n=1-\frac{1}{n}\) is bounded, since \(0\le a_n<1\). \\
+\hline
+
+Monotonic (sequence) &
+\((a_n)\) is monotonic if it is either nondecreasing or nonincreasing. &
+\(a_n=1-\frac{1}{n}\) is increasing. \\
+\hline
+
+Subsequence (sequence) &
+A sequence \((a_{n_k})\) where \(n_1<n_2<\cdots\). &
+\(a_{2n}=1-\frac{1}{2n}\) is a subsequence of \((a_n)\). \\
+\hline
+\end{tabular}
+\end{frame}
+
+\begin{frame}
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.2cm}|}
+\hline
+\textbf{Name} & \textbf{Definition} & \textbf{Remarks / Example} \\
+\hline
+
+Limit superior (sequence) &
+\(\displaystyle \limsup_{n\to\infty}a_n=\overline{\lim}_{n\to\infty}a_n=\lim_{n\to\infty}\left(\sup_{k\ge n}a_k\right)\). &
+\(\displaystyle \limsup_{n\to\infty}\left(1-\frac{1}{n}\right)=1\). \\
+\hline
+
+Limit inferior (sequence) &
+\(\displaystyle \liminf_{n\to\infty}a_n=\underline{\lim}_{n\to\infty}a_n=\lim_{n\to\infty}\left(\inf_{k\ge n}a_k\right)\). &
+\(\displaystyle \liminf_{n\to\infty}\left(1-\frac{1}{n}\right)=1\). \\
+\hline
+
+Upper limit (sequence) &
+Alternative name for limit superior, \(\overline{\lim}\). &
+Same as \(\limsup\). \\
+\hline
+
+Lower limit (sequence) &
+Alternative name for limit inferior, \(\underline{\lim}\). &
+Same as \(\liminf\). \\
+\hline
+
+Limit superior (set sequence) &
+\(\displaystyle \limsup_{n\to\infty}A_n=\bigcap_{n=1}^\infty\bigcup_{k=n}^\infty A_k\). &
+Points that belong to infinitely many \(A_n\). \\
+\hline
+
+Limit inferior (set sequence) &
+\(\displaystyle \liminf_{n\to\infty}A_n=\bigcup_{n=1}^\infty\bigcap_{k=n}^\infty A_k\). &
+Points that belong to all but finitely many \(A_n\). \\
+\hline
+\end{tabular}
+\end{frame}
+\begin{frame}
+  \small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.2cm}|}
+\hline
+\textbf{Name} & \textbf{Definition} & \textbf{Remarks / Example} \\
+\hline
+Cluster point (sequence) &
+\(x\) is a cluster point of \((a_n)\) if some subsequence converges to \(x\). &
+\(1\) is a cluster point of \(a_n=1-\frac{1}{n}\). \\
+\hline
+
+\(\limsup\) and \(\liminf\) relation (sequence) &
+For any sequence, \(\liminf a_n\le \limsup a_n\). &
+Equality holds iff the sequence converges. \\
+\hline
+
+Cauchy (sequence) &
+\((a_n)\) is Cauchy if \(\forall \varepsilon>0\) \(\exists N\) s.t. \(m,n\ge N\Rightarrow |a_m-a_n|<\varepsilon\). &
+\(a_n=1-\frac{1}{n}\) is Cauchy because it converges. \\
+\hline
+
+Complete (metric space) &
+A metric space is complete if every Cauchy sequence converges. &
+\(\mathbb{R}\) is complete; \(\mathbb{Q}\) is not. \\
+\hline
+
+Compactness (set) &
+\(K\) is sequentially compact if every sequence in \(K\) has a convergent subsequence with limit in \(K\). &
+\([0,1]\) is compact; \(A\) is not. \\
+\hline
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Example: Set \(A\) and Sequence \(a_n\)}
+For
+\[
+A=\{x\in\mathbb Q:0\le x\le \sqrt2\},
+\]
+we have:
+\[
+\begin{aligned}
+\text{Upper bounds} &: [\sqrt2,\infty),\\
+\text{Lower bounds} &: (-\infty,0],\\
+\sup A &= \sqrt2 \notin A,\\
+\inf A &= 0 \in A,\\
+\max A &= \text{does not exist},\\
+\min A &= 0,\\
+A' &= [0,\sqrt2],\\
+\text{Almost upper bounds} &: [\sqrt2,\infty),\\
+\text{Almost lower bounds} &: (-\infty,0].
+\end{aligned}
+\]
+\end{frame}
+\begin{frame}
+For
+\[
+a_n=1-\frac1n,
+\]
+we have:
+\[
+\begin{aligned}
+\lim_{n\to\infty}a_n &= 1,\\
+\limsup_{n\to\infty}a_n &= 1,\\
+\liminf_{n\to\infty}a_n &= 1,\\
+\text{The sequence is} &\text{ increasing, bounded, and Cauchy.}
+\end{aligned}
+\]
+\end{frame}
+\section{Sequence Limit Techniques}
+\begin{frame}{Important Lemmas}
+  \begin{enumerate}
+    \item (2.2.24) Every monotonic and bounded sequence \((a_n)\) converges to its supremum or infimum.
+    \item (2.2.30) Let \((a_n)\) be a convergent sequence with \(\lim a_n = a\). Then any subsequence of \((a_n)\) is convergent with the same limit.
+    \item (2.2.31) Every real sequence has a monotonic subsequence.
+    \item (2.2.33) If a sequence converges, then the limit is the only accumulation point.
+    \item (2.2.35) A number \(a\) is an accumulation point of a sequence \((a_n)\) iff there exists a subsequence of \((a_n)\) that converges to \(a\).
+    \item (2.2.36) \textbf{Bolzano-Weierstrass Theorem:} Every bounded real sequence has an accumulation point.
+\end{enumerate}
+\end{frame}
+\begin{frame}{Strategies for Sequence Problems}
+\begin{block}{Four techniques to keep in mind}
+\begin{enumerate}
+  \item \textbf{Squeeze theorem:} find upper and lower bounds with the same limit.
+  \item \textbf{Split a sum:} separate finitely many early terms from the tail.
+  \item \textbf{Monotone + bounded:} an effective way to handle recurrences.
+  \item \textbf{Subsequences:} study different long-term behaviours.
+\end{enumerate}
+\end{block}
+\begin{alertblock}{Proof-writing reminder}
+For an $\varepsilon$--$N$ proof, explain how $N$ is chosen and which
+inequality works for \emph{all} indices after $N$.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Revisiting Exercises: Sequence Limits (I)}
+\begin{block}{Exercise 01 \quad Squeeze theorem}
+Find the limit of the sequence
+\[
+ s_n=\sum_{j=1}^{n}\frac{1}{\sqrt{n^2+j}}.
+\]
+\end{block}
+\medskip
+\begin{block}{Exercise 02 \quad Nested Intervals Theorem}
+Let \((a_n)\) and \((b_n)\) be real sequences with the assumptions of 
+\begin{enumerate}
+\item \(a_n < b_n\) for all \(n\),
+\item $[a_{n+1}, b_{n+1}]$ $\subseteq$ [$a_n, b_n$] for all $n$
+\item $\lim_{n\to\infty}(b_n-a_n)=0$
+\end{enumerate}
+Prove that there exists a unique real number $c$ for all $n$, such that $lim_{n\to\infty}a_n=lim_{n\to\infty}b_n=c$.
+\end{block}
+\end{frame}
+
+\begin{frame}{Revisiting Exercises: Sequence Limits (II)}
+\begin{block}{Exercise 03 \quad Ces\`aro means}
+Suppose $a_n\to a$. Prove that
+\[
+ c_n=\frac1n\sum_{j=1}^{n}a_j\ \longrightarrow\ a.
+\]
+\end{block}
+\medskip
+\begin{block}{Exercise 04 \quad Accumulation points}
+\begin{enumerate}
+  \item Find \emph{all} accumulation points of $a_n=(-1)^n+1/n$.
+  \item Let $b_{2k}=1$ and $b_{2k-1}=1/k$ for $k\ge1$.
+  Compare the accumulation points of $(b_n)$ and its range set
+  $\{b_n:n\ge1\}$.
+\end{enumerate}
+\end{block}
+\end{frame}
+\begin{frame}{Properties about Limit Superior and Limit Inferior}
+  For a bounded real sequence \((x_n)\), we have:
+  \begin{enumerate}
+  \item \(\displaystyle\underline{\lim}_{n\to\infty} x_n \leq \overline{\lim}_{n\to\infty} x_n\);
+  \item if \(A\) is the set of all accumulation points of \((x_n)\), then \(\min A\) and \(\max A\) exist, and
+  \[
+  \underline{\lim}_{n\to\infty} x_n = \min A, \quad \overline{\lim}_{n\to\infty} x_n = \max A;
+  \]
+  \item if \((x_n)\) has only a single accumulation point \(a\), then \((x_n)\) converges and \(\displaystyle\lim_{n\to\infty} x_n = a\);
+  \item \(\displaystyle\lim_{n\to\infty} x_n\) exists if and only if \(\displaystyle\underline{\lim}_{n\to\infty} x_n = \overline{\lim}_{n\to\infty} x_n\), in which case
+  \[
+  \lim_{n\to\infty} x_n = \underline{\lim}_{n\to\infty} x_n = \overline{\lim}_{n\to\infty} x_n.
+  \]
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Inequalities for Sums of Bounded Sequences}
+\begin{block}{Exercise 05 \quad Proof the following inequalities}
+  For bounded real sequences \((x_n)\) and \((y_n)\), we have:
+  \begin{align*}
+  \underline{\lim}_{n\to\infty} x_n + \underline{\lim}_{n\to\infty} y_n &\leq \underline{\lim}_{n\to\infty} (x_n + y_n) \\
+  &\leq \overline{\lim}_{n\to\infty} x_n + \underline{\lim}_{n\to\infty} y_n; \\[0.5em]
+  \overline{\lim}_{n\to\infty} x_n + \underline{\lim}_{n\to\infty} y_n &\leq \overline{\lim}_{n\to\infty} (x_n + y_n) \\
+  &\leq \overline{\lim}_{n\to\infty} x_n + \overline{\lim}_{n\to\infty} y_n.
+  \end{align*}
+\end{block}
+\end{frame}
+\begin{frame}
+\centering
+\includegraphics[width=0.9\textwidth]{E24.png}
+\end{frame}
+\begin{frame}
+\centering
+\includegraphics[width=0.9\textwidth]{E35.png}
+\end{frame}
+
+\section{Accumulation Points: Sets vs. Sequences}
+
+\begin{frame}{Two Different Notions of Accumulation Point}
+\begin{block}{For a \textbf{set} $A\subset\mathbb R$}
+$x$ is an accumulation point of $A$ if every neighborhood of $x$
+contains a point of $A$ \emph{different from $x$}:
+\[
+ \forall\varepsilon>0:\quad (A\setminus\{x\})\cap(x-\varepsilon,x+\varepsilon)\ne\varnothing.
+\]
+Equivalently, there are \textbf{distinct} $x_k\in A$ such that $x_k\to x$.
+\end{block}
+\begin{exampleblock}{For a \textbf{sequence} $(a_n)$}
+$x$ is an accumulation point (or cluster point) if a subsequence
+converges to it:
+\[
+ \exists\,n_1<n_2<\cdots:\qquad a_{n_k}\longrightarrow x.
+\]
+Here \textbf{repeated values are allowed}; indices must keep increasing.
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Why Repetition Matters}
+\small
+\renewcommand{\arraystretch}{1.65}
+\begin{tabular}{|p{3.3cm}|p{2.45cm}|p{2.65cm}|}
+\hline
+\textbf{Sequence $(a_n)$} & \textbf{Set APs of $\{a_n\}$} &
+\textbf{Sequence APs}\\ \hline
+$1,1,1,\ldots$ & $\varnothing$ & $\{1\}$ \\ \hline
+$-1,1,-1,1,\ldots$ & $\varnothing$ & $\{-1,1\}$ \\ \hline
+$1,\frac12,\frac13,\ldots$ & $\{0\}$ & $\{0\}$ \\ \hline
+\end{tabular}
+\medskip
+\begin{alertblock}{Do not confuse \emph{points} with \emph{terms}}
+A constant sequence has infinitely many \emph{indexed terms}, but its
+range is a singleton set. This is why the two definitions differ.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{How Cluster Points Connect to Convergence}
+\begin{block}{Recall: Bolzano--Weierstrass}
+Every \textbf{bounded real sequence} has at least one convergent subsequence,
+so it has at least one accumulation point.
+\end{block}
+\begin{itemize}
+ \item A convergent sequence has \textbf{exactly one} accumulation point,
+ namely its limit.
+ \item The converse is \textbf{not} true without an additional condition:
+ a sequence with a unique cluster point need not be bounded.
+ \item A bounded real sequence with \textbf{exactly one} cluster point
+ does converge to that point.
+\end{itemize}
+\begin{exampleblock}{Counterexample to the naive converse}
+$a_{2k}=0$ and $a_{2k-1}=k$: the only finite cluster point is $0$,
+but $(a_n)$ is unbounded and divergent.
+\end{exampleblock}
+\end{frame}
+
+\section{Metric Spaces and Cauchy Sequences}
+
+\begin{frame}{Metric Space: Make ``Distance'' Precise}
+\begin{definition}[Metric]
+A metric on $M$ is a function $\rho:M\times M\to\mathbb R$ such that
+for all $x,y,z\in M$,
+\begin{enumerate}
+ \item $\rho(x,y)\ge0$, with equality if and only if $x=y$;
+ \item $\rho(x,y)=\rho(y,x)$;
+ \item $\rho(x,z)\le\rho(x,y)+\rho(y,z)$ \quad (triangle inequality).
+\end{enumerate}
+The pair $(M,\rho)$ is called a \emph{metric space}.
+\end{definition}
+\begin{exampleblock}{Familiar examples}
+\begin{itemize}
+ \item $M=\mathbb R$ with $\rho(x,y)=|x-y|$;
+ \item $M=\mathbb C$ with $\rho(z,w)=|z-w|$.
+\end{itemize}
+\end{exampleblock}
+\textbf{Main idea:} replace $|a_n-a|$ by $\rho(a_n,a)$.
+\end{frame}
+
+\begin{frame}{Convergence and Boundedness in a Metric Space}
+\begin{block}{Open ball}
+$B_\varepsilon(a)=\{x\in M:\rho(x,a)<\varepsilon\}$.
+\end{block}
+\begin{block}{Convergence}
+\[
+ a_n\to a \quad\Longleftrightarrow\quad
+ \forall\varepsilon>0\ \exists N\ \forall n>N:\ \rho(a_n,a)<\varepsilon.
+\]
+\end{block}
+\begin{block}{Boundedness}
+$(a_n)$ is bounded if $\exists x\in M$ and $R>0$ such that
+$\rho(a_n,x)<R$ for every $n$.
+\end{block}
+\textbf{Why the centre does not matter:} for any $y\in M$,
+\[
+ \rho(a_n,y)\le\rho(a_n,x)+\rho(x,y)<R+\rho(x,y).
+\]
+Thus changing the centre only changes the radius.
+\end{frame}
+
+\begin{frame}{Cauchy Sequences: Terms Get Close to Each Other}
+\begin{definition}[Cauchy sequence]
+A sequence $(a_n)$ in $(M,\rho)$ is \textbf{Cauchy} if
+\[
+ \boxed{\forall\varepsilon>0\ \exists N\in\mathbb N\
+ \forall m,n>N:\ \rho(a_m,a_n)<\varepsilon.}
+\]
+\end{definition}
+\begin{block}{Compare the two definitions}
+\begin{itemize}
+ \item \textbf{Convergence:} compare $a_n$ with a \emph{known candidate} $a\in M$.
+ \item \textbf{Cauchy:} compare \emph{two sufficiently late terms}, $a_m,a_n$.
+ \end{itemize}
+\end{block}
+\begin{alertblock}{Intuition}
+Cauchy describes internal consistency of the tail;
+it does \emph{not} by itself identify a limit in $M$.
+\end{alertblock}
+\end{frame}
+
+
+\begin{frame}{Convergence, Cauchy, and Boundedness}
+\begin{block}{Valid in every metric space}
+\[
+ \boxed{\text{Convergent}\ \Longrightarrow\ \text{Cauchy}
+ \ \Longrightarrow\ \text{Bounded}.}
+\]
+\end{block}
+The \textbf{triangle inequality} is the key tool in both proofs.
+\begin{itemize}
+  \item The two converse implications need \emph{not} hold in an arbitrary metric space.
+  \item In particular, a Cauchy sequence need not have a limit \emph{inside} the space.
+\end{itemize}
+\begin{block}{Exercise 06 \quad Prove the arrows yourself}
+Let $(a_n)$ be a sequence in an arbitrary metric space $(M,\rho)$.
+\begin{enumerate}
+  \item Prove that $a_n\to a\in M$ implies $(a_n)$ is Cauchy.
+  \item Prove that every Cauchy sequence is bounded.
+\end{enumerate}
+\end{block}
+\end{frame}
+
+
+\begin{frame}{Completeness: The Missing Limit Must Be Inside}
+\begin{definition}[Complete metric space]
+$(M,\rho)$ is \textbf{complete} if every Cauchy sequence in $M$
+converges to a point \emph{of $M$}.
+\end{definition}
+\begin{itemize}
+ \item $(\mathbb R,|\cdot|)$ is complete.
+ \item $(\mathbb Q,|\cdot|)$ is \textbf{not}: rational approximations to
+ $\sqrt2$ are Cauchy, but $\sqrt2\notin\mathbb Q$.
+\end{itemize}
+\begin{alertblock}{Important distinction}
+``Cauchy $\Rightarrow$ convergent'' holds in \emph{complete} spaces,
+not in arbitrary metric spaces.
+\end{alertblock}
+\textbf{Question:} Must an interval be complete with the usual metric?
+\end{frame}
+
+
+\begin{frame}{Cauchy Sequences and Accumulation Points}
+\begin{block}{A useful uniqueness property}
+A Cauchy sequence in a metric space has \textbf{at most one}
+accumulation point.
+\end{block}
+\begin{itemize}
+  \item ``At most one'' is not the same as ``exactly one'': in an
+  incomplete space, a Cauchy sequence may have no accumulation point.
+  \item To prove uniqueness, compare two hypothetical cluster points
+  using the triangle inequality and suitably chosen late terms.
+\end{itemize}
+\begin{block}{Exercise 07 \quad Uniqueness of accumulation points}
+Proof the above uniqueness property with rigorous $\varepsilon$-argument.
+\end{block}
+\end{frame}
+
+\begin{frame}{Why $\mathbb C$ Is Complete}
+\small
+\begin{block}{Same proof pattern as for $\mathbb R$, component by component}
+Take a Cauchy sequence $z_n=x_n+iy_n\in\mathbb C$.
+For all $m,n$,
+\[
+ |x_n-x_m|\le|z_n-z_m|,\qquad
+ |y_n-y_m|\le|z_n-z_m|.
+\]
+Thus $(x_n)$ and $(y_n)$ are Cauchy in $\mathbb R$.
+Since $\mathbb R$ is complete, $x_n\to x$ and $y_n\to y$.
+Finally,
+\[
+ |z_n-(x+iy)|\le|x_n-x|+|y_n-y|\longrightarrow0.
+\]
+Hence $z_n\to x+iy\in\mathbb C$.
+\end{block}
+\begin{alertblock}{Scope}
+Understand the componentwise argument; this is \emph{not} a required
+exercise in today's core problem set.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Building $\mathbb R$}
+\begin{block}{Why does $\mathbb Q$ need completion?}
+A rational Cauchy sequence can approach an irrational number.
+To represent its ``missing limit'', collect equivalent rational
+Cauchy sequences into one class.
+\end{block}
+Two rational Cauchy sequences are equivalent when
+\[
+ (q_n)\sim(r_n)\quad\Longleftrightarrow\quad q_n-r_n\to0.
+\]
+Conceptually, the real numbers can be constructed as
+\[
+ \boxed{\mathbb R\cong\operatorname{Cauchy}(\mathbb Q)/\!\sim}.
+\]
+\begin{alertblock}{This is a preview, not a proof of the construction}
+A rigorous construction also defines operations and order, then
+proves completeness. We do not need those details for today's exercises.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Exercises: Cauchy and Completeness}
+\begin{block}{Exercise 08 \quad Cauchy or not?}
+\begin{enumerate}
+  \item Determine which of the following real sequences are Cauchy:
+  \[
+  a_n=(-1)^n,\quad b_n=\frac1n,\quad
+  c_n=\sum_{j=1}^{n}2^{-j}.
+  \]
+  Justify every answer.
+  \item Decide whether $((0,1],|\cdot|)$ is a complete metric space.
+  Give a proof or a counterexample.
+\end{enumerate}
+\end{block}
+\end{frame}
+\begin{comment}
+\section{Function Limits Through Sequences}
+
+\begin{frame}{Brief Vocabulary: Real Functions}
+For $f:\Omega\subset\mathbb R\to\mathbb R$, recall (assume $\Omega$ is symmetric about $0$ for even/odd):
+\begin{itemize}
+ \item \textbf{Even:} $f(-x)=f(x)$ whenever both $x$ and $-x$ are in $\Omega$.
+ \item \textbf{Odd:} $f(-x)=-f(x)$ under the same domain condition.
+ \item \textbf{Increasing:} $x<y\Rightarrow f(x)\le f(y)$.
+ \item \textbf{Strictly increasing:} $x<y\Rightarrow f(x)<f(y)$.
+ \item \textbf{Decreasing:} $x<y\Rightarrow f(x)\ge f(y)$.
+\end{itemize}
+\begin{exampleblock}{Connection to sequences}
+For $a_{n+1}=f(a_n)$, monotonicity of $f$ can help show
+monotonicity of $(a_n)$ (as in our recursive exercise).
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Sequential Criterion for a Function Limit}
+Let $x_0$ be an accumulation point of $\Omega$ and
+$f:\Omega\to\mathbb R$. Then
+\[
+\boxed{
+ \lim_{x\to x_0}f(x)=L
+ \iff
+ \begin{gathered}
+ \text{for every sequence }x_n\in\Omega\setminus\{x_0\},\\
+ x_n\to x_0\Longrightarrow f(x_n)\to L.
+ \end{gathered}
+}
+\]
+\begin{block}{The bridge}
+The $\varepsilon$--$\delta$ statement about $f$ is equivalent to
+a statement about \textbf{every} approaching sequence.
+\end{block}
+\begin{alertblock}{Two essential conditions}
+$x_0$ must be approachable by the domain; also $x_n\ne x_0$,
+since a limit does not depend on $f(x_0)$.
+\end{alertblock}
+\end{frame}
+
+
+\begin{frame}{How to Use the Sequential Criterion}
+\begin{block}{To show a function limit does \textbf{not} exist}
+Find two sequences $x_n,y_n\to x_0$ in $\Omega\setminus\{x_0\}$
+for which $f(x_n)$ and $f(y_n)$ approach \textbf{different} limits.
+\end{block}
+\begin{block}{To establish a function limit}
+Start with an \textbf{arbitrary} sequence $x_n\to x_0$,
+$x_n\in\Omega\setminus\{x_0\}$, and show that $f(x_n)\to L$.
+\end{block}
+\begin{alertblock}{One sequence is not enough for existence}
+Two well-chosen sequences can \emph{disprove} a limit;
+proving one requires checking \emph{every} approaching sequence.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Exercises: Function Limits via Sequences}
+\begin{block}{Exercise 09 \quad Sequential criterion}
+Use sequences (rather than an $\varepsilon$--$\delta$ argument) to:
+\begin{enumerate}
+  \item show that $\displaystyle\lim_{x\to0}\sin\!\left(\frac1x\right)$ does not exist;
+  \item show that $\displaystyle\lim_{x\to3}(x^2+5)=14$.
+\end{enumerate}
+\end{block}
+\medskip
+\begin{alertblock}{Important distinction}
+For part (a), two \emph{specific} sequences suffice.
+For part (b), you must consider an \emph{arbitrary} approaching sequence.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Exercises: Recursive Sequences}
+\begin{block}{Exercise 10 \quad Recursive sequence}
+Consider $a_1=2$ and
+\[
+ a_{n+1}=\frac1{3-a_n},\qquad n\ge1.
+\]
+Prove that the recurrence is well-defined, that $(a_n)$ converges,
+and determine its limit.
+\end{block}
+\medskip
+\begin{alertblock}{Before you use the fixed-point equation}
+Solving $L=1/(3-L)$ gives \emph{possible} limits, not a proof
+of convergence. First establish an invariant interval and monotonicity.
+\end{alertblock}
+\end{frame}
+\end{comment}
+\begin{comment}
+\section{Asymptotic Notation (Short Preview)}
+
+\begin{frame}{Asymptotic Notation for Sequences}
+For sequences $(a_n)$ and $(b_n)$, as $n\to\infty$:
+\begin{block}{Big-$O$: eventually controlled in magnitude}
+\[
+ a_n=O(b_n)\iff
+ \exists C>0\ \exists N\ \forall n>N:\ |a_n|\le C|b_n|.
+\]
+\end{block}
+\begin{block}{Little-$o$: negligible relative to $b_n$}
+\[
+ a_n=o(b_n)\iff
+ \forall\varepsilon>0\ \exists N\ \forall n>N:\
+ |a_n|\le\varepsilon|b_n|.
+\]
+If $b_n\ne0$ eventually, this means $a_n/b_n\to0$.
+\end{block}
+\begin{exampleblock}{Examples}
+$\displaystyle\frac1{n^2}=o\!\left(\frac1n\right)$,\qquad
+$3n+1=O(n)$.
+\end{exampleblock}
+The same comparison is used for functions as $x\to x_0$.
+\end{frame}
+\end{comment}
+\begin{frame}
+\large \textbf{References:}
+\vspace{0.5em}
+\begin{itemize}
+  \item Horst Hohberger, \textit{math186\_all\_lecture\_slides (2026)}
+  \item Wenxin Chen, \textit{MATH1860J RC}, 25 Fall
+  \item Leqi Tang, \textit{MATH1860J RC}, 25 Fall
+  \item Zhun Wang, \textit{MATH1860J RC}, 25 Fall
+\end{itemize}
+\vspace{0.7cm}
+\large \textbf{To be continued...} \\
+\vspace{0.5em}
+\begin{itemize}
+    \item Asymptotic Notation
+    \item Limits of Functions
+    \item Continuity of Functions
+\end{itemize}
+\vspace{0.7cm}
+\huge \textbf{Thanks for Listening!}
+\end{frame}
+\end{document}
