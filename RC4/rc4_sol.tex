@@ -1,0 +1,250 @@
+\documentclass[11pt,aspectratio=169,xcolor=dvipsnames]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usetheme{Madrid}
+\usecolortheme{default}
+\definecolor{RCNavy}{RGB}{31,56,81}
+\definecolor{RCGray}{RGB}{246,247,248}
+\setbeamercolor{structure}{fg=RCNavy}
+\setbeamercolor{title}{fg=white,bg=CadetBlue}
+\setbeamercolor{subtitle}{fg=white,bg=RCNavy}
+\setbeamercolor{frametitle}{fg=CadetBlue,bg=RCGray}
+\setbeamercolor{block title}{fg=RCNavy,bg=RCNavy!10}
+\setbeamercolor{block body}{fg=black,bg=RCGray}
+\setbeamercolor{item}{fg=RCNavy}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\scriptsize MATH1860J \quad RC04 \quad \insertframenumber/\inserttotalframenumber\hspace{1.5em}\vspace{0.8ex}}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\tiny$\blacksquare$}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.15ex}{\tiny$\bullet$}}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\newenvironment{rcexercise}[1]{\begin{block}{Exercise #1}}{\end{block}}
+\newenvironment{rcsolution}[1]{\begin{block}{Solution to Exercise #1}}{\end{block}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\title{MATH1860J Recitation Class 04}
+\subtitle{Functions, Convergence and Continuity: Chapters 09-11}
+\author{Shuhan Yu}
+\institute{SJTU Global College}
+\date{Fall 2026}
+
+\begin{document}
+
+\section{Solutions}
+\begin{frame}{Solution 01 --- Real Functions}
+\small
+\begin{enumerate}
+\item $\operatorname{dom}f=\R\setminus\{-2,2\}$. Since
+$f(-x)=-f(x)$, $f$ is odd.
+\item On $(-\infty,0)$, $g(x)=x^2$ is strictly decreasing;
+on $[0,\infty)$, $g(x)=x$ is increasing.
+Hence $g$ is neither increasing nor decreasing on $\R$.
+\item For any integer $k$, $\lfloor x+k\rfloor=\lfloor x\rfloor+k$
+and $\lceil x+k\rceil=\lceil x\rceil+k$. In particular
+$\{x+1\}=\{x\}$, so $1$ is a period.
+\end{enumerate}
+\end{frame}
+\begin{frame}{Solution 02 --- Function Limits}
+\small
+\begin{enumerate}
+\item Given $\eps>0$, choose $\delta=\eps/3$.
+If $0<|x-2|<\delta$, then
+$|(3x-1)-5|=3|x-2|<\eps$.
+\item The right-hand limit is $1$ and the left-hand limit is $-1$.
+Consequently, the two-sided limit does not exist.
+\item For $x\ne0$,
+$|x^2\sin(1/x)|\le x^2\to0$. By the squeeze theorem,
+the limit is $0$.
+\end{enumerate}
+\end{frame}
+\begin{frame}{Solution 03 --- Landau Notation}
+\small
+For $0<|x|<1$, $\lvert x^3\rvert\le\lvert x^2\rvert$, so
+\[
+x^3=O(x^2).
+\]
+Moreover,
+\[
+\frac{|x^3|}{|x^2|}=|x|\to0,
+\quad
+\frac{|x|}{|x^2|}=\frac1{|x|}\to\infty,
+\quad
+\frac{|x^2+x^3|}{|x|}=|x+x^2|\to0.
+\]
+Therefore (2) and (4) are true, but (3) is false.
+Finally,
+\[
+\frac{1/x^2}{1/x}=\frac1x\longrightarrow0
+\quad(x\to\infty),
+\]
+so $1/x^2=o(1/x)$ as $x\to\infty$.
+\end{frame}
+
+\begin{frame}{Solution 04 --- One-Sided Continuity}
+\begin{rcsolution}{04}
+Since $f(0)=1$,
+\[
+ \lim_{x\nearrow0}f(x)=\lim_{x\nearrow0}(x^2+1)=1,
+ \qquad \lim_{x\searrow0}f(x)=\lim_{x\searrow0}(ax+b)=b.
+\]
+Thus continuity at $0$ holds precisely when $b=1$; the parameter $a$ is arbitrary.
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution 05 --- Symmetry Is Not Continuity}
+\begin{rcsolution}{05}
+\textbf{No.} Consider
+\[
+ f(x)=\begin{cases}1,&x=0,\\0,&x\ne0.\end{cases}
+\]
+For fixed $x\ne0$, both $x+h$ and $x-h$ are nonzero when $h$ is sufficiently small, so their function values are equal to $0$. For $x=0$ and $h\ne0$, we have $f(h)=f(-h)=0$.
+\medskip
+Hence $f(x+h)-f(x-h)\to0$ for every $x$, but
+\[
+ \lim_{x\to0}f(x)=0\ne f(0)=1.
+\]
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution 06 --- Continuous Extensions}
+\begin{rcsolution}{06}
+\begin{enumerate}
+ \item For $x\ne2$, $f(x)=x+2$, so $\lim_{x\to2}f(x)=4$. Define $\widetilde f(2)=4$.
+ \item Since $|\sin(1/x)|\le1$,
+ \[
+ |x^2\sin(1/x)|\le x^2\longrightarrow0\qquad (x\to0).
+ \]
+ Define $\widetilde g(0)=0$.
+\end{enumerate}
+In each case the limit uniquely determines the missing value.
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution 07 --- Continuity of an Outer Function}
+\begin{rcsolution}{07}
+Fix $\eps>0$. By continuity of $f$ at $L$, choose $\eta>0$ such that
+\[
+ |z-L|<\eta\quad\Longrightarrow\quad |f(z)-f(L)|<\eps
+ \qquad(z\in\dom f).
+\]
+Because $g(x)\to L$ as $x\to x_0$, choose $\delta>0$ with
+\[
+ 0<|x-x_0|<\delta\quad\Longrightarrow\quad |g(x)-L|<\eta.
+\]
+For every such $x$, the two implications give
+\[
+ |f(g(x))-f(L)|<\eps.
+\]
+Therefore $\lim_{x\to x_0}f(g(x))=f(L)$.
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution 08 --- Exactly One Root}
+\begin{rcsolution}{08}
+Let $F(x)=x^3+x-1$. It is continuous and
+\[
+ F(0)=-1<0<1=F(1).
+\]
+By IVT, some $c\in(0,1)$ satisfies $F(c)=0$.
+\medskip
+For $y>x$,
+\[
+ F(y)-F(x)=(y-x)(y^2+xy+x^2+1)>0,
+\]
+since $y^2+xy+x^2\ge0$ for all real $x,y$. Thus $F$ is strictly increasing and can vanish at most once.
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution 09 --- Fixed Point}
+\begin{rcsolution}{09}
+For $x\in[0,1]$, $2\le2+x\le3$, so
+\[
+ \frac13\le f(x)=\frac{1}{2+x}\le\frac12.
+\]
+Hence $f([0,1])\subset[0,1]$, and the fixed-point theorem applies.
+\medskip
+Solving $x=1/(2+x)$ gives
+\[
+ x^2+2x-1=0\quad\Longleftrightarrow\quad x=-1\pm\sqrt2.
+\]
+Only $\boxed{x=\sqrt2-1}$ lies in $[0,1]$; it is the unique fixed point there.
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution 10 --- Positive on a Compact Interval}
+\begin{rcsolution}{10}
+By the extreme value theorem there is $c\in[a,b]$ with
+\[
+ f(c)=\min_{x\in[a,b]}f(x).
+\]
+The assumption gives $f(c)>0$. Setting $m=f(c)$ yields $f(x)\ge m>0$ for every $x\in[a,b]$.
+\medskip
+On $(0,1]$, the function $f(x)=x$ is continuous and strictly positive, but no such positive $m$ exists: for any $m>0$, choose $0<x<\min\{m,1\}$.
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution 11 --- A Continuous Inverse}
+\begin{rcsolution}{11}
+Polynomials are continuous. If $-1\le x<y\le1$, then
+\[
+ f(y)-f(x)=(y-x)(x^2+xy+y^2+1)>0.
+\]
+Thus $f$ is strictly increasing on $[-1,1]$ and
+\[
+ f([-1,1])=[f(-1),f(1)]=[-2,2]
+\]
+by continuity and the intermediate value theorem. Hence $f:[-1,1]\to[-2,2]$ is bijective. The continuous monotone inverse-function result gives a continuous $f^{-1}:[-2,2]\to[-1,1]$.
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution 12 --- Images, Preimages and Closed Zero Sets}
+\begin{rcsolution}{12}
+\[
+ f([0,2])=[0,1],\qquad
+ f^{-1}([1,4])=[-1,0]\cup[2,3].
+\]
+For the zero set $Z(g)$, let $(x_n)$ be an arbitrary sequence in $Z(g)$ converging to $x\in\R$. Since $g$ is continuous,
+\[
+ g(x)=\lim_{n\to\infty}g(x_n)=\lim_{n\to\infty}0=0.
+\]
+Therefore $x\in Z(g)$. The set contains every limit of a convergent sequence of its points, so it is closed in $\R$.
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution 13(a) --- Uniform versus Nonuniform}
+\begin{rcsolution}{13(a)}
+For $x,y\in[0,1]$,
+\[
+ |x^2-y^2|=|x-y|\,|x+y|\le2|x-y|.
+\]
+Given $\eps>0$, take $\delta=\eps/2$: uniform continuity follows.
+\medskip
+On $\R$, choose $x_n=n$, $y_n=n+1/n$. Then
+\[
+ |x_n-y_n|=\frac1n\to0,
+ \qquad |x_n^2-y_n^2|=2+\frac1{n^2}\to2\ne0.
+\]
+So $x\mapsto x^2$ is not uniformly continuous on $\R$.
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution 13(b)--(c) --- Uniform Continuity}
+\begin{rcsolution}{13(b)}
+For $x,y\ge0$, let $u=\sqrt x$ and $v=\sqrt y$. Since $|u-v|^2\le|u^2-v^2|$,
+\[
+ |\sqrt x-\sqrt y|\le\sqrt{|x-y|}.
+\]
+Given $\eps>0$, take $\delta=\eps^2$. Then $|x-y|<\delta$ implies $|\sqrt x-\sqrt y|<\eps$.
+\end{rcsolution}
+\begin{rcsolution}{13(c)}
+Fix $\eps>0$. Uniform continuity of $g$ yields $\eta>0$ such that $|u-v|<\eta$ implies $|g(u)-g(v)|<\eps$. Uniform continuity of $f$ yields $\delta>0$ such that $|x-y|<\delta$ implies $|f(x)-f(y)|<\eta$. Combining both gives the required bound for $g\circ f$.
+\end{rcsolution}
+\end{frame}
+\end{document}

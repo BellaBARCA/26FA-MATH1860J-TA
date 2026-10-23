@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\geometry{margin=22mm}
+\definecolor{navy}{RGB}{31,56,81}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newenvironment{answer}{\par\noindent\textbf{Solution.}\ }{\hfill$\square$\par}
+\setlist[enumerate]{leftmargin=*,label=\textbf{(\alph*)},itemsep=0.8em,topsep=0.35em}
+\title{\vspace{-1cm}\textbf{MATH1860J Midterm Recitation}\\[0.2em]
+\large Part 4 (Continuity) Solutions to Exercises}
+\author{Yu Shuhan\\SJTU Global College}
+\date{Fall 2026}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\section*{Exercise 1. Continuity on a Dense Set}
+\textbf{Problem.} Let $A\subseteq\R$ be dense in $\R$; that is, every nonempty open interval contains a point of $A$. Let $f,g:\R\to\R$ be continuous.
+\begin{enumerate}
+\item If $f(x)=g(x)$ for every $x\in A$, prove that $f=g$ on $\R$. Deduce that a continuous function vanishing on a dense set vanishes everywhere.
+\item If $f(x)\ge g(x)$ for every $x\in A$, prove that $f(x)\ge g(x)$ for every $x\in\R$. Does the claim remain valid with $>$ in place of $\ge$?
+\end{enumerate}
+\begin{answer}
+Fix an arbitrary $x\in\R$. By density, for each $n\ge1$ we can choose
+\[
+ a_n\in A\cap (x-1/n,x+1/n).
+\]
+Thus $a_n\to x$. By the \textbf{sequential criterion for continuity},
+\[
+ f(a_n)\to f(x),\qquad g(a_n)\to g(x).
+\]
+\begin{enumerate}
+\item Since $f(a_n)=g(a_n)$ for every $n$, uniqueness of limits implies $f(x)=g(x)$. As $x$ was arbitrary, $f=g$ everywhere. Taking $g\equiv0$ gives the stated consequence.
+\item Since $f(a_n)\ge g(a_n)$ for every $n$, passing to the limit preserves the non-strict inequality:
+\[
+ f(x)=\lim_{n\to\infty}f(a_n)\ge\lim_{n\to\infty}g(a_n)=g(x).
+\]
+The strict version is \emph{false}. Take $A=\R\setminus\{0\}$, $f(x)=x^2$, and $g(x)=0$. Both functions are continuous and $f(x)>g(x)$ on the dense set $A$, whereas $f(0)=g(0)$.
+\end{enumerate}
+\end{answer}
+\noindent\textbf{Key idea:} Continuity passes equalities and non-strict inequalities from a dense set to its closure, but strict inequalities may become equalities.
+
+\section*{Exercise 2. Preimages and Zero Sets}
+\textbf{Problem.} Let $f:[-1,3]\to\R$ be defined by $f(x)=(x-1)^2$.
+\begin{enumerate}
+\item Find $f([0,2])$ and $f^{-1}([1,4])$, taking the preimage relative to $[-1,3]$.
+\item Let $g:\R\to\R$ be continuous. Prove that $Z(g)=\{x\in\R:g(x)=0\}$ is closed in $\R$.
+\end{enumerate}
+\begin{answer}
+\begin{enumerate}
+\item For $x\in[0,2]$ we have $-1\le x-1\le1$, so $0\le (x-1)^2\le1$. Every $t\in[0,1]$ is attained by taking $x=1+\sqrt{t}\in[0,2]$. Consequently,
+\[
+ \boxed{f([0,2])=[0,1].}
+\]
+For the preimage, restrict attention to $x\in[-1,3]$. Here $(x-1)^2\le4$ automatically, and
+\[
+ (x-1)^2\ge1\quad\Longleftrightarrow\quad x\le0\ \text{or}\ x\ge2.
+\]
+Therefore,
+\[
+ \boxed{f^{-1}([1,4])=[-1,0]\cup[2,3].}
+\]
+\item Let $(x_n)$ be any sequence in $Z(g)$ converging to $x\in\R$. By the \textbf{sequential criterion for continuity},
+\[
+ g(x)=\lim_{n\to\infty}g(x_n)=\lim_{n\to\infty}0=0.
+\]
+Hence $x\in Z(g)$; the zero set contains the limits of all its convergent sequences and is therefore closed in $\R$.
+
+Equivalently, $Z(g)=g^{-1}(\{0\})$ is closed because a continuous preimage of a closed set is closed. The same sequential proof works for a continuous real-valued function on an arbitrary metric space.
+\end{enumerate}
+\end{answer}
+\noindent\textbf{Key idea:} A \emph{preimage} $f^{-1}(B)$ is defined even when $f$ has no inverse function.
+
+\section*{Exercise 3. Uniform Continuity in Practice}
+\textbf{Problem.}
+\begin{enumerate}
+\item Prove that $f(x)=x^2$ is uniformly continuous on $[0,1]$ but not on $\R$.
+\item Prove that $g(x)=\sqrt{x}$ is uniformly continuous on $[0,1]$.
+\item If $f:I\to J$ and $g:J\to\R$ are uniformly continuous, prove that $g\circ f$ is uniformly continuous on $I$.
+\end{enumerate}
+\begin{answer}
+\begin{enumerate}
+\item For $x,y\in[0,1]$,
+\[
+ \abs{x^2-y^2}=\abs{x-y}\abs{x+y}\le 2\abs{x-y}.
+\]
+Given $\eps>0$, choosing $\delta=\eps/2$ proves uniform continuity. This also follows from the \textbf{Heine--Cantor theorem} because $[0,1]$ is a closed bounded interval.
+
+On $\R$, choose $x_n=n$ and $y_n=n+1/n$. Then
+\[
+ \abs{x_n-y_n}=\frac1n\longrightarrow0,
+ \qquad
+ \abs{f(x_n)-f(y_n)}=2+\frac1{n^2}\longrightarrow2.
+\]
+If $f$ were uniformly continuous, the second difference would tend to zero whenever the first does. This contradiction proves that $x^2$ is \emph{not} uniformly continuous on $\R$.
+
+\item If $x\ge y\ge0$, then
+\[
+ (\sqrt{y}+\sqrt{x-y})^2=x+2\sqrt{y(x-y)}\ge x,
+\]
+so $0\le\sqrt{x}-\sqrt{y}\le\sqrt{x-y}$. Interchanging $x,y$ gives
+\[
+ \abs{\sqrt{x}-\sqrt{y}}\le\sqrt{\abs{x-y}}
+ \qquad (x,y\ge0).
+\]
+For any $\eps>0$, take $\delta=\eps^2$. Then $\abs{x-y}<\delta$ implies $\abs{g(x)-g(y)}<\eps$ for all $x,y\in[0,1]$. Hence $g$ is uniformly continuous. (It is also covered directly by Heine--Cantor.)
+
+\item Given $\eps>0$, uniform continuity of $g$ provides $\eta>0$ such that
+\[
+ u,v\in J,\quad\abs{u-v}<\eta\ \Longrightarrow\ \abs{g(u)-g(v)}<\eps.
+\]
+Uniform continuity of $f$ then gives $\delta>0$ such that
+\[
+ x,y\in I,\quad\abs{x-y}<\delta\ \Longrightarrow\ \abs{f(x)-f(y)}<\eta.
+\]
+Combining these implications yields
+\[
+ \abs{x-y}<\delta\quad\Longrightarrow\quad
+ \abs{g(f(x))-g(f(y))}<\eps,
+\]
+so $g\circ f$ is uniformly continuous on $I$.
+\end{enumerate}
+\end{answer}
+\noindent\textbf{Key idea:} Contrast a compact interval with an unbounded domain; for a composition, choose the tolerance for the outer function first.
+
+\section*{Exercise 4. Extreme Values and the IVT}
+\textbf{Problem.}
+\begin{enumerate}
+\item Let $f:[a,b]\to\R$ be continuous. Suppose that for every $x\in[a,b]$ there exists $y\in[a,b]$ such that $\abs{f(y)}\le\tfrac12\abs{f(x)}$. Prove that $f(c)=0$ for some $c\in[a,b]$.
+\item Let $f:[a,b)\to\R$ be continuous, where $a<b$, and let sequences $x_n,y_n\in[a,b)$ satisfy
+\[
+ x_n\to b,\qquad y_n\to b,\qquad f(x_n)\to A,\qquad f(y_n)\to B,
+\]
+where $A\ne B$. For every $\eta$ strictly between $A$ and $B$, find a sequence $z_n\in[a,b)$ such that $z_n\to b$ and $f(z_n)\to\eta$.
+\end{enumerate}
+\begin{answer}
+\begin{enumerate}
+\item The function $\abs{f}$ is continuous on the closed interval $[a,b]$. By the \textbf{extreme value theorem}, $\abs{f}$ attains its minimum: choose $x_*\in[a,b]$ and set
+\[
+ m:=\abs{f(x_*)}=\min_{x\in[a,b]}\abs{f(x)}\ge0.
+\]
+By the assumption, there exists $y\in[a,b]$ with
+\[
+ m\le\abs{f(y)}\le\tfrac12\abs{f(x_*)}=\tfrac12m.
+\]
+Consequently $m\le0$, and hence $m=0$. Thus $f(x_*)=0$. Notice that this part uses \emph{EVT}, not the intermediate value theorem.
+
+\item Fix $\eta$ strictly between $A$ and $B$. Without loss of generality, assume $A<B$. Since
+\[
+ f(x_n)\to A<\eta<B\leftarrow f(y_n),
+\]
+there is $N\in\mathbb N$ such that $f(x_n)<\eta<f(y_n)$ for all $n\ge N$. For each such $n$, $f$ is continuous on the closed interval with endpoints $x_n$ and $y_n$, which lies in $[a,b)$. The \textbf{intermediate value theorem} therefore gives a point $z_n$ between $x_n$ and $y_n$ with
+\[
+ f(z_n)=\eta.
+\]
+For the finitely many indices $n<N$, define $z_n=a$. Since
+\[
+ \min\{x_n,y_n\}\le z_n\le\max\{x_n,y_n\}
+ \qquad(n\ge N)
+\]
+and both endpoints tend to $b$, the squeeze theorem yields $z_n\to b$. Moreover, $f(z_n)=\eta$ for all $n\ge N$, and in particular $f(z_n)\to\eta$. When $A>B$, the inequalities reverse and the same argument applies.
+\end{enumerate}
+\end{answer}
+\noindent\textbf{Important correction:} In part (b), the domain must be $[a,b)$, not $[a,b]$. If $f$ were continuous at $b$, the sequential criterion would force $A=B=f(b)$ and the assumed situation would be impossible.
+
+\section*{Exercise 5. Uniform Continuity and Fixed Points}
+\textbf{Problem.}
+\begin{enumerate}
+\item Let $a\in\R$ and let $f:(a,+\infty)\to\R$ be continuous. Suppose both $\lim_{x\to a^+}f(x)$ and $\lim_{x\to+\infty}f(x)$ exist and are finite. Prove that $f$ is uniformly continuous on $(a,+\infty)$.
+\item Let $f:\R\to\R$ satisfy $\abs{f(x)-f(y)}\le k\abs{x-y}$ for all $x,y\in\R$, where $0<k<1$. Prove that $f$ has a fixed point $c$, so $f(c)=c$, and determine whether the fixed point is unique.
+\end{enumerate}
+\begin{answer}
+\begin{enumerate}
+\item Put
+\[
+ L_a=\lim_{x\to a^+}f(x)\in\R,
+ \qquad L_\infty=\lim_{x\to+\infty}f(x)\in\R.
+\]
+Define $F:[a,+\infty)\to\R$ by $F(a)=L_a$ and $F(x)=f(x)$ for $x>a$. The definition of $L_a$ shows that $F$ is continuous at $a$, so $F$ is continuous on $[a,+\infty)$.
+
+Fix $\eps>0$. By convergence at infinity, choose $R>a$ such that
+\[
+ \abs{f(x)-L_\infty}<\eps/3\qquad\text{for every }x\ge R.
+\]
+By the \textbf{Heine--Cantor theorem}, $F$ is uniformly continuous on the compact interval $[a,R+1]$. Therefore, there exists $\delta_0>0$ such that
+\[
+ x,y\in[a,R+1],\quad\abs{x-y}<\delta_0
+ \quad\Longrightarrow\quad\abs{F(x)-F(y)}<\eps.
+\]
+Let $\delta=\min\{\delta_0,1\}$. Now suppose $x,y>a$ and $\abs{x-y}<\delta$.
+\begin{itemize}[leftmargin=*,itemsep=0.15em]
+\item If $x,y\ge R$, then
+\[
+ \abs{f(x)-f(y)}\le\abs{f(x)-L_\infty}+\abs{f(y)-L_\infty}<2\eps/3<\eps.
+\]
+\item Otherwise, at least one of $x,y$ is smaller than $R$; since $\abs{x-y}<\delta\le1$, both belong to $[a,R+1]$. The choice of $\delta_0$ then gives $\abs{f(x)-f(y)}<\eps$.
+\end{itemize}
+The same $\delta$ works for every $x,y\in(a,+\infty)$. Thus $f$ is uniformly continuous.
+
+\item The assumed inequality makes $f$ Lipschitz continuous; hence the function $h(x):=f(x)-x$ is continuous on $\R$. Choose
+\[
+ R>\frac{\abs{f(0)}}{1-k}.
+\]
+Applying the Lipschitz bound with $y=0$ gives
+\[
+ \begin{aligned}
+ h(R)&=f(R)-R\le f(0)+kR-R
+       =f(0)-(1-k)R<0,\\
+ h(-R)&=f(-R)+R\ge f(0)-kR+R
+       =f(0)+(1-k)R>0.
+ \end{aligned}
+\]
+By the \textbf{intermediate value theorem} applied to $h$ on $[-R,R]$, there exists $c\in(-R,R)$ with $h(c)=0$, that is, $f(c)=c$.
+
+For uniqueness, suppose $c,d$ are both fixed points. Then
+\[
+ \abs{c-d}=\abs{f(c)-f(d)}\le k\abs{c-d},
+\]
+so $(1-k)\abs{c-d}\le0$. Because $1-k>0$, we obtain $c=d$. Thus the fixed point \emph{exists and is unique}.
+\end{enumerate}
+\end{answer}
+\noindent\textbf{Key idea:} In part (a), use continuous extension, Heine--Cantor on a bounded interval, and the small oscillation near infinity. In part (b), IVT proves existence, whereas $k<1$ proves uniqueness; the Banach fixed-point theorem is not needed.
+
+\section*{True or False}
+\begin{answer}
+\begin{enumerate}
+    \item \textbf{False.}
+    Let
+    \[
+        f(x)=(x-\sqrt{2})^2.
+    \]
+    Then $f(q)>0$ for all $q\in\mathbb{Q}$,
+    but $f(\sqrt{2})=0$.
+    \item \textbf{False.}
+    Take $f(x)\equiv 0$.
+    Then
+    \[
+        f^{-1}(\{0\})=\mathbb{R},
+    \]
+    which is unbounded.
+    \item \textbf{False.}
+    The Fixed Point Theorem guarantees
+    \emph{existence}, not uniqueness.
+    For $f(x)=x$, every $x\in[0,1]$ is a fixed point.
+    \item \textbf{True.}
+    The functions $f_1$, $f_2$, and $f_4$ are
+    uniformly continuous. However,
+    $f_3(x)=\sin(1/x)$ is not uniformly continuous
+    because of its increasingly rapid oscillations
+    near $x=0$.
+    \item \textbf{True.}
+    By the Continuous Inverse Theorem,
+    $f^{-1}$ is continuous on $f([a,b])$.
+    Since $f([a,b])$ is a closed bounded interval,
+    the Heine--Cantor Theorem implies that
+    $f^{-1}$ is uniformly continuous.
+\end{enumerate}
+\end{answer}
+\noindent\textbf{Key idea:} To prove a function that is not uniformly continuous, try to find the following sequences at first:
+\[
+\boxed{
+|x_n-y_n|\to0,\qquad
+|f(x_n)-f(y_n)|\not\to0.
+}
+\]
+\end{document}

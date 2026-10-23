@@ -1,0 +1,466 @@
+\documentclass[11pt,aspectratio=169,xcolor=dvipsnames]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usetheme{Madrid}
+\usecolortheme{default}
+\definecolor{RCNavy}{RGB}{31,56,81}
+\definecolor{RCGray}{RGB}{246,247,248}
+\setbeamercolor{structure}{fg=RCNavy}
+\setbeamercolor{title}{fg=white,bg=CadetBlue}
+\setbeamercolor{subtitle}{fg=white,bg=RCNavy}
+\setbeamercolor{frametitle}{fg=CadetBlue,bg=RCGray}
+\setbeamercolor{block title}{fg=RCNavy,bg=RCNavy!10}
+\setbeamercolor{block body}{fg=black,bg=RCGray}
+\setbeamercolor{item}{fg=RCNavy}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\scriptsize MATH1860J \quad Mid RC \quad \insertframenumber/\inserttotalframenumber\hspace{1.5em}\vspace{0.8ex}}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\tiny$\blacksquare$}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.15ex}{\tiny$\bullet$}}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\newenvironment{rcexercise}[1]{\begin{block}{Exercise #1}}{\end{block}}
+\newenvironment{rcsolution}[1]{\begin{block}{Solution to Exercise #1}}{\end{block}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\title{\textbf{Part 4: Continuity}}
+\vspace{0.5em}
+\subtitle{MATH1860J Midterm Recitation Class}
+\author{MATH1860J Teaching Team}
+\institute{SJTU Global College}
+\date{Fall 2026}
+
+\begin{document}
+\AtBeginSection[]
+{
+  {
+    \setbeamercolor{background canvas}{bg=CadetBlue!75}
+    \setbeamercolor{normal text}{fg=white}
+    \setbeamercolor{frametitle}{fg=white}
+
+    \begin{frame}[plain]
+      \vfill
+      {\bfseries\Large\color{white!60}
+        \thesection.~\insertsection
+
+        \vspace{0.3em}
+        \noindent
+        \textcolor{white}{\rule{0.58\paperwidth}{1pt}}%
+        \textcolor{white!45}{\rule{0.27\paperwidth}{1pt}}
+      }
+      \vfill
+    \end{frame}
+  }
+}
+\begin{frame}[plain]\titlepage\end{frame}
+\begin{frame}[plain]{Outline}\tableofcontents\end{frame}
+\section{Continuity at a Point}
+\begin{frame}{Definition of Continuity at a Point}
+\begin{block}{Continuity (Lecture Definition 2.5.1)}
+Let $f:\Omega\subset\R\to\mathbb C$ and let $x_0\in\Omega$ be an accumulation point of $\Omega$. Then
+\[
+\boxed{ f\text{ is continuous at }x_0\ \Longleftrightarrow\
+\lim_{x\to x_0}f(x)=f(x_0). }
+\]
+\end{block}
+\textbf{To verify continuity at $x_0$:}
+\begin{enumerate}
+ \item \textbf{$f(x_0)$ is defined;}
+ \item \textbf{$\lim_{x\to x_0}f(x)$ exists;}
+ \item \textbf{the two values coincide.}
+\end{enumerate}
+\medskip
+Continuity on $U\subset\Omega$ means continuity at each point of $U$ (using the lecture's accumulation-point convention).
+\end{frame}
+
+\begin{frame}{Two Equivalent Tests for Continuity}
+\begin{block}{$\eps$--$\delta$ test (Lecture Theorem 2.5.4)}
+\[
+ \forall\eps>0\ \exists\delta>0\ \forall y\in\Omega:\quad
+ |y-x_0|<\delta\Longrightarrow|f(y)-f(x_0)|<\eps.
+\]
+\end{block}
+\begin{block}{Sequential test}
+For \textbf{every} sequence $(x_n)$ in $\Omega$ with $x_n\to x_0$,
+\[
+ f(x_n)\longrightarrow f(x_0),\qquad\text{i.e.}\qquad
+ \lim_{n\to\infty}f(x_n)=f\!\left(\lim_{n\to\infty}x_n\right).
+\]
+\end{block}
+\begin{itemize}
+ \item In the continuity test, $x_n=x_0$ is \emph{allowed}.
+ \item In a function-limit test, $x_n\ne x_0$ is \emph{required}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{One-Sided Continuity}
+For $x_0\in\Omega$, assuming the relevant side of $\Omega$ approaches $x_0$,
+\[
+\begin{aligned}
+ &\text{Left-continuous at }x_0:\quad \lim_{x\nearrow x_0}f(x)=f(x_0),\\[0.8em]
+ &\text{Right-continuous at }x_0:\quad \lim_{x\searrow x_0}f(x)=f(x_0).
+\end{aligned}
+\]
+\begin{block}{Why the distinction matters}
+At an interior point approachable from both sides, continuity requires both one-sided limits to equal $f(x_0)$. At an endpoint of an interval, only the accessible side is relevant.
+\end{block}
+\end{frame}
+
+\begin{frame}{Continuous Extension}
+\begin{block}{Definition (Lecture Definition 2.5.7)}
+A function $\widetilde f:\widetilde\Omega\to\mathbb C$ is a continuous extension of a continuous $f:\Omega\to\mathbb C$ if
+\[
+ \Omega\subset\widetilde\Omega,\qquad
+ \widetilde f|_{\Omega}=f,\qquad \widetilde f\text{ is continuous}.
+\]
+\end{block}
+\begin{block}{Filling a missing point}
+If $x_0\notin\Omega$ is an accumulation point and $\lim_{x\to x_0}f(x)=L$ exists, the \emph{only} value allowing a continuous extension to $\Omega\cup\{x_0\}$ is
+\[
+ \widetilde f(x_0)=L.
+\]
+\end{block}
+\end{frame}
+
+\section{Calculus of Continuity}
+\begin{frame}{Continuity Is Preserved by Operations}
+If $f$ and $g$ are continuous at $x_0$, then so are
+\[
+ f+g,\quad fg,\quad \frac{f}{g}\ \text{if }g(x_0)\ne0.
+\]
+\begin{block}{Composition (Lecture Theorem 2.5.10)}
+If $g$ is continuous at $x_0$ and $f$ is continuous at $g(x_0)$, then $f\circ g$ is continuous at $x_0$.
+\end{block}
+\begin{block}{A useful stronger statement (Lecture Theorem 2.5.11)}
+If $g(x)\to L$ as $x\to x_0$, and $f$ is continuous at $L$, then
+\[
+\boxed{\lim_{x\to x_0}f(g(x))=f(L).}
+\]
+\end{block}
+\end{frame}
+
+
+\begin{frame}{Local Sign Preservation}
+\begin{block}{Lemma (Lecture Lemma 2.5.13)}
+If $f:\Omega\to\R$ is continuous at $x_0\in\Omega$ and $f(x_0)>0$, there exists $\delta>0$ such that
+\[
+ |x-x_0|<\delta,\ x\in\Omega\quad\Longrightarrow\quad f(x)>0.
+\]
+\end{block}
+\textbf{Proof idea:} Use $\eps=f(x_0)/2$ in the definition:
+\[
+ |f(x)-f(x_0)|<\frac{f(x_0)}{2}
+ \quad\Longrightarrow\quad f(x)>\frac{f(x_0)}{2}>0.
+\]
+\medskip
+A continuous real function cannot switch sign arbitrarily close to a point where it is nonzero.
+\end{frame}
+
+\section{Intermediate Values, Fixed Points, Extrema}
+\begin{frame}{Bolzano's Zero Theorem}
+\begin{block}{Lecture Theorem 2.5.14}
+Let $f:[a,b]\to\R$ be continuous, where $a<b$, and suppose
+\[
+ f(a)<0<f(b).
+\]
+Then there exists $c\in(a,b)$ such that $f(c)=0$.
+\end{block}
+\small
+\textbf{Proof mechanism:} Bisection. Repeatedly halve the current interval, keeping an endpoint with nonpositive value and one with nonnegative value. Completeness gives a common limit $c$; continuity forces $f(c)=0$.
+\end{frame}
+
+\begin{frame}{Using Bisection to Prove Bolzano's Theorem}
+Start with $a_0=a$, $b_0=b$. If the midpoint $m_n=(a_n+b_n)/2$ is a zero, stop. Otherwise, retain the half-interval whose endpoints have opposite signs.
+\[
+\begin{gathered}
+ f(a_n)\le0\le f(b_n),\qquad
+ [a_{n+1},b_{n+1}]\subset[a_n,b_n],\\[0.4em]
+ b_n-a_n=\frac{b-a}{2^n}\longrightarrow0.
+\end{gathered}
+\]
+The monotone bounded endpoint sequences converge to the same $c\in[a,b]$.
+\[
+ f(a_n)\to f(c)\le0,\qquad f(b_n)\to f(c)\ge0
+ \quad\Longrightarrow\quad f(c)=0.
+\]
+\end{frame}
+
+\begin{frame}{Intermediate Value Theorem}
+\begin{block}{Bolzano Intermediate Value Theorem (Lecture Theorem 2.5.15)}
+If $f:[a,b]\to\R$ is continuous, then every number $y$ between $f(a)$ and $f(b)$ is attained:
+\[
+ \min\{f(a),f(b)\}\le y\le\max\{f(a),f(b)\}
+ \quad\Longrightarrow\quad \exists c\in[a,b]:f(c)=y.
+\]
+\end{block}
+\small
+\textbf{Key trick:} Apply the zero theorem to $h(x)=f(x)-y$ (or reverse the endpoints).
+\medskip
+\textbf{What IVT does \emph{not} say:} It guarantees existence, but not uniqueness.
+\end{frame}
+
+\begin{frame}{A Fixed Point Theorem}
+\begin{block}{Lecture Theorem 2.5.16}
+If $f:[a,b]\to[a,b]$ is continuous, then there exists $c\in[a,b]$ such that
+\[
+\boxed{f(c)=c.}
+\]
+\end{block}
+\textbf{Proof:} Set $h(x)=f(x)-x$. Then
+\[
+ h(a)=f(a)-a\ge0,\qquad h(b)=f(b)-b\le0.
+\]
+An endpoint is already fixed, or IVT applied to $h$ gives $h(c)=0$.
+\end{frame}
+
+\begin{frame}{Extreme Value Theorem}
+\begin{block}{Lecture Theorem 2.5.17}
+If $f:[a,b]\to\R$ is continuous, then $f$ is bounded and attains both its maximum and minimum:
+\[
+ \exists u,v\in[a,b]:\qquad
+ f(u)=\min_{x\in[a,b]}f(x),\quad f(v)=\max_{x\in[a,b]}f(x).
+\]
+\end{block}
+\textbf{Proof strategy from the lectures:}
+\begin{enumerate}
+ \item If values were unbounded, choose $x_n\in[a,b]$ with $|f(x_n)|>n$.
+ \item Bolzano--Weierstrass yields $x_{n_k}\to c\in[a,b]$.
+ \item Continuity gives $f(x_{n_k})\to f(c)$, a contradiction.
+ \item Approximate $\sup f$ by values $f(y_n)$ and repeat the subsequence argument to obtain a maximizer; similarly for $\inf f$.
+\end{enumerate}
+\end{frame}
+
+\section{Inverse Functions and Images}
+\begin{frame}{Inverse Functions}
+A function $f:I\to J$ has an inverse $f^{-1}:J\to I$ exactly when it is \textbf{bijective}.
+\begin{block}{Inverse-function theorem (Lecture Theorem 2.5.18)}
+If $f:(a,b)\to\R$ is \textbf{continuous and strictly increasing}, its image is an interval $(\ell,r)$, and
+\[
+ f:(a,b)\to(\ell,r)\ \text{is bijective},\qquad
+ f^{-1}:(\ell,r)\to(a,b)
+\]
+is \textbf{continuous and strictly increasing}. Analogous conclusions hold for strictly decreasing functions.
+\end{block}
+\begin{block}{Converse (Lecture Theorem 2.5.19)}
+A continuous \emph{bijective} real function defined on an interval is strictly monotone.
+\end{block}
+\end{frame}
+
+\begin{frame}{Image and Preimage of Sets}
+For a function $f:\Omega\to\R$, $A\subset\Omega$ and $B\subset\R$,
+\[
+ f(A)=\{f(x):x\in A\},\qquad
+ f^{-1}(B)=\{x\in\Omega:f(x)\in B\}.
+\]
+\begin{block}{Important notational distinction}
+The \emph{preimage} $f^{-1}(B)$ makes sense even if $f$ has \textbf{no inverse function}.
+\end{block}
+\begin{itemize}
+ \item A continuous image of a closed interval is a closed interval (possibly a singleton).
+ \item More generally, preimages of closed sets under a continuous real function are closed \emph{relative to its domain}.
+\end{itemize}
+\end{frame}
+\section{Uniform Continuity and Compactness}
+\begin{frame}{Pointwise versus Uniform Continuity}
+\begin{block}{Continuity on $I$}
+\[
+ \forall\eps>0\ \forall x\in I\ \exists\delta>0\ \forall y\in I:\quad
+ |x-y|<\delta\Rightarrow|f(x)-f(y)|<\eps.
+\]
+$\delta$ may depend on \emph{both} $\eps$ and the point $x$.
+\end{block}
+\begin{block}{Uniform continuity (Lecture Definition 2.5.22)}
+\[
+ \forall\eps>0\ \exists\delta>0\ \forall x,y\in I:\quad
+ |x-y|<\delta\Rightarrow|f(x)-f(y)|<\eps.
+\]
+The \textbf{same} $\delta$ works everywhere on $I$.
+\end{block}
+\end{frame}
+
+\begin{frame}{Typical Tests for Uniform Continuity}
+\begin{itemize}
+ \item A Lipschitz estimate $|f(x)-f(y)|\le M|x-y|$ implies uniform continuity (choose $\delta=\eps/M$ when $M>0$).
+ \item \textbf{To disprove} uniform continuity: find sequences $x_n,y_n\in I$ with
+ \[
+ |x_n-y_n|\to0,\qquad |f(x_n)-f(y_n)|\not\to0.
+ \]
+ \item Uniform continuity implies ordinary continuity, but the converse can fail on unbounded intervals.
+\end{itemize}
+\begin{block}{Uniform continuity on closed intervals (Lecture Theorem 2.5.23)}
+Every continuous $f:[a,b]\to\R$ is uniformly continuous on $[a,b]$.
+\end{block}
+\end{frame}
+
+\begin{frame}{Why Closed Intervals Matter}
+\textbf{Sketch of the theorem:} If uniform continuity fails, there are $\eps_0>0$ and pairs $x_n,y_n\in[a,b]$ such that
+\[
+ |x_n-y_n|<\frac1n,\qquad |f(x_n)-f(y_n)|\ge\eps_0.
+\]
+A convergent subsequence $x_{n_k}\to c\in[a,b]$ exists by Bolzano--Weierstrass, and $y_{n_k}\to c$ as well. Continuity at $c$ forces $|f(x_{n_k})-f(y_{n_k})|\to0$, a contradiction.
+\medskip
+\begin{block}{Outlook: compact sets in $\R$ (Lecture Theorem 2.5.26)}
+A \textbf{closed and bounded} set $K\subset\R$ is called compact in these notes. A continuous $f:K\to\R$ is bounded, has extrema, is uniformly continuous, and has compact image.
+\end{block}
+\end{frame}
+
+\section{Exercises}
+\begin{frame}{Exercise: Continuity on a Dense Set}
+\begin{rcexercise}{1}
+Let $A\subseteq\R$ be \emph{dense} in $\R$, meaning that every nonempty open interval meets $A$. Let $f,g:\R\to\R$ be continuous.
+\begin{enumerate}
+ \item If $f(x)=g(x)$ for all $x\in A$, prove that $f=g$ on $\R$. Deduce that a continuous function vanishing on a dense set vanishes everywhere.
+ \item If $f(x)\ge g(x)$ for all $x\in A$, prove that $f(x)\ge g(x)$ for every $x\in\R$. Does this conclusion remain true if both occurrences of $\ge$ are replaced by $>$?
+\end{enumerate}
+\end{rcexercise}
+%\small \textbf{Hint:} Approximate an arbitrary $x\in\R$ by a sequence of points in $A$.
+\end{frame}
+
+\begin{frame}{Exercise: Preimages and Zero Sets}
+\begin{rcexercise}{2}
+Let $f:[-1,3]\to\R$, $f(x)=(x-1)^2$.
+\begin{enumerate}
+ \item Find $f([0,2])$ and $f^{-1}([1,4])$ (relative to the domain $[-1,3]$).
+ \item Let $g:\R\to\R$ be continuous. Prove that its \emph{zero set}
+ \[
+ Z(g)=\{x\in\R:g(x)=0\}
+ \]
+ is closed in $\R$.
+\end{enumerate}
+\end{rcexercise}
+%\small \textbf{Hint:} For (b), use the sequential criterion for closed sets and the continuity of $g$.
+\end{frame}
+
+\begin{frame}{Exercise: Uniform Continuity in Practice}
+\begin{rcexercise}{3}
+\begin{enumerate}
+ \item Prove that $f(x)=x^2$ is uniformly continuous on $[0,1]$ but \emph{not} on $\R$.
+ \item Prove that $g(x)=\sqrt{x}$ is uniformly continuous on $[0,1]$.
+ \item If $f:I\to J$ and $g:J\to\R$ are uniformly continuous, show that $g\circ f$ is uniformly continuous on $I$.
+\end{enumerate}
+\end{rcexercise}
+%\small \textbf{Hint for (b):} For $x,y\ge0$, $|\sqrt{x}-\sqrt{y}|\le\sqrt{|x-y|}$.
+\end{frame}
+
+\begin{frame}{Exercise: Extreme Values and IVT}
+\begin{rcexercise}{4}
+\begin{enumerate}
+ \item Let $f:[a,b]\to\R$ be continuous. Suppose that for every $x\in[a,b]$ there exists $y\in[a,b]$ with
+ \[
+ |f(y)|\le\tfrac12|f(x)|.
+ \]
+ Prove that $f(c)=0$ for some $c\in[a,b]$.
+ \item Let $f:[a,b)\to\R$ be continuous, where $a<b$, and let $x_n,y_n\in[a,b)$ satisfy
+ \[
+ x_n\to b,\quad y_n\to b,\quad f(x_n)\to A,\quad f(y_n)\to B,
+ \]
+ with $A\ne B$. For any $\eta$ strictly between $A$ and $B$, prove that there is a sequence $z_n\in[a,b)$ with $z_n\to b$ and $f(z_n)\to\eta$.
+\end{enumerate}
+\end{rcexercise}
+\end{frame}
+
+\begin{frame}{Exercise: Uniform Continuity and Fixed Points}
+\begin{rcexercise}{5}
+\begin{enumerate}
+ \item Let $a\in\R$ and let $f:(a,+\infty)\to\R$ be continuous. Suppose that both limits
+ \[
+ \lim_{x\to a^+}f(x)\in\R,\qquad \lim_{x\to+\infty}f(x)\in\R
+ \]
+ exist and are finite. Prove that $f$ is uniformly continuous on $(a,+\infty)$.
+ \item Suppose $f:\R\to\R$ satisfies
+ \[
+ |f(x)-f(y)|\le k|x-y|\qquad(x,y\in\R),\quad 0<k<1.
+ \]
+ Prove that $f$ has a fixed point $c\in\R$, i.e., $f(c)=c$. Is the fixed point unique?
+\end{enumerate}
+\end{rcexercise}
+\end{frame}
+\begin{frame}{Exercise: True or False?}
+  \textbf{Draw a ``$\times$''} before the statements that you think are \textbf{correct.} 
+\small 
+\begin{enumerate}
+    \item Suppose $f:\mathbb{R}\to\mathbb{R}$ is continuous
+    and $f(x)>0$ for every rational number $x$.
+    Then $f(x)>0$ for every $x\in\mathbb{R}$.
+
+    \item If $f:\mathbb{R}\to\mathbb{R}$ is continuous,
+    then the preimage of every bounded subset of
+    $\mathbb{R}$ is bounded.
+
+    \item Every continuous function
+    $f:[0,1]\to[0,1]$ has exactly one fixed point.
+
+    \item Among the following four functions,
+    exactly three are uniformly continuous
+    on their respective domains:
+    \[
+    \begin{aligned}
+        f_1(x)&=x^2,        &&x\in(0,1),\\
+        f_2(x)&=\sqrt{x},   &&x\in(0,1),\\
+        f_3(x)&=\sin(1/x),  &&x\in(0,1),\\
+        f_4(x)&=\frac{1}{x},&&x\in(1,\infty).
+    \end{aligned}
+    \]
+    \item If $f:[a,b]\to\mathbb{R}$ is continuous
+    and injective, then its inverse
+    $f^{-1}:f([a,b])\to[a,b]$ is uniformly continuous.
+
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{block}{Conceptual chain}
+\[
+ \text{Limits}\ \longrightarrow\ \text{Continuity}
+ \ \longrightarrow\ \begin{cases}
+ \text{IVT and fixed points},\\
+ \text{extreme values},\\
+ \text{continuous inverses},\\
+ \text{uniform continuity}.
+ \end{cases}
+\]
+\end{block}
+\end{frame}
+
+\begin{frame}{Key Takeaways from the Sample Exam}
+\begin{enumerate}
+    \item \textbf{Passing Limits Through Continuous Functions}\\
+    Establish convergence before applying
+    $a_{n+1}=f(a_n)\Rightarrow L=f(L)$.
+
+    \item \textbf{Epsilon--Delta Proofs}\\
+    Control denominators and other problematic terms before choosing $\delta$.
+
+    \item \textbf{Intermediate Value Theorem}\\
+    Transform an existence problem into finding a zero of a continuous auxiliary function.
+
+    \item \textbf{Images and Preimages}\\
+    Continuity preserves openness under preimages, not necessarily under images.
+
+    \item \textbf{Exceptional Points}\\
+    Check points excluded by algebraic manipulations separately.
+
+    \item \textbf{Lipschitz $\Rightarrow$ Uniform Continuity}\\
+    Know the implications, and construct counterexamples to their converses.
+\end{enumerate}
+
+\end{frame}
+\begin{frame}
+\large \textbf{References:}
+\vspace{0.5em}
+\begin{itemize}
+  \item Horst Hohberger, \textit{math186\_all\_lecture\_slides (2026)}
+  \item \textit{MATH1860J Midterm RC}, 25 Fall
+\end{itemize}
+\vspace{0.7cm}
+\huge \textbf{Thanks for Listening!} \\
+\vspace{0.7cm}
+\huge \textbf{Good Luck on Your Midterm!}
+\end{frame}
+\end{document}

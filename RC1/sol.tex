@@ -1,0 +1,368 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.4cm}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=NavyBlue, urlcolor=NavyBlue}
+
+\definecolor{JG}{RGB}{0,110,90}
+\definecolor{NavyBlue}{RGB}{0,32,96}
+\definecolor{BoxBG}{RGB}{235,247,244}
+
+\titleformat{\section}{\large\bfseries\color{JG}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{JG}}{\thesubsection}{0.6em}{}
+
+\newtcolorbox{exbox}[1]{
+  colback=BoxBG, colframe=JG, coltitle=white, colbacktitle=JG,
+  fonttitle=\bfseries, title={#1}, breakable, boxrule=0.6pt, arc=1.5pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt
+}
+
+\newcommand{\sol}{\vspace{2pt}\noindent\textbf{Solution.}\ }
+
+\title{\color{JG}\textbf{MATH1860J RC 01 Exercise Solutions}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{spacing}{1.2}
+\begin{center}
+\textcolor{gray}{\small Yu Shuhan, 26FA, SJTU GC \\ Complete solutions to Exercises 1--9}
+\end{center}
+%=========================================================
+\section*{Exercise 1: Logic Operations}
+\begin{exbox}{Exercise 1}
+(1) Prove that $A \Leftrightarrow B \equiv \lnot\big[(\lnot A \land B)\lor(\lnot B\land A)\big]$.\\
+(2) Write the negation of each of the following statements:
+$\forall x\in X,\exists y\in Y: E(x,y,z)$; \quad
+$\forall \epsilon>0,\exists \delta>0: |x-a|<\delta\implies |f(x)-f(a)|<\epsilon$.
+\end{exbox}
+
+\sol (1.1) We verify the identity with a truth table.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{cc|c|cc|c|c}
+\hline
+$A$ & $B$ & $A\Leftrightarrow B$ & $\lnot A\land B$ & $\lnot B\land A$ & $(\lnot A\land B)\lor(\lnot B\land A)$ & $\lnot[(\lnot A\land B)\lor(\lnot B\land A)]$\\
+\hline
+T&T&T&F&F&F&T\\
+T&F&F&F&T&T&F\\
+F&T&F&T&F&T&F\\
+F&F&T&F&F&F&T\\
+\hline
+\end{tabular}
+\end{center}
+
+The third column ($A\Leftrightarrow B$) and the last column agree in every row, so the identity holds.
+
+\sol (1.2) We give a deductive proof using the laws of propositional equivalence.
+\[
+\begin{aligned}
+\lnot\big[(\lnot A\land B)\lor(\lnot B\land A)\big]
+&\equiv \lnot(\lnot A\land B)\land\lnot(\lnot B\land A)
+&&\text{(De Morgan)}\\
+&\equiv (A\lor\lnot B)\land(B\lor\lnot A)
+&&\text{(De Morgan + double negation)}\\
+&\equiv (A\land B)\lor(\lnot A\land\lnot B)
+&&\text{(distributivity, then } P\land\lnot P\equiv F,\ F\lor P\equiv P\text{)}\\
+&\equiv A\Leftrightarrow B
+&&\text{(definition of the biconditional)}
+\end{aligned}
+\]
+Hence the identity holds.
+
+\textbf{Remark.} The inner expression $(\lnot A\land B)\lor(\lnot B\land A)$ is exactly the \emph{exclusive or} $A\oplus B$ (true precisely when $A,B$ differ). The identity above is therefore just the familiar fact that the biconditional is the negation of XOR: $A\Leftrightarrow B \equiv \lnot(A\oplus B)$, i.e.\ an XNOR.
+
+\sol (2) The mechanical rule for negation: swap every $\forall$ with $\exists$ (and vice versa) without changing the order, negate the innermost predicate, and use $\lnot(P\Rightarrow Q)\equiv P\land\lnot Q$ for implications.
+\begin{itemize}
+\item Negation of $\forall x\in X,\exists y\in Y: E(x,y,z)$:
+\[
+\exists x\in X,\ \forall y\in Y:\ \lnot E(x,y,z).
+\]
+\item Negation of $\forall \epsilon>0,\exists \delta>0: |x-a|<\delta\implies |f(x)-f(a)|<\epsilon$:
+\[
+\exists \epsilon>0,\ \forall \delta>0:\ |x-a|<\delta\ \land\ |f(x)-f(a)|\ge \epsilon.
+\]
+This is precisely the standard $\varepsilon$-$\delta$ statement of ``$f$ is \emph{not} continuous at $a$''.
+\end{itemize}
+
+%=========================================================
+\section*{Exercise 2: True or False}
+\begin{exbox}{Exercise 2}
+\begin{enumerate}[label=(\arabic*)]
+\item For all sets $A,B,C$: $A\setminus(B\cup C)=(A\setminus B)\cap(A\setminus C)$.
+\item If $A,B$ are finite, then $|A\times B|=|A|\cdot|B|$.
+\item For all sets $A,B,C$: if $A\times C=B\times C$ and $C\ne\emptyset$, then $A=B$.
+\item For any set $A$: if $|A|=n$, then $|P(P(A))|=2^{2^n}$.
+\end{enumerate}
+\end{exbox}
+
+\sol All four statements are \textbf{true}.
+
+\textbf{(1) True.} $A\setminus(B\cup C)=A\cap(B\cup C)^c=A\cap(B^c\cap C^c)=(A\cap B^c)\cap(A\cap C^c)=(A\setminus B)\cap(A\setminus C)$.
+
+\textbf{(2) True.} For each $a\in A$, the ``slice'' $\{a\}\times B$ is in bijection with $B$, so it has $|B|$ elements. There are $|A|$ such pairwise disjoint slices, and summing gives $|A|\cdot|B|$.
+
+\textbf{(3) True.} Since $C\ne\emptyset$, fix some $c\in C$. For any $a\in A$, $(a,c)\in A\times C=B\times C$, so $a\in B$; hence $A\subseteq B$. Symmetrically $B\subseteq A$. So $A=B$. (Without the hypothesis $C\ne\emptyset$ the claim fails: $A\times\emptyset=B\times\emptyset=\emptyset$ for \emph{every} $A,B$.)
+
+\textbf{(4) True.} $|P(A)|=2^n$. Viewing $P(A)$ as a set of size $m:=2^n$, we get $|P(P(A))|=2^m=2^{2^n}$.
+
+%=========================================================
+\section*{Exercise 3: Propositional and Set Operations}
+\begin{exbox}{Exercise 3}
+Prove using a truth table: $(A\lor B)\land C\equiv (A\land C)\lor(B\land C)$.\\
+Prove using set language (a Venn diagram may help): $(A\cup B)\cap C=(A\cap C)\cup(B\cap C)$.
+\end{exbox}
+
+\sol Truth table:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{ccc|c|c|cc|c}
+\hline
+$A$&$B$&$C$&$A\lor B$&$(A\lor B)\land C$&$A\land C$&$B\land C$&$(A\land C)\lor(B\land C)$\\
+\hline
+T&T&T&T&T&T&T&T\\
+T&T&F&T&F&F&F&F\\
+T&F&T&T&T&T&F&T\\
+T&F&F&T&F&F&F&F\\
+F&T&T&T&T&F&T&T\\
+F&T&F&T&F&F&F&F\\
+F&F&T&F&F&F&F&F\\
+F&F&F&F&F&F&F&F\\
+\hline
+\end{tabular}
+\end{center}
+The two columns agree in every row, so the equivalence holds.
+
+Set identity (via elements — this is just the propositional logic above applied to ``membership''):
+\[
+x\in(A\cup B)\cap C \iff (x\in A\lor x\in B)\land x\in C \iff (x\in A\land x\in C)\lor(x\in B\land x\in C)
+\]
+\[
+\iff x\in(A\cap C)\lor x\in(B\cap C)\iff x\in(A\cap C)\cup(B\cap C).
+\]
+
+%=========================================================
+\section*{Exercise 4: The ``All People Are the Same Color'' Paradox}
+\begin{exbox}{Exercise 4}
+Let $M$ be a finite set of ``people''. Claim: for all $a,b\in M$, $a=b$.\\
+Purported induction: the case $|M|=1$ is trivial; assume the claim holds for $n$ people, and let $|M|=n+1$. For $a,b\in M$, set $M_a=M\setminus\{a\}$, $M_b=M\setminus\{b\}$, and pick $c\in M_a\cap M_b$; then $a=c=b$. Where is the flaw?
+\end{exbox}
+
+\sol The flaw is in the inductive step from $n=1$ to $n=2$ (i.e.\ $|M|=2$).
+
+The inductive step needs a common element $c$ in $M_a=M\setminus\{a\}$ and $M_b=M\setminus\{b\}$ (each of size $n$). In general $M_a\cap M_b=M\setminus\{a,b\}$ has $n-1$ elements, so we need $n-1\ge1$, i.e.\ $n\ge2$, to guarantee $c$ exists.
+
+But when $|M|=n+1=2$ (i.e.\ $n=1$), we have $M_a=\{b\}$ and $M_b=\{a\}$, which are \emph{disjoint} (since $a\ne b$) — no such $c$ exists at all! So the very first transition, from ``true for 1 person'' to ``true for 2 people'', is invalid, and the whole chain of induction breaks right at its source — even though every step for $n\ge2$ ``looks'' fine on its own. The moral: an inductive step must be checked rigorously for \textbf{every} $n\ge n_0$, especially at the boundary case where it is most likely to fail.
+
+%=========================================================
+\section*{Exercise 5: Fibonacci Numbers}
+\begin{exbox}{Exercise 5}
+Use mathematical induction to find a closed-form formula for $F_0=0,\ F_1=1,\ F_n=F_{n-1}+F_{n-2}\ (n\ge2)$.
+\end{exbox}
+
+\sol \textbf{Finding the formula.} Guess a solution of the form $F_n=x^n$. Substituting into the recurrence gives the characteristic equation
+\[
+x^2=x+1\ \Longrightarrow\ x^2-x-1=0\ \Longrightarrow\ x=\frac{1\pm\sqrt5}{2}.
+\]
+Let $\varphi=\dfrac{1+\sqrt5}{2}$ (the golden ratio) and $\psi=\dfrac{1-\sqrt5}{2}$; both satisfy
+\[
+\varphi^2=\varphi+1,\qquad \psi^2=\psi+1. \tag{$\ast$}
+\]
+Set $F_n=A\varphi^n+B\psi^n$. From $F_0=0$ we get $A+B=0$, i.e.\ $B=-A$. From $F_1=1$ we get $A(\varphi-\psi)=1$; since $\varphi-\psi=\sqrt5$, we obtain $A=\dfrac{1}{\sqrt5}$, $B=-\dfrac{1}{\sqrt5}$. This gives Binet's formula:
+\[
+F_n=\frac{\varphi^n-\psi^n}{\sqrt5}=\frac{1}{\sqrt5}\left[\left(\frac{1+\sqrt5}{2}\right)^{\!n}-\left(\frac{1-\sqrt5}{2}\right)^{\!n}\right].
+\]
+
+\textbf{Rigorous verification by (strong) induction.}
+\begin{itemize}
+\item \emph{Base cases} $n=0,1$: direct substitution gives $F_0=0$, $F_1=1$, as required.
+\item \emph{Inductive hypothesis}: suppose for some $k\ge1$ the formula holds for both $n=k-1$ and $n=k$.
+\item \emph{Inductive step}:
+\[
+F_{k+1}=F_k+F_{k-1}=\frac{\varphi^k-\psi^k}{\sqrt5}+\frac{\varphi^{k-1}-\psi^{k-1}}{\sqrt5}=\frac{\varphi^{k-1}(\varphi+1)-\psi^{k-1}(\psi+1)}{\sqrt5}.
+\]
+By $(\ast)$, $\varphi+1=\varphi^2$ and $\psi+1=\psi^2$, so
+\[
+F_{k+1}=\frac{\varphi^{k-1}\varphi^2-\psi^{k-1}\psi^2}{\sqrt5}=\frac{\varphi^{k+1}-\psi^{k+1}}{\sqrt5},
+\]
+i.e.\ the formula also holds for $n=k+1$.
+\end{itemize}
+Since the recurrence is second order, we used two base cases together with strong induction; the formula holds for all $n\ge0$. 
+
+%=========================================================
+\section*{Exercise 6: Irrational Numbers}
+\begin{exbox}{Exercise 6}
+Prove that $\sqrt2+\sqrt3$ is irrational.
+\end{exbox}
+\sol Assume, for the sake of contradiction, that
+\[
+    \sqrt{2}+\sqrt{3}
+\]
+is rational. Let
+\[
+    r=\sqrt{2}+\sqrt{3}\in\mathbb{Q}.
+\]
+Squaring both sides gives
+\[
+    r^2=(\sqrt{2}+\sqrt{3})^2
+        =2+3+2\sqrt{6}
+        =5+2\sqrt{6}.
+\]
+Hence
+\[
+    2\sqrt{6}=r^2-5.
+\]
+Since \(r\in\mathbb{Q}\), we have \(r^2-5\in\mathbb{Q}\). Therefore
+\[
+    \sqrt{6}=\frac{r^2-5}{2}\in\mathbb{Q}.
+\]
+So it would follow that \(\sqrt{6}\) is rational.
+
+Now suppose that \(\sqrt{6}\in\mathbb{Q}\). Then there exist positive
+integers \(a,b\) with \(\gcd(a,b)=1\) such that
+\[
+    \sqrt{6}=\frac{a}{b}.
+\]
+Squaring yields
+\[
+    6=\frac{a^2}{b^2},
+\]
+so
+\[
+    a^2=6b^2=2\cdot 3\cdot b^2.
+\]
+Thus \(a^2\) is divisible by \(2\) and by \(3\). Since \(2\) and \(3\) are
+prime, \(a\) is divisible by \(2\) and by \(3\). Hence
+\[
+    6\mid a.
+\]
+Write
+\[
+    a=6k
+\]
+for some integer \(k\). Substituting into \(a^2=6b^2\), we get
+\[
+    (6k)^2=6b^2,
+\]
+so
+\[
+    36k^2=6b^2,
+\]
+and therefore
+\[
+    6k^2=b^2.
+\]
+Hence \(b^2\) is divisible by \(6\). Since \(2\) and \(3\) are prime, it
+follows that \(b\) is divisible by \(2\) and by \(3\). Therefore
+\[
+    6\mid b.
+\]
+But then \(6\mid a\) and \(6\mid b\), contradicting the assumption that
+\(\gcd(a,b)=1\).
+
+Therefore \(\sqrt{6}\) is irrational. Since assuming
+\(\sqrt{2}+\sqrt{3}\in\mathbb{Q}\) forces \(\sqrt{6}\in\mathbb{Q}\), we
+obtain a contradiction. Hence
+$\sqrt{2}+\sqrt{3}$ is irrational.
+
+%=========================================================
+\section*{Exercise 7: $\mathbb R=\operatorname{int}A\cup\operatorname{ext}A\cup\partial A$}
+\begin{exbox}{Exercise 7}
+Prove that $\mathbb R=\operatorname{int}A\cup\operatorname{ext}A\cup\partial A$, and think about sets that are both open and closed.
+\end{exbox}
+
+\sol \textbf{Covering.} Let $x\in\mathbb R$ be arbitrary. Suppose $x\notin\operatorname{int}A$ and $x\notin\operatorname{ext}A$. Then:
+\begin{itemize}
+\item $x\notin\operatorname{int}A$ means: for every $\varepsilon>0$, $(x-\varepsilon,x+\varepsilon)\not\subset A$, i.e.\ it meets $A^c$;
+\item $x\notin\operatorname{ext}A$ means: for every $\varepsilon>0$, $(x-\varepsilon,x+\varepsilon)\cap A\ne\emptyset$.
+\end{itemize}
+Together these are exactly the definition of $x\in\partial A$. So $\mathbb R\setminus(\operatorname{int}A\cup\operatorname{ext}A)\subseteq\partial A$, giving
+\[
+\mathbb R=\operatorname{int}A\cup\operatorname{ext}A\cup\partial A.
+\]
+
+\textbf{Pairwise disjointness.} If $x\in\operatorname{int}A$, pick $\varepsilon_0$ with $(x-\varepsilon_0,x+\varepsilon_0)\subset A$; this neighborhood is disjoint from $A^c$, so $x\notin\operatorname{ext}A$, and it also fails the requirement in the definition of $\partial A$ that ``every $\varepsilon$-neighborhood meets $A^c$'', so $x\notin\partial A$. Similarly $\operatorname{ext}A$ is disjoint from the other two. Hence the three sets are pairwise disjoint and partition $\mathbb R$. 
+
+\textbf{On sets that are both open and closed (clopen).} Suppose $A$ is clopen. Since $A$ is closed, $\partial A\subset A$ (as $\overline A=A\cup\partial A=A$); since $A$ is open, $A=\operatorname{int}A$, so $A$ contains no boundary points, i.e.\ $\partial A\cap A=\emptyset$. Combining these, $\partial A=\emptyset$. Then $\mathbb R=\operatorname{int}A\cup\operatorname{ext}A=A\cup A^c$, i.e.\ $A$ and $A^c$ are both open and together split $\mathbb R$ completely. Since $\mathbb R$ (with the usual topology) is connected, it cannot be partitioned into two nonempty disjoint open sets, so either $A=\emptyset$ or $A=\mathbb R$. \textbf{That is, the only clopen subsets of $\mathbb R$ are $\emptyset$ and $\mathbb R$ itself.}
+
+%=========================================================
+\section*{Exercise 8: Open and Closed Sets}
+\begin{exbox}{Exercise 8}
+Prove:\\
+(a) An arbitrary union of open sets is open; \quad
+(b) An arbitrary intersection of closed sets is closed;\\
+(c) A finite intersection of open sets is open; \quad
+(d) A finite union of closed sets is closed.
+\end{exbox}
+
+\sol \textbf{(a).} Let $x\in\bigcup_\alpha G_\alpha$. Then $x\in G_\beta$ for some $\beta$. Since $G_\beta$ is open, there is $\varepsilon>0$ with $(x-\varepsilon,x+\varepsilon)\subset G_\beta\subset\bigcup_\alpha G_\alpha$. So $x$ is an interior point of the union, and the union is open.
+
+\textbf{(b).} By De Morgan's law, $\left(\bigcap_\alpha F_\alpha\right)^c=\bigcup_\alpha F_\alpha^c$. Each $F_\alpha^c$ is open (since $F_\alpha$ is closed), so by (a) this union is open, hence the complement of $\bigcap_\alpha F_\alpha$ is open, i.e.\ $\bigcap_\alpha F_\alpha$ is closed.
+
+\textbf{(c).} Let $x\in\bigcap_{i=1}^n G_i$. For each $i$, there is $\varepsilon_i>0$ with $(x-\varepsilon_i,x+\varepsilon_i)\subset G_i$. Take $\varepsilon=\min\{\varepsilon_1,\dots,\varepsilon_n\}$ — \textbf{since there are only finitely many}, this minimum is still $\varepsilon>0$ (with infinitely many $\varepsilon_i$, the infimum could be $0$, which is exactly why this fails for infinite intersections). Then $(x-\varepsilon,x+\varepsilon)\subset\bigcap_{i=1}^n G_i$, so the intersection is open.
+
+\textbf{(d).} By De Morgan's law, $\left(\bigcup_{i=1}^n F_i\right)^c=\bigcap_{i=1}^n F_i^c$; each $F_i^c$ is open, so by (c) the finite intersection is open, hence the complement of the union is open, i.e.\ $\bigcup_{i=1}^n F_i$ is closed.
+
+\section*{Exercise 9: Boundedness}
+\begin{exbox}{Exercise 9}
+Consider the set $U \subset \mathbb{R}$, where $U = A \cup B \cup C$ with
+\begin{align*}
+A &= \{x \in \mathbb{R} : 0 < x \le 1\}, \\
+B &= \{x \in \mathbb{R} : x = 2 - 1/n, \; n \in \mathbb{N} \setminus \{0\}\}, \\
+C &= \{x \in \mathbb{R} : x = -1/n, \; n \in \mathbb{N} \setminus \{0\}\}.
+\end{align*}
+State $\min U$, $\max U$, $\inf U$, $\sup U$. If one or more of these do not exist, simply state this.
+\end{exbox}
+\sol 
+\[
+\min U = -1, \quad \max U \text{ Does not Exist}, \quad \inf U = -1, \quad \sup U = 2.
+\]
+\end{spacing}
+\begin{comment}
+%=========================================================
+\section*{Proof of Cantor's Theorem}
+
+\begin{tcolorbox}[colback=BoxBG, colframe=JG, coltitle=white, colbacktitle=JG, fonttitle=\bfseries, title={Theorem (Cantor)}, boxrule=0.6pt, arc=1.5pt]
+For any set $A$, $|A|<|P(A)|$, where $P(A)$ is the power set of $A$.
+\end{tcolorbox}
+
+The strict inequality ``$<$'' contains two parts: (i) there is an injection from $A$ to $P(A)$ (so $|A|\le|P(A)|$); (ii) there is no surjection from $A$ to $P(A)$, hence no bijection, so $|A|\ne|P(A)|$. Together these give the strict inequality.
+
+\subsection*{Step 1: $|A|\le|P(A)|$}
+Define $f:A\to P(A)$ by $f(a)=\{a\}$. If $f(a)=f(b)$, i.e.\ $\{a\}=\{b\}$, then $a=b$, so $f$ is injective. Hence there is an injection from $A$ into $P(A)$, so $|A|\le|P(A)|$.
+
+\subsection*{Step 2: There is no surjection from $A$ onto $P(A)$ (diagonal argument)}
+Suppose, for contradiction, that there is a surjection $g:A\to P(A)$. Define the ``diagonal set''
+\[
+D:=\{a\in A \mid a\notin g(a)\}\ \subseteq A.
+\]
+Clearly $D\in P(A)$. Since $g$ is surjective, there exists $a_0\in A$ with $g(a_0)=D$.
+
+Now ask: is $a_0\in D$?
+\begin{itemize}
+\item If $a_0\in D$, then by the definition of $D$ we must have $a_0\notin g(a_0)=D$ — a contradiction.
+\item If $a_0\notin D$, then since $D=g(a_0)$ we have $a_0\notin g(a_0)$, which is exactly the condition for $a_0\in D$ — a contradiction.
+\end{itemize}
+Either way we reach a contradiction, so no such surjection $g$ can exist.
+
+\subsection*{Conclusion}
+By Step 1, $|A|\le|P(A)|$. By Step 2, there is no bijection $A\to P(A)$ (a bijection would in particular be a surjection, contradicting Step 2), so $|A|\ne|P(A)|$. Combining the two:
+\[
+|A|<|P(A)|. \qquad\blacksquare
+\]
+
+\begin{tcolorbox}[colback=white, colframe=gray, title={Remark}, fonttitle=\bfseries\color{black}, coltitle=black, colbacktitle=gray!20, boxrule=0.4pt, arc=1.5pt]
+This argument is essentially the same ``diagonal self-reference'' trick as Russell's paradox set $S=\{x\mid x\notin x\}$ seen earlier in the notes — the set $D=\{a\in A\mid a\notin g(a)\}$ is exactly Russell's construction restricted to $A$ and applied to a hypothetical surjection $g$. This is also the mechanism behind Cantor's paradox (``there is no set of all sets''): if $U$ were the set of all sets, then $P(U)\subseteq U$ would give $|U|\ge|P(U)|$, directly contradicting Cantor's Theorem $|U|<|P(U)|$.
+\end{tcolorbox}
+\end{comment}
+\end{document}
