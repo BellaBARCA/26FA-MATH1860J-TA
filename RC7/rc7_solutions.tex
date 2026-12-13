@@ -1,0 +1,212 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=24mm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=JungleGreen,urlcolor=JungleGreen}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\solution}[2]{\subsection*{Exercise #1: #2}}
+\title{MATH1860J Recitation Class 07\\Exercise Solutions}
+\author{Shuhan Yu}
+\date{Fall Term 2026}
+\begin{document}
+\maketitle
+Spivak references use \emph{Calculus}, third edition (1994).
+
+\solution{1}{Cauchy criterion (Spivak 23--22, p.~489)}
+Set $m=\lfloor n/2\rfloor$. Since the terms are decreasing,
+\[
+0\le (n-m)a_n\le\sum_{k=m+1}^n a_k.
+\]
+The right side tends to zero by the Cauchy criterion, since $m\to\infty$.
+As $n/(n-m)\le2$, we get
+$0\le na_n\le2\sum_{k=m+1}^n a_k\to0$.
+The decreasing hypothesis is essential to this estimate.
+
+\solution{2}{Comparison test (Spivak 23--1(i), p.~482)}
+For every real $\theta$,
+\[
+\left|\frac{\sin(n\theta)}{n^2}\right|\le\frac1{n^2}.
+\]
+The $p$-series with $p=2$ converges, so the given series converges
+\textbf{absolutely for every $\theta\in\mathbb R$}.
+
+\solution{3}{Limit comparison (Spivak 23--24, p.~489)}
+Suppose first that $a_n\to0$. For $b_n=a_n/(1+a_n)$,
+$b_n/a_n=1/(1+a_n)\to1$, so limit comparison gives divergence of $\sum b_n$.
+
+If $a_n\not\to0$, there are $\varepsilon>0$ and infinitely many $n$ with
+$a_n\ge\varepsilon$. For these $n$, $b_n\ge\varepsilon/(1+\varepsilon)$.
+Thus $b_n\not\to0$, and $\sum b_n$ diverges by the term test.
+
+The converse \textbf{holds}: $0<b_n\le a_n$, so divergence of $\sum b_n$
+implies divergence of $\sum a_n$ by comparison. This also explains why one
+cannot use the ratio limit $b_n/a_n\to1$ without first establishing $a_n\to0$.
+
+\solution{4}{Root test (Spivak 23--1(xi), p.~483)}
+With $a_n=(\ln n)^{-n}$, we have
+\[
+\sqrt[n]{a_n}=\frac1{\ln n}\longrightarrow0<1.
+\]
+Thus the series \textbf{converges}. The initial term with $\ln2<1$ does not affect convergence.
+
+\solution{5}{Ratio test (Spivak 23--1(xix), p.~483)}
+For $a_n=2^n n!/n^n$,
+\[
+\frac{a_{n+1}}{a_n}
+=2\left(\frac n{n+1}\right)^n\longrightarrow\frac2e<1.
+\]
+The series \textbf{converges} by the ratio test.
+
+\solution{6}{Ratio comparison (Spivak 23--1(vii), p.~483)}
+Let $a_n=n^2/n!$ and $b_n=2^{-n}$. Then
+\[
+\frac{a_{n+1}}{a_n}=\frac{n+1}{n^2}\le\frac12
+=\frac{b_{n+1}}{b_n}\qquad(n\ge3).
+\]
+Since $\sum b_n$ converges, ratio comparison shows that $\sum a_n$
+\textbf{converges}. Explicitly, $a_n/b_n$ is eventually nonincreasing, so
+$a_n\le Cb_n$ eventually for a fixed $C>0$.
+
+\solution{7}{Raabe's test (Spivak 23--1(xvii), p.~483)}
+For $a_n=1/(n^2\ln n)$, write
+\[
+r_n=\frac{a_{n+1}}{a_n}
+=\left(\frac n{n+1}\right)^2\frac{\ln n}{\ln(n+1)}.
+\]
+Set $u_n=(n/(n+1))^2$ and $v_n=\ln n/\ln(n+1)$. Then
+\[
+n(1-u_n)\to2,\qquad
+n(1-v_n)=\frac{n\ln(1+1/n)}{\ln(n+1)}\to0.
+\]
+Using $1-u_nv_n=(1-u_n)+u_n(1-v_n)$ gives $n(1-r_n)\to2$.
+Choose $p=3/2$. Eventually $n(1-r_n)\ge3/2$, or
+$r_n\le1-3/(2n)$. The stated form of Raabe's test proves \textbf{convergence}.
+
+\solution{8}{Weierstrass M-test (Spivak 24--8, p.~510)}
+From $(\sqrt n\,|x|-1)^2\ge0$, we obtain
+$2\sqrt n\,|x|\le1+nx^2$. Hence, for every $x\in\mathbb R$,
+\[
+\left|\frac{x}{n(1+nx^2)}\right|\le\frac1{2n^{3/2}}=:M_n.
+\]
+Since $\sum M_n<\infty$, the M-test gives \textbf{uniform convergence on
+$\mathbb R$} and pointwise absolute convergence. Each summand is continuous,
+so the sum is continuous as well.
+
+\solution{9}{Dirichlet's test (Spivak 23--19(c), p.~488)}
+If $x\notin2\pi\mathbb Z$, then $e^{ix}\ne1$ and
+\[
+\sum_{n=1}^N e^{inx}
+=\frac{e^{ix}(1-e^{iNx})}{1-e^{ix}},\qquad
+\left|\sum_{n=1}^N\cos(nx)\right|
+\le\frac2{|1-e^{ix}|}.
+\]
+Thus the partial sums of $\cos(nx)$ are bounded for each fixed such $x$.
+Since $1/n$ decreases to zero, Dirichlet's test proves convergence.
+For $x\in2\pi\mathbb Z$, all cosines equal $1$, and the series is the
+divergent harmonic series. Exercise 19 establishes that convergence here
+is conditional whenever it occurs.
+
+\solution{10}{Alternating-series remainder (Spivak 23--6, p.~485)}
+Let $S_N=\sum_{n=1}^N(-1)^{n+1}a_n$ with $a_n\downarrow0$.
+The even partial sums increase and the odd partial sums decrease, since
+\[
+S_{2m+2}-S_{2m}=a_{2m+1}-a_{2m+2}\ge0,
+\quad S_{2m+3}-S_{2m+1}=-a_{2m+2}+a_{2m+3}\le0.
+\]
+They have the same limit $S$ because $S_{2m+1}-S_{2m}=a_{2m+1}\to0$.
+Consequently $S$ lies between $S_N$ and $S_{N+1}$, and
+\[
+0\le(-1)^N(S-S_N)\le a_{N+1}.
+\]
+Therefore $|S-S_N|\le a_{N+1}$; the remainder is nonnegative for even $N$
+and nonpositive for odd $N$, matching the first omitted term (or equaling zero).
+
+\solution{11}{Condensation (Spivak 23--1(xvi), p.~483)}
+The terms $a_n=1/[n(\ln n)^2]$ are positive and decreasing for $n\ge2$.
+Discarding finitely many initial terms is harmless. The condensed series is
+\[
+\sum_{k=1}^\infty 2^k a_{2^k}
+=\frac1{(\ln2)^2}\sum_{k=1}^\infty\frac1{k^2},
+\]
+which converges. Hence the original series \textbf{converges}.
+
+
+\solution{12}{Logarithmic powers}
+Since $a_n=(\ln n)^{-\ln n}=n^{-\ln\ln n}$, for all sufficiently large $n$
+we have $\ln\ln n\ge2$ and hence $0<a_n\le n^{-2}$.
+The series \textbf{converges} by comparison. This avoids the more elaborate
+integral argument suggested in the related Spivak problem 23--3(b).
+
+\solution{13}{Sine series}
+For $0<x<\pi$, every term is positive and
+\[
+\frac{\sin(x/n)}{1/n}=n\sin(x/n)
+=x\frac{\sin(x/n)}{x/n}\longrightarrow x>0.
+\]
+Limit comparison with the harmonic series shows \textbf{divergence to $+\infty$}.
+
+\solution{14}{Cosine difference}
+For every real $t$, $0\le1-\cos t=2\sin^2(t/2)\le t^2/2$.
+Thus, for every fixed $x\in\mathbb R$,
+\[
+0\le1-\cos(x/n)\le\frac{x^2}{2n^2}.
+\]
+The series \textbf{converges absolutely for every real $x$} by comparison.
+For $x=0$ it is identically zero.
+
+\solution{15}{Factorial series}
+The term at $n=0$ is zero; apply the ratio test to the positive tail $n\ge1$.
+For $a_n=4n(n+2)!/(2n)!$,
+\[
+\frac{a_{n+1}}{a_n}
+=\frac{(n+1)(n+3)}{n(2n+2)(2n+1)}
+=\frac{n+3}{2n(2n+1)}\longrightarrow0.
+\]
+The series \textbf{converges}.
+
+\solution{16}{Borderline ratio}
+For $a_n=(2n)!/[4^n(n+1)!n!]$,
+\[
+\frac{a_{n+1}}{a_n}=\frac{2n+1}{2n+4},\qquad
+n\left(1-\frac{a_{n+1}}{a_n}\right)=\frac{3n}{2n+4}\longrightarrow\frac32.
+\]
+The ordinary ratio limit is $1$ and is inconclusive. Choose $p=5/4$;
+eventually $a_{n+1}/a_n\le1-p/n$, so Raabe's test proves \textbf{convergence}.
+No Stirling approximation is needed.
+
+\solution{17}{Logarithmic difference}
+For $t\ge0$,
+\[
+0\le t-\ln(1+t)=\int_0^t\frac{u}{1+u}\,du\le\frac{t^2}{2}.
+\]
+Take $t=1/n$ and compare with $\sum 1/(2n^2)$. The series \textbf{converges}.
+Its partial sums are $H_N-\ln(N+1)$, so its sum is Euler's constant $\gamma$,
+where $H_N=\sum_{n=1}^N1/n$ and $\gamma=\lim_N(H_N-\ln N)$.
+
+\solution{18}{Term test}
+For $n\ge2$,
+$n\ln(1-1/n)\to-1$, hence $(1-1/n)^n\to e^{-1}\ne0$.
+The terms fail the necessary condition for convergence, so the series
+\textbf{diverges to $+\infty$}.
+
+\solution{19}{Absolute or conditional?}
+Exercise 8 gives divergence for $x\in2\pi\mathbb Z$ and convergence otherwise.
+We now show that \emph{absolute convergence never occurs}.
+
+If $x\in\pi\mathbb Z$, $|\cos(nx)|=1$ for every $n$, so the absolute-value
+series is harmonic. If $x\notin\pi\mathbb Z$, use $|t|\ge t^2$ for $|t|\le1$:
+\[
+\sum_{n=1}^N\frac{|\cos(nx)|}{n}
+\ge\sum_{n=1}^N\frac{\cos^2(nx)}{n}
+=\frac12H_N+\frac12\sum_{n=1}^N\frac{\cos(2nx)}{n}.
+\]
+The second sum converges by Exercise 8, since $2x\notin2\pi\mathbb Z$,
+whereas $H_N\to\infty$. Thus the absolute-value series diverges in all cases.
+
+Therefore the original series is \textbf{conditionally convergent for
+$x\notin2\pi\mathbb Z$}, and \textbf{divergent for $x\in2\pi\mathbb Z$}.
+\end{document}

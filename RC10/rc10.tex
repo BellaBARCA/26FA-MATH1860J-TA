@@ -1,0 +1,374 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,tikz}
+\definecolor{rcTeal}{HTML}{009DAA}
+\definecolor{rcMint}{HTML}{C8EAE3}
+\definecolor{rcDark}{HTML}{33898A}
+\definecolor{rcPale}{HTML}{E6F2F0}
+\setbeamercolor{structure}{fg=rcTeal}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{palette primary}{fg=rcTeal,bg=rcMint!85!white}
+\setbeamercolor{palette secondary}{fg=rcTeal,bg=rcMint!70!white}
+\setbeamercolor{palette tertiary}{fg=rcTeal,bg=rcMint!45!white}
+\setbeamercolor{frametitle}{fg=rcTeal,bg=rcMint}
+\setbeamercolor{title}{fg=rcTeal,bg=rcMint}
+\setbeamercolor{subtitle}{fg=rcDark}
+\setbeamercolor{author}{fg=rcTeal}
+\setbeamercolor{institute}{fg=rcTeal}
+\setbeamercolor{date}{fg=rcDark}
+\setbeamercolor{block title}{fg=white,bg=rcDark}
+\setbeamercolor{block body}{fg=black,bg=rcPale}
+\setbeamercolor{block title alerted}{fg=white,bg=rcDark}
+\setbeamercolor{block body alerted}{fg=black,bg=rcPale}
+\setbeamercolor{block title example}{fg=white,bg=rcDark}
+\setbeamercolor{block body example}{fg=black,bg=rcPale}
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamertemplate{items}[triangle]
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries}
+\setbeamerfont{title}{series=\bfseries}
+\setbeamerfont{subtitle}{series=\bfseries}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_\infty}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\Step}{\operatorname{Step}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\exercise}[2]{\begin{block}{Exercise #1}#2\end{block}}
+\title[MATH1860J Recitation 10]{MATH1860J Recitation Class 10}
+\subtitle{Single Variable Integral Calculus: Chapters 21--22}
+\author[MATH1860J Teaching Team]{MATH1860J Teaching Team}
+\institute{SJTU Global College}
+\date[]{Fall Term 2026}
+\AtBeginSection[]{\begin{frame}[plain]\centering\vfill\Large\textcolor{rcTeal}{\insertsectionnumber. \insertsectionhead}\vfill\end{frame}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Outline}\tableofcontents\end{frame}
+\section{Recap of RC9 and Notions of Integration}
+\begin{frame}{Recap of RC9}
+\begin{itemize}
+\item Trigonometric and hyperbolic functions: Euler's formula, inverse functions and derivatives.
+\item Three notions of integration: regulated, Darboux and Riemann.
+\item Primitives and the Fundamental Theorem of Calculus.
+\item Integration techniques: substitution, symmetry and integration by parts.
+\end{itemize}
+\begin{block}{Today's objectives}
+Prove integrability, select an appropriate integration technique, justify convergence of improper integrals, and use integration to study series and Taylor expansions.
+\end{block}
+\end{frame}
+
+\begin{frame}{Regulated Functions and the Integral}
+\begin{block}{Regulated functions}
+A function on $[a,b]$ is regulated iff it is a uniform limit of step functions, or equivalently iff it has all one-sided limits from inside the interval. Continuous and monotone functions on $[a,b]$ are regulated.
+\end{block}
+The regulated integral is obtained by taking limits of step-function integrals. The estimate
+\[\left|\int_a^b f-\int_a^b g\right|\le(b-a)\norm{f-g}\]
+explains why uniform approximation controls the integral.
+\par\medskip
+Changing finitely many values of a regulated function leaves its integral unchanged. The difference is a step function supported on finitely many partition points and has integral zero.
+\end{frame}
+
+\begin{frame}{Choosing an Integration Technique}
+\begin{itemize}
+\item \textbf{Substitution.} Look for an inner function and its derivative, as in $g(h(x))h'(x)$. For an improper integral, substitute on a finite truncation before taking the limit.
+\item \textbf{Symmetry.} On $[a,b]$, try $x\mapsto a+b-x$. The average of the original and reflected integrands may simplify. For a logarithm of a product, look for identities such as $2\sin x\cos x=\sin(2x)$.
+\item \textbf{Integration by parts.} Differentiate a factor that simplifies, such as a polynomial or logarithm. For oscillatory integrals, integrate the oscillatory factor and estimate the boundary and derivative terms.
+\item \textbf{Comparison.} When convergence is the question, find the leading behavior at each improper endpoint. For nonnegative $f,g$ with $f/g\to c\in(0,\infty)$, the integrals converge or diverge together there.
+\end{itemize}
+\end{frame}
+
+\section{Improper Integrals and the Gamma Function}
+\begin{frame}{Improper Integrals}
+Suppose $f$ is regulated on every compact subinterval of $[a,b)$, with $b\le\infty$.
+\begin{block}{Definition (4.2.10)}
+\[\int_a^b f:=\lim_{t\uparrow b}\int_a^t f\]
+provided this limit exists and is finite. Similarly for a singular lower endpoint.
+\end{block}
+If both endpoints are improper, or there is an interior singularity, split the integral and require each relevant one-sided limit to exist separately.
+\begin{alertblock}{Warning}
+$\int_{-1}^1\frac{\dd x}{x}$ diverges, although the symmetric truncated integrals are zero. A principal value is not an improper integral.
+\end{alertblock}
+\end{frame}
+\begin{frame}{The $p$-Integrals and Comparison Test}
+\begin{columns}[T]\column{.48\textwidth}
+\begin{block}{At infinity}
+\[\int_1^\infty x^{-p}\dd x\]
+converges iff $p>1$, with value $1/(p-1)$.
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Near zero}
+\[\int_0^1 x^{-p}\dd x\]
+converges iff $p<1$, with value $1/(1-p)$.
+\end{block}
+\end{columns}
+\begin{block}{Comparison Test (4.2.16)}
+If $|f|\le g$ and $\int g$ converges ($g\ge0$), then $\int f$ converges absolutely. If $f\ge g\ge0$ and $\int g$ diverges, then $\int f$ diverges.
+\end{block}
+Only the behavior near the improper endpoint matters, assuming local integrability elsewhere.
+If a positive $h(x)$ satisfies $h(x)\sim c(x-a)^\alpha$ near $a$ with $c>0$, then $\ln h(x)=\ln c+\alpha\ln(x-a)+o(1)$. Logarithmic singularities of this form are integrable.
+\end{frame}
+\begin{frame}{Cauchy Criterion and Dirichlet Integral}
+\begin{block}{Cauchy Criterion (4.2.13)}
+$\int_a^\infty f$ converges iff
+\[\forall\varepsilon>0\ \exists R>0\ \forall y>x>R:\quad \left|\int_x^y f(t)\dd t\right|<\varepsilon.\]
+\end{block}
+Example: $\int_0^\infty\frac{\sin t}{t}\dd t$ converges. Near 0 the integrand has a removable singularity. At infinity, integration by parts yields
+\[\left|\int_x^y\frac{\sin t}{t}\dd t\right|\le\frac1x+\frac1y+\int_x^y\frac{\dd t}{t^2}\le\frac2x.\]
+It is not absolutely convergent (compare intervals on which $|\sin t|\ge1/2$ with the harmonic series).
+\end{frame}
+\begin{frame}{The Cauchy Criterion at a Finite Endpoint}
+Apply the Cauchy criterion for limits to the truncated integral $F(s)=\int_a^s f(t)\dd t$. For $b<\infty$,
+\[\int_a^b f \text{ converges}\quad\Longleftrightarrow\quad
+\forall\varepsilon>0\ \exists\delta>0\ \forall b-\delta<x<y<b:
+\quad \left|\int_x^y f(t)\dd t\right|<\varepsilon.\]
+Use the same criterion from the right at a singular lower endpoint.
+\begin{block}{Which test to use}
+For an integrand of fixed sign near the endpoint, use comparison. For an oscillatory integrand, estimating the signed integral over $[x,y]$ can prove convergence even when the absolute integral diverges.
+\end{block}
+\end{frame}
+\begin{frame}{Euler Gamma Function}
+\begin{block}{Definition (4.2.8)}
+\[\Gamma(t):=\int_0^\infty z^{t-1}e^{-z}\dd z,\qquad t>0.\]
+\end{block}
+\begin{itemize}
+\item At 0: $z^{t-1}e^{-z}\le z^{t-1}$, integrable iff $t>0$.
+\item At $\infty$: the exponential dominates every power; for large $z$, $z^{t-1}e^{-z}\le z^{-2}$.
+\item Integration by parts gives $\Gamma(t+1)=t\Gamma(t)$, since $[z^t e^{-z}]_0^\infty=0$.
+\end{itemize}
+$\Gamma(1)=1$, hence $\Gamma(n+1)=n!$. Recurrence extends $\Gamma$ away from the nonpositive integers (lecture slides 600--601).
+\end{frame}
+\begin{frame}{Euler Beta Function}
+\begin{block}{Definition}
+\[B(p,q):=\int_0^1 t^{p-1}(1-t)^{q-1}\dd t,\qquad p,q>0.\]
+\end{block}
+The two endpoints are controlled by $t^{p-1}$ and $(1-t)^{q-1}$ respectively. Reflection gives $B(p,q)=B(q,p)$.
+\begin{block}{Trigonometric form}
+Substitute $t=\sin^2\theta$ to obtain
+\[B(p,q)=2\int_0^{\pi/2}\sin^{2p-1}\theta\,\cos^{2q-1}\theta\dd\theta.\]
+\end{block}
+Match the two exponents separately when an integrand is a product of powers of sine and cosine.
+\end{frame}
+\begin{frame}{From Beta Integrals to Gamma Values}
+\begin{block}{Beta--Gamma relation}
+\[B(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)},\qquad p,q>0.\]
+\end{block}
+This follows by writing $\Gamma(p)\Gamma(q)$ as a double integral and substituting $u=rt$, $v=r(1-t)$, with Jacobian $r$. The $r$-integral is $\Gamma(p+q)$ and the $t$-integral is $B(p,q)$.
+\par\medskip
+The trigonometric form gives $B(\tfrac12,\tfrac12)=\pi$, so $\Gamma(\tfrac12)=\sqrt\pi$. By the Gamma recurrence,
+\[\Gamma\!\left(n+\tfrac12\right)=\frac{(2n)!}{4^n n!}\sqrt\pi,\qquad n=0,1,2,\ldots.\]
+Use the recurrence to simplify products with shifted factors and to evaluate Beta integrals with integer or half-integer parameters.
+\end{frame}
+\begin{frame}{Exercises: Integral Estimates and Gamma}
+\exercise{1}{For $R>0$, prove that
+\[0<\int_0^\pi e^{-R\sin\theta}\dd\theta<\frac{\pi}{R}.\]
+Deduce the limit of the integral as $R\to\infty$.}
+\exercise{2}{Let $\nu>0$ and define
+\[a_0=\frac{1}{\Gamma(1+\nu)},\qquad
+a_k=-\frac{a_{k-1}}{2k(2k+2\nu)}\quad(k\ge1).\]
+Find a closed form for $a_k$ using factorials and the Gamma function.}
+\end{frame}
+\begin{frame}{Exercise: Beta Integrals}
+\exercise{3}{For nonnegative integers $m,n$, show that
+\[\int_0^\pi \cos^{2m}\theta\,\sin^{2n}\theta\dd\theta
+=\frac{\pi(2m)!(2n)!}{4^{m+n}m!\,n!\,(m+n)!}.\]}
+\end{frame}
+
+\section{Integral Test for Series}
+\begin{frame}{Integral Test for Series}
+\begin{block}{Integral Test (4.3.1)}
+If $f:[m,\infty)\to[0,\infty)$ is decreasing, then
+\[\sum_{n=m}^\infty f(n)\text{ converges}\iff\int_m^\infty f(x)\dd x\text{ converges}.\]
+\end{block}
+For $N\ge m$,
+\[\int_m^{N+1} f(x)\dd x\le\sum_{n=m}^N f(n)\le f(m)+\int_m^N f(x)\dd x.\]
+If the series converges, the same rectangle bounds estimate the tail $\sum_{n>N} f(n)$ between $\int_{N+1}^\infty f$ and $\int_N^\infty f$.
+\begin{exampleblock}{Logarithmic series}
+$\sum_{n=2}^\infty\frac1{n(\ln n)^p}$ converges iff $p>1$ (eventual monotonicity suffices; substitute $u=\ln x$).
+\end{exampleblock}
+\end{frame}
+\begin{frame}{Exercises: Integral Test and Harmonic Sums}
+\exercise{4}{Show that the sequence
+\[\gamma_n=\sum_{k=1}^n\frac1k-\ln n\]
+has a limit $\gamma$, and prove $0\le\gamma\le1$.}
+\exercise{5}{Use the integral test to determine whether
+\[\sum_{n=2}^\infty\frac{1}{(\ln n)^{\ln n}}\]
+converges. Justify eventual monotonicity and try the substitution $u=\ln x$.}
+{\footnotesize Adapted from Spivak, \emph{Calculus}, 3rd ed., Ch.~23, Problem~3(b), p.~484.}
+\end{frame}
+
+\section{Power Series and Taylor Expansions}
+\begin{frame}{Uniform Convergence and Integration}
+If $f_n\to f$ uniformly on $[a,b]$, with $f_n$ regulated, then
+\[\left|\int_a^b f_n-\int_a^b f\right|\le(b-a)\norm{f_n-f}\to0.\]
+Consequently a uniformly convergent series of regulated functions can be integrated term by term.
+\begin{block}{Why pointwise convergence is not enough}
+$f_n(x)=n^2x(1-x)^n$ on $[0,1]$ converges pointwise to 0, but
+\[\int_0^1 f_n(x)\dd x=\frac{n^2}{(n+1)(n+2)}\to1.\]
+\end{block}
+\end{frame}
+\begin{frame}{Differentiating a Sequence of Functions}
+\begin{block}{Theorem (4.3.3)}
+Let $f_n\in C^1([a,b])$. If $f_n'\to g$ uniformly and $f_n(x_0)\to c$ for some $x_0\in[a,b]$, then $f_n\to f$ uniformly, $f\in C^1([a,b])$, and $f'=g$.
+\end{block}
+Indeed, define $f(x)=c+\int_{x_0}^x g$. By the FTC,
+\begin{align*}
+|f_n(x)-f(x)|&\le |f_n(x_0)-c|+\left|\int_{x_0}^x(f_n'-g)\right|\\
+&\le |f_n(x_0)-c|+(b-a)\norm{f_n'-g}\to0.
+\end{align*}
+Apply this to partial sums to justify termwise differentiation.
+\end{frame}
+\begin{frame}{Differentiation and Integration of Power Series}
+For $f(x)=\sum_{n=0}^\infty a_n(x-x_0)^n$ with radius of convergence $\rho>0$,
+\begin{align*}
+f'(x)&=\sum_{n=1}^\infty n a_n(x-x_0)^{n-1},\\
+\int_{x_0}^x f(t)\dd t&=\sum_{n=0}^\infty\frac{a_n}{n+1}(x-x_0)^{n+1}.
+\end{align*}
+Both series have radius $\rho$. On each compact subinterval of $(x_0-\rho,x_0+\rho)$, the required series converge uniformly.
+\[a_n=\frac{f^{(n)}(x_0)}{n!}.\]
+\textbf{Boundary points:} must be analyzed separately.
+\end{frame}
+\begin{frame}{Taylor's Theorem: Integral Remainder}
+\begin{block}{Theorem (4.3.5)}
+If $f\in C^p(I)$ and $x_0,x\in I$ (an interval),
+\[f(x)=\sum_{k=0}^{p-1}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+R_p(x),\]
+\[R_p(x)=\frac1{(p-1)!}\int_{x_0}^x(x-t)^{p-1}f^{(p)}(t)\dd t.\]
+\end{block}
+Base case $p=1$ is the FTC. The induction step uses integration by parts:
+\[R_p(x)=\frac{f^{(p)}(x_0)}{p!}(x-x_0)^p+R_{p+1}(x).\]
+\end{frame}
+\begin{frame}{Taylor Remainder: Estimation and Analyticity}
+Let $M_p=\sup_{t\text{ between }x_0,x}|f^{(p)}(t)|$. Then
+\[|R_p(x)|\le\frac{M_p}{(p-1)!}\int_0^{|x-x_0|}u^{p-1}\dd u=\frac{M_p}{p!}|x-x_0|^p.\]
+For real-valued $f$, the mean value theorem for integrals also gives $R_p=f^{(p)}(\xi)(x-x_0)^p/p!$ for some intermediate $\xi$.
+\begin{block}{Analyticity}
+The Taylor series represents $f$ locally iff its remainders tend to 0 there. Smoothness alone does not imply analyticity; e.g. $f(x)=e^{-1/x^2}$ for $x\ne0$, $f(0)=0$.
+\end{block}
+\end{frame}
+\begin{frame}{When to Use Taylor's Theorem}
+\begin{itemize}
+\item \textbf{Limits with cancellation.} Center at the limiting point $x_0$. With $h=x-x_0$, expand until the first surviving power of $h$ and keep a remainder of smaller order.
+\item \textbf{Local approximation.} A degree $d$ polynomial uses derivatives through order $d$. If $|f^{(d+1)}|\le M$ along the segment, its error is at most $M|h|^{d+1}/(d+1)!$.
+\item \textbf{Sign of the error.} For $h\ge0$, the kernel in the integral remainder is nonnegative. If $f^{(d+1)}$ keeps its sign, the polynomial gives a one-sided bound.
+\item \textbf{An exact series.} Show that the remainder tends to zero as the degree increases, or build from a known series within its interval of validity. Check the endpoints separately.
+\end{itemize}
+\begin{exampleblock}{Cancellation in a quotient}
+Since $\cos h=1-h^2/2+O(h^4)$ near $0$, the terms of order zero cancel and $(1-\cos h)/h^2\to 1/2$.
+\end{exampleblock}
+\end{frame}
+\begin{frame}{Common Maclaurin Expansions}
+For $x\in\R$,
+\begin{align*}
+e^x&=\sum_{n=0}^{\infty}\frac{x^n}{n!},&
+\sin x&=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{(2n+1)!},&
+\cos x&=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n}}{(2n)!}.
+\end{align*}
+For $|u|<1$ and $\alpha\in\R$,
+\begin{align*}
+\frac1{1-u}&=\sum_{n=0}^{\infty}u^n,&
+(1+u)^\alpha&=\sum_{n=0}^{\infty}\binom{\alpha}{n}u^n
+=1+\alpha u+\frac{\alpha(\alpha-1)}2u^2+\cdots,
+\end{align*}
+where $\binom{\alpha}{0}=1$ and
+$\binom{\alpha}{n}=\alpha(\alpha-1)\cdots(\alpha-n+1)/n!$ for $n\ge1$.
+\begin{block}{Choosing an expansion}
+Use the binomial series for roots and reciprocal powers. In a composite function, substitute the inner expression for $u$ and impose $|u|<1$ for a nonterminating binomial series.
+\end{block}
+\end{frame}
+\begin{frame}{Taylor Series from the Geometric Series}
+For $|x|<1$,
+\[\frac1{1+x}=\sum_{n=0}^\infty(-1)^nx^n,\qquad \frac1{1+x^2}=\sum_{n=0}^\infty(-1)^nx^{2n}.\]
+Integrating from $0$ to $x$,
+\begin{align*}
+\ln(1+x)&=\sum_{n=1}^\infty\frac{(-1)^{n-1}}n x^n,\\
+\arctan x&=\sum_{n=0}^\infty\frac{(-1)^n}{2n+1}x^{2n+1}.
+\end{align*}
+For example, the finite geometric identity gives the remainder of $1/(1+x)$ after $p$ terms as $(-x)^p/(1+x)$, which tends to zero for $|x|<1$.
+\par\medskip
+Termwise integration also gives series for antiderivatives that are hard to write in elementary form. Work on a compact interval inside the radius of convergence.
+\end{frame}
+\begin{frame}{Abel's Limit Theorem and Abel Summability}
+\begin{block}{Abel's Limit Theorem (4.3.11)}
+If $\sum_{n=0}^\infty a_n$ converges, then $\sum a_n x^n$ converges uniformly on $[0,1]$ and
+\[\lim_{x\uparrow1}\sum_{n=0}^\infty a_n x^n=\sum_{n=0}^\infty a_n.\]
+\end{block}
+Apply to $\arctan x$ (the endpoint series converges by Leibniz): $\pi/4=1-1/3+1/5-\cdots$.
+The same argument for $\ln(1+x)$ gives $1-1/2+1/3-\cdots=\ln 2$.
+\par\medskip
+A series is Abel-summable if its power series exists on $[0,1)$ and has a finite limit at $1^-$; ordinary convergence is sufficient but not necessary.
+\end{frame}
+\begin{frame}{Divergent Series and Zeta Regularization}
+\begin{align*}
+1-1+1-\cdots&\quad\xrightarrow{\text{Abel}}\quad\lim_{x\uparrow1}\frac1{1+x}=\frac12,\\
+1-2+3-4+\cdots&\quad\xrightarrow{\text{Abel}}\quad\lim_{x\uparrow1}\frac1{(1+x)^2}=\frac14.
+\end{align*}
+The series $1+2+3+\cdots$ is not Abel-summable. For $s>1$,
+\[\zeta(s)=\sum_{n=1}^\infty n^{-s}.\]
+Its analytic continuation has $\zeta(0)=-1/2$, $\zeta(-1)=-1/12$. These are \emph{regularized values}, not ordinary sums. Using the functional equation from slide 639 at $s=2$, $\zeta(-1)=2\Gamma(2)\cos(\pi)\zeta(2)/(2\pi)^2=-1/12$, since $\zeta(2)=\pi^2/6$. The lecture connects this to the Casimir effect.
+\end{frame}
+\begin{frame}{Exercise: Taylor Expansions}
+\exercise{6}{Find the degree-two Maclaurin polynomials of
+\[f(x)=\frac{1+x^2}{\sqrt{1+x}},\qquad
+g(x)=\frac{1}{(1+\sin x)^2}.\]
+Use standard expansions and justify the order of your remainders.}
+\end{frame}
+
+\section{Stirling's Formula}
+\begin{frame}{Factorial Estimates and Stirling's Formula}
+Compare $\sum_{k=1}^n\ln k$ with the integrals of $\ln x$:
+\[\int_1^n\ln x\dd x\le\ln(n!)\le\int_1^{n+1}\ln x\dd x.\]
+For $n\ge1$, this yields the elementary bounds
+\[e(n/e)^n\le n!\le e(n+1)(n/e)^n.\]
+\begin{block}{Stirling's Formula (4.3.16)}
+\[n!\sim\sqrt{2\pi n}\left(\frac ne\right)^n\qquad(n\to\infty),\]
+where $a_n\sim b_n$ means $a_n/b_n\to1$.
+\end{block}
+Lecture proof: estimate successive ratios of normalized factorials and determine the constant via Wallis-type integrals (slides 647--654).
+\end{frame}
+\begin{frame}{Stirling's Formula: Proof Outline (I)}
+Following lecture slides 647--652, put
+\[a_n=\frac{n!}{\sqrt{2n}(n/e)^n},\qquad b_n=\ln a_n.\]
+A direct calculation yields
+\[b_n-b_{n+1}=\frac{2n+1}{2}\ln\frac{n+1}{n}-1.\]
+Using $\ln\frac{1+x}{1-x}=2\sum_{k=0}^\infty\frac{x^{2k+1}}{2k+1}$ with $x=1/(2n+1)$,
+\[0<b_n-b_{n+1}=\sum_{k=1}^\infty\frac{(2n+1)^{-2k}}{2k+1}<\frac1{4n(n+1)}.\]
+The differences have a convergent sum by telescoping. Hence $b_n$ converges to a finite number, so $a_n\to C>0$.
+\end{frame}
+\begin{frame}{Stirling's Formula: Proof Outline (II)}
+The Wallis product (lecture slides 653--654) gives
+\[\frac\pi2=\lim_{n\to\infty}\frac{2^{4n}(n!)^4}{((2n)!)^2(2n+1)}.\]
+Since $a_n\to C$, we have $n!\sim C\sqrt{2n}(n/e)^n$. Substituting this asymptotic relation into the Wallis product,
+\[\frac\pi2=\lim_{n\to\infty}\frac{C^4(2n)^2}{C^2(4n)(2n+1)}=\frac{C^2}{2}.\]
+Thus $C=\sqrt\pi$, giving
+\[n!\sim\sqrt{2\pi n}(n/e)^n.\]
+\end{frame}
+\begin{frame}{When to Use Stirling's Formula}
+\begin{itemize}
+\item \textbf{Radius of convergence.} Try the ratio test first if successive factorials cancel. If $|a_{n+1}/a_n|\to L\in(0,\infty)$, the power series $\sum a_n x^n$ has radius $1/L$.
+\item \textbf{Factorial quotients and endpoints.} Apply Stirling to each factorial whose argument tends to infinity. Keep the square-root factors: after exponential factors cancel, they can leave a power of $n$ that determines convergence.
+\item \textbf{Alternating endpoints.} Use the exact ratio of successive magnitudes to check eventual decrease. Stirling gives an asymptotic size, and the alternating series test also needs monotonicity.
+\item \textbf{Logarithmic growth.} Use $\ln(n!)=n\ln n-n+\tfrac12\ln(2\pi n)+o(1)$. To obtain a ratio asymptotic by exponentiating, retain enough terms that the error in the logarithm is $o(1)$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Exercise: Stirling and Endpoint Convergence}
+\exercise{7}{Find the radius and the real interval of convergence of
+\[\sum_{n=0}^\infty\frac{(n!)^3}{(3n)!}x^n.\]
+Classify convergence at each endpoint.}
+\end{frame}
+
+\begin{frame}{References}
+\begin{itemize}
+\item Horst Hohberger, \emph{Honors Mathematics II}, Fall 2026, slides 517--655.
+\item Leqi Tang, \emph{MATH1860J RC}, Fall 2025.
+\item Wenxin Chen, \emph{Final Exam Big RC}, Fall 2025.
+\item Michael Spivak, \emph{Calculus}, 3rd ed., 1994 (Chs. 13, 14, 19, 20, 23--24).
+\end{itemize}
+\vfill\centering\Huge\textcolor{rcTeal}{Thanks for listening!}\\[.6em]
+\Large Good luck with your study, and have a magical day!
+\end{frame}
+\end{document}

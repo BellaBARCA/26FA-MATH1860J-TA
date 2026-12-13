@@ -1,0 +1,880 @@
+\documentclass[11.5pt, aspectratio=169, dvipsnames]{beamer}
+\usepackage[utf8]{inputenc}      % UTF-8编码支持
+\usepackage[T1]{fontenc}         % 字体编码
+\usepackage{amsmath,amssymb}  % 数学符号和环境（beamer自带proof/\qed，无需amsthm，避免冲突）
+\usepackage{graphicx}            % 图片插入
+\usepackage{xcolor}              % 颜色支持
+\usepackage{tikz}                % TikZ绘图
+\usepackage{framed}              % 框架环境
+\usepackage{tcolorbox}           % 彩色盒子（用于定理环境）
+\usepackage{verbatim}
+\tcbuselibrary{skins, breakable, theorems}   % tcolorbox的定理/皮肤库（enhanced、drop shadow 需要 skins）
+\renewcommand{\familydefault}{\sfdefault}
+\usetheme{Madrid}
+\usecolortheme{dolphin}
+\makeatletter
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.37\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+      \usebeamerfont{author in head/foot}\insertshortauthor\expandafter\ifblank\expandafter{\beamer@shortinstitute}{}{~~(\insertshortinstitute)}
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.37\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+      \usebeamerfont{title in head/foot}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.26\paperwidth,ht=2.25ex,dp=1ex,center]{date in head/foot}%
+      \usebeamerfont{date in head/foot}\usebeamertemplate{page number in head/foot}\hspace*{2ex}%
+    \end{beamercolorbox}}%
+  \vskip0pt%
+}
+\makeatother
+\setbeamercolor{titlelike}{bg=Emerald!20, fg=JungleGreen!75!NavyBlue}
+\setbeamerfont{title}{series=\bfseries}
+%title page
+\setbeamercolor{subtitle}{fg=Emerald!70!white}
+\setbeamercolor{author}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{institute}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{date}{fg=Emerald!70!white}
+% footline
+\setbeamercolor{footline}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{author in head/foot}{bg=Emerald!10, fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{title in head/foot}{bg=Emerald!18, fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{page number in head/foot}{bg=Emerald!25, fg=JungleGreen!60!NavyBlue}
+\setbeamercolor{date in head/foot}{fg=Emerald, bg=Emerald!25}
+\setbeamercolor{navigation symbols}{fg=NavyBlue!50}
+% table of contents / items
+\setbeamercolor{structure}{fg=JungleGreen!80!NavyBlue}
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamercolor{section in toc}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{section number projected}{bg=BlueGreen, fg=NavyBlue}
+\setbeamercolor{item projected}{bg=BlueGreen, fg=NavyBlue}
+\setbeamercolor{item}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{subitem}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{subsubitem}{fg=JungleGreen!80!NavyBlue}
+\AtBeginDocument{
+  \color{JungleGreen!80!NavyBlue}
+}
+
+% Theorem-like environments not predefined by beamer
+\theoremstyle{plain}
+\newtheorem{proposition}[theorem]{\translate{Proposition}}
+\theoremstyle{definition}
+\newtheorem{exercise}{\translate{Exercise}}
+\BeforeBeginEnvironment{exercise}{\begingroup\setbeamertemplate{theorems}[numbered]}
+\AfterEndEnvironment{exercise}{\endgroup}
+\newtheorem{remark}[theorem]{\translate{Remark}}
+
+\title{MATH1860J Recitation Class 06}
+\subtitle{Single Variable Differential Calculus: Chapters 14-15}
+\author{Shuhan Yu}
+\institute{SJTU Global College}
+\date{Fall Term 2026}
+
+\begin{document}
+
+\AtBeginSection[]
+{
+  {
+    \setbeamercolor{background canvas}{bg=Aquamarine!75}
+    \setbeamercolor{normal text}{fg=white}
+    \setbeamercolor{frametitle}{fg=white}
+
+    \begin{frame}[plain]
+      \vfill
+      {\bfseries\Large\color{white!60}
+        \thesection.~\insertsection
+
+        \vspace{0.3em}
+        \noindent
+        \textcolor{white}{\rule{0.58\paperwidth}{1pt}}%
+        \textcolor{white!45}{\rule{0.27\paperwidth}{1pt}}
+      }
+      \vfill
+    \end{frame}
+  }
+}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+    \tableofcontents
+\end{frame}
+\section{Recap on RC5}
+\begin{frame}{Recap Outline}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{Derivatives and Local Behavior}
+\begin{itemize}
+\setlength{\itemsep}{0.6em}
+\item Derivative as Linear Map
+\item Differentiability and Continuity
+\item Calculating Derivatives
+\item Local Minimum and Maximum
+\item Inverse Function Theorem
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Theorems and Applications}
+\begin{itemize}
+\setlength{\itemsep}{0.6em}
+\item Mean Value Theorems
+\item Convexity and Concavity
+\item Critical Points
+\item Curve Sketching
+\item L'H\^opital's Rule
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Mean Value Theorems}
+\small
+\begin{theorem}[Rolle]
+Let $f:[a,b]\to\mathbb{R}$ be continuous on $[a,b]$ and differentiable on $(a,b)$ with $f(a)=f(b)$. Then $\exists\,c\in(a,b)$ such that $f'(c)=0$.
+\end{theorem}
+
+\begin{theorem}[Lagrange]
+Let $f:[a,b]\to\mathbb{R}$ be continuous on $[a,b]$ and differentiable on $(a,b)$. Then $\exists\,c\in(a,b)$ such that
+\[
+    f'(c)=\frac{f(b)-f(a)}{b-a}.
+\]
+\end{theorem}
+
+\begin{theorem}[Cauchy]
+Let $f,g:[a,b]\to\mathbb{R}$ be continuous on $[a,b]$ and differentiable on $(a,b)$. Then $\exists\,c\in(a,b)$ such that
+\[
+    \bigl(f(b)-f(a)\bigr)g'(c)=\bigl(g(b)-g(a)\bigr)f'(c).
+\]
+\end{theorem}
+\footnotesize \textbf{Note:} If $g'(x)\ne0$ on $(a,b)$, then $\frac{f'(c)}{g'(c)}=\frac{f(b)-f(a)}{g(b)-g(a)}$. Taking $g(x)=x$ recovers Lagrange.
+\end{frame}
+
+\begin{frame}{Convexity and Concavity}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{definition}[Convex]
+$f:I\to\mathbb{R}$ is \textbf{convex} if $\forall x,y\in I$, $t\in[0,1]$,
+\[
+    f\bigl((1-t)x+ty\bigr)\le(1-t)f(x)+tf(y).
+\]
+Strictly convex if strict when $x\ne y$, $0<t<1$.
+\end{definition}
+\textbf{Meaning:} Graph below secant.
+\begin{block}{Derivative criteria (open $I$)}
+\begin{itemize}
+    \item $f$ convex $\iff$ $f'\nearrow$
+    \item $f$ convex $\iff$ $f''\ge0$
+\end{itemize}
+\end{block}
+\textbf{Example:} $x^2$ strictly convex on $\mathbb{R}$.
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{definition}[Concave]
+$f:I\to\mathbb{R}$ is \textbf{concave} if $\forall x,y\in I$, $t\in[0,1]$,
+\[
+    f\bigl((1-t)x+ty\bigr)\ge(1-t)f(x)+tf(y).
+\]
+Strictly concave if strict when $x\ne y$, $0<t<1$.
+\end{definition}
+\textbf{Meaning:} Graph above secant.
+\begin{block}{Derivative criteria (open $I$)}
+\begin{itemize}
+    \item $f$ concave $\iff$ $f'\searrow$
+    \item $f$ concave $\iff$ $f''\le0$
+\end{itemize}
+\end{block}
+\textbf{Example:} $-x^2$ strictly concave on $\mathbb{R}$.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Local Maximum vs. Critical Point}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{definition}[Local Maximum Point]
+For $f:D\to\mathbb{R}$, a point $x_0\in D$ is a local maximum point if some $\delta>0$ satisfies
+$f(x)\le f(x_0)$ for all $x\in D$ with $|x-x_0|<\delta$.
+\end{definition}
+\medskip
+\textbf{Local maximum $\not\Rightarrow$ critical:}
+\[
+    f(x)=-|x|,\qquad x_0=0.
+\]
+Here $0$ is a strict local maximum point, but $f'(0)$ does not exist.
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{definition}[Critical Point]
+Following RC5, $x_0$ is a \textbf{critical point} (or stationary point) if $f'(x_0)$ exists and equals $0$.
+\end{definition}
+\medskip
+\textbf{Critical $\not\Rightarrow$ local maximum:}
+\[
+    f(x)=x^3,\qquad x_0=0.
+\]
+Here $f'(0)=0$, but $f$ is strictly increasing, so $0$ is no local extremum.
+\end{column}
+\end{columns}
+\begin{block}{Fermat's theorem: the missing hypotheses}
+An \textbf{interior} local maximum where $f$ is \textbf{differentiable} must be critical.
+Thus $f'(x_0)=0$ is necessary under these hypotheses, but is not sufficient.
+\end{block}
+\end{frame}
+
+\section{Algebra Structure $\rightarrow$ Vector Space}
+\begin{frame}{Algebra Structure}
+\begin{definition}[Internal and External Composition Laws]
+Let $S$ and $S'$ be two sets.
+\begin{enumerate}
+    \item An \textbf{internal composition law} $\circ$ is a map
+    \[
+        S \times S \to S, \quad (x,y) \mapsto x \circ y.
+    \]
+    \item An \textbf{external composition law} $\ast$ is a map
+    \[
+        S' \times S \to S, \quad (\alpha,x) \mapsto \alpha \ast x.
+    \]
+\end{enumerate}
+\end{definition}
+\end{frame}
+
+\begin{frame}{Algebra Structure}
+\begin{definition}[Group]
+A \textbf{group} is a pair $(G,+)$ consisting of a set $G$ and an internal composition law $+$ such that:
+\begin{enumerate}
+    \item \textbf{Associativity:} $a + (b + c) = (a + b) + c$ for all $a,b,c \in G$.
+    \item \textbf{Existence of identity:} there exists $e_+ \in G$ such that $a + e_+ = e_+ + a = a$ for all $a \in G$.
+    \item \textbf{Existence of inverse:} for each $a \in G$ there exists $a^{-1} \in G$ such that $a + a^{-1} = a^{-1} + a = e_+$.
+\end{enumerate}
+A group is \textbf{abelian} if it also satisfies:
+\begin{enumerate}
+    \item[iv] \textbf{Commutativity:} $a + b = b + a$ for all $a,b \in G$.
+\end{enumerate}
+\end{definition}
+\end{frame}
+
+\begin{frame}{Algebra Structure}
+\begin{definition}[Ring]
+A \textbf{ring} is a triple $(R,+,\times)$ consisting of a set $R$ and two internal composition laws $+$ and $\times$, such that:
+\begin{enumerate}
+    \item $(R,+)$ is an abelian group.
+    \item \textbf{Associativity:} $a \times (b \times c) = (a \times b) \times c$ for all $a,b,c \in R$.
+    \item \textbf{Multiplicative identity:} there exists $e_\times \in R$ such that $a \times e_\times = e_\times \times a = a$ for all $a \in R$.
+    \item \textbf{Distributivity:} $a \times (b + c) = (a \times b) + (a \times c)$ and $(b + c) \times a = (b \times a) + (c \times a)$ for all $a,b,c \in R$.
+\end{enumerate}
+A ring is \textbf{commutative} if it also satisfies:
+\begin{enumerate}
+    \item[v] $a \times b = b \times a$ for all $a,b \in R$.
+\end{enumerate}
+\end{definition}
+\end{frame}
+
+\begin{frame}{Algebra Structure}
+\begin{definition}[Field]
+A \textbf{field} is a commutative ring $(F,+,\times)$ with additive identity $e_+$ and multiplicative identity $e_\times$ such that:
+\begin{enumerate}
+    \item $e_+ \neq e_\times$.
+    \item For every $a \in F \setminus \{ e_+ \}$, there exists $a^{-1} \in F$ such that $a \times a^{-1} = e_\times$.
+\end{enumerate}
+The \textbf{characteristic} of a field is the smallest $n \in \mathbb{N}^*$ such that $n \cdot 1 = 0$, if it exists.
+\end{definition}
+\end{frame}
+
+\begin{frame}{Real Vector Space}
+\begin{definition}[Real Vector Space]
+A triple $(V;+;\cdot)$ is called a real vector space (or real linear space) if
+\begin{itemize}
+    \item $V$ is any set;
+    \item $+: V \times V \to V$ is a map (called addition) with the following properties:
+    \begin{itemize}
+        \item $(u+v)+w = u+(v+w)$ for all $u,v,w\in V$ (associativity),
+        \item $u+v = v+u$ for all $u,v\in V$ (commutativity),
+        \item there exists an element $e\in V$ such that $v+e=v$ for all $v\in V$ (existence of a neutral element),
+        \item for every $v\in V$ there exists an element $-v\in V$ such that $v+(-v)=e$;
+    \end{itemize}
+    \item $\cdot : \mathbb{R}\times V \to V$ is a map (called scalar multiplication) with the following properties:
+    \begin{itemize}
+        \item $1\cdot u = u$ for all $u\in V$,
+        \item $\lambda\cdot(u+v)=\lambda\cdot u+\lambda\cdot v$ for all $\lambda\in\mathbb{R}$, $u,v\in V$,
+        \item $(\lambda+\mu)\cdot u = \lambda\cdot u + \mu\cdot u$ for all $\lambda,\mu\in\mathbb{R}$, $u\in V$,
+        \item $(\lambda\mu)\cdot u = \lambda\cdot(\mu\cdot u)$ for all $\lambda,\mu\in\mathbb{R}$, $u\in V$.
+    \end{itemize}
+\end{itemize}
+\end{definition}
+\end{frame}
+
+\begin{frame}{How Composition Laws Build Mathematical Structures}
+\small
+The two types of composition laws work together to create increasingly rich structures:
+
+\vspace{0.8em}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{Internal Composition: $S \times S \to S$}
+\textbf{Builds algebraic structures:}
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item One operation $\Rightarrow$ Group
+    \item Two operations $\Rightarrow$ Ring
+    \item Ring + inverses $\Rightarrow$ Field
+\end{itemize}
+\vspace{2pt}
+\textbf{Example:} $(\mathbb{R}, +)$ forms a group
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{External Composition: $\mathbb{R} \times V \to V$}
+\textbf{Connects algebra to geometry:}
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item Scalar multiplication
+    \item Links field structure to set $V$
+    \item Creates vector space
+\end{itemize}
+\vspace{2pt}
+\textbf{Example:} $\lambda \cdot v$ scales vectors
+\end{block}
+\end{column}
+\end{columns}
+
+\vspace{0.6em}
+
+\begin{center}
+\textbf{Vector Space} = Field $(\mathbb{R}, +, \times)$ + Set $V$ + Internal $(+)$ + External $(\cdot)$
+\end{center}
+
+\vspace{0.4em}
+
+This structure enables: \textbf{norms} (measuring size), \textbf{metrics} (measuring distance), and \textbf{convergence} (analyzing limits of function sequences).
+\end{frame}
+
+\begin{frame}{Examples of Vector Spaces: Functional Spaces}
+\small
+
+\textbf{A simple result.}  
+The inverse element of addition for each vector $v$, and the neutral element,
+are both unique.
+
+\vspace{0.6em}
+
+\textbf{Example.}  
+Try to show (by checking the 8 axioms) that all real-valued functions  
+\[
+M \to \mathbb{R}
+\]
+form a vector space $V_f$ under pointwise addition and scalar multiplication:
+\[
+(f+g)(x)=f(x)+g(x), \qquad (\lambda f)(x)=\lambda f(x), \qquad \lambda\in\mathbb{R}.
+\]
+
+\vspace{0.8em}
+
+\textbf{Worthy of remembering:}
+\begin{itemize}
+    \item The set of real polynomials of degree $\le n$ forms a vector space
+          with pointwise addition and multiplication.
+    \item The set of all $k$-times continuously differentiable functions forms
+          a vector space with pointwise addition and multiplication, denoted by
+          $C^k(\Omega)$.
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Exercise: Algebra of Functions}
+\small
+\begin{exercise}
+Let $V$ be the set of all functions $\mathbb{R}\to\mathbb{R}$, with pointwise addition, multiplication, and real scalar multiplication.
+\begin{enumerate}
+\item Show that $V$ is both a real vector space and a commutative ring with identity. Identify its zero, additive inverses, and multiplicative identity.
+\item Determine exactly which $f\in V$ have a multiplicative inverse in $V$.
+\item Is $V$ a field? Can two nonzero elements of $V$ have product zero? Give explicit examples.
+\end{enumerate}
+\end{exercise}
+\end{frame}
+
+\section{Subspace}
+\begin{frame}{Subspace}
+\begin{definition}[Subspace]
+Let $(V;+;\cdot)$ be a real or complex vector space.
+If $U \subset V$ and $(U;+;\cdot)$ is also a vector space, then we say that
+$(U;+;\cdot)$ is a \emph{subspace} of $(V;+;\cdot)$.
+\end{definition}
+
+Because the subspace has already inherited most properties from the
+original space’s operations, we have:
+
+\begin{lemma}
+Let $(V;+;\cdot)$ be a real (or complex) vector space and $U \subset V$.
+If $u_1 + u_2 \in U$ for all $u_1,u_2 \in U$ and $\lambda u \in U$
+for all $u\in U$ and $\lambda \in \mathbb{R}$ (or $\mathbb{C}$),
+then $(U;+;\cdot)$ is a subspace of $(V;+;\cdot)$.
+\end{lemma}
+\end{frame}
+
+
+\begin{frame}{Examples of Subspaces}
+\setlength{\parskip}{1pt}
+
+\begin{enumerate}\setlength{\itemsep}{6pt}
+
+    \item \textbf{Smoothness hierarchy:}
+    \[
+        C(\mathbb{R}) \supset C^1(\mathbb{R}) \supset \cdots \supset C^\infty(\mathbb{R})
+    \]
+    Each $C^k(\mathbb{R})$ is a vector subspace of the previous one under pointwise operations.
+
+    \item \textbf{Polynomials as a subspace:}
+    \[
+        P_n \subset C^\infty(\mathbb{R}),\quad n\in\mathbb{N}
+    \]
+    Polynomials of degree $\le n$ form a finite-dimensional smooth subspace.
+
+    \item \textbf{Sequence spaces:}
+    \[
+        \ell^\infty=\{(a_n):\sup_n|a_n|<\infty\},\quad
+        c_0=\{(a_n):a_n\to0\}
+    \]
+    Both are vector spaces under componentwise operations, and $c_0\subset\ell^\infty$.
+
+\end{enumerate}
+
+\end{frame}
+
+
+\begin{frame}{Exercise: Even and Odd Subspaces}
+\small
+\begin{exercise}
+In the real vector space $V$ of all functions $\mathbb{R}\to\mathbb{R}$, let
+\[
+E=\{g:g(-x)=g(x)\},\qquad O=\{h:h(-x)=-h(x)\}.
+\]
+\begin{enumerate}
+\item Prove that $E$ and $O$ are subspaces of $V$, and find $E\cap O$.
+\item Prove that every $f\in V$ has a unique representation $f=g+h$ with $g\in E$ and $h\in O$. Find explicit formulas for $g$ and $h$.
+\item Is $E\cup O$ a subspace of $V$? Justify your answer.
+\end{enumerate}
+\end{exercise}
+\end{frame}
+
+\begin{frame}{Exercise: A Subspace Defined by One Equation}
+\small
+\begin{exercise}
+For $v=(v_1,v_2)\in\mathbb{R}^2$, define
+\[
+W_v=\{w=(w_1,w_2):v_1w_1+v_2w_2=0\}.
+\]
+\begin{enumerate}
+\item Prove directly that $W_v$ is a subspace of $\mathbb{R}^2$.
+\item Describe $W_v$ explicitly, treating $v=0$ and $v\ne0$ separately. When $v\ne0$, express every $w\in W_v$ as a scalar multiple of one fixed vector.
+\item For $v\ne0$ and $c\ne0$, is $\{w:v_1w_1+v_2w_2=c\}$ a subspace? Explain.
+\end{enumerate}
+\end{exercise}
+\end{frame}
+
+\section{Norm and Normed Vector Space}
+\begin{frame}{Normed Vector Space}
+
+\begin{definition}[Norm]
+Let $V$ be a real (or complex) vector space.  
+A map $\|\cdot\|:V\to\mathbb{R}$ is called a \emph{norm} if for all
+$u,v\in V$ and all $\lambda\in\mathbb{R}$ (or $\mathbb{C}$):
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item $\|v\|\ge 0$, and $\|v\|=0$ iff $v=0$;
+    \item $\|\lambda v\| = |\lambda|\,\|v\|$;
+    \item $\|u+v\| \le \|u\|+\|v\|$.
+\end{itemize}
+The pair $(V,\|\cdot\|)$ is called a \emph{normed vector space}.
+\end{definition}
+
+\begin{remark}
+Clearly, any normed vector space can also be considered as a metric space:
+it is easy to check that
+\[
+d(x,y)=\|x-y\|
+\]
+satisfies all the requirements of a metric.
+\end{remark}
+
+\end{frame}
+
+\begin{frame}{Metric Space vs. Vector Space}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{Vector space: algebraic structure}
+A set $V$ with addition $u+v$ and scalar multiplication $\lambda v$ satisfying the vector space axioms.
+\begin{itemize}
+    \item Linear combinations and subspaces.
+    \item A distinguished zero vector $0$.
+    \item The axioms alone specify no distance.
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Metric space: distance structure}
+A set $X$ with $d:X\times X\to[0,\infty)$ such that
+\[
+\begin{aligned}
+    d(x,y)=0 &\iff x=y,\\
+    d(x,y)&=d(y,x),\\
+    d(x,z)&\le d(x,y)+d(y,z).
+\end{aligned}
+\]
+Distances define continuity. Addition and scalar multiplication need not be available.
+\end{block}
+\end{column}
+\end{columns}
+\textbf{Examples and the connection:} \\
+$\mathbb{R}^2$ has both structures under the usual operations and Euclidean distance.
+The interval $[0,1]$ with $d(x,y)=|x-y|$ is a metric space, but fails closure under the usual vector operations.
+A \textbf{norm} links distance to the vector operations.
+\end{frame}
+
+\begin{frame}{The Connection: A Norm Induces a Metric}
+Let $(V,\|\cdot\|)$ be a normed vector space and define $d(x,y)=\|x-y\|$.
+The norm axioms give the metric axioms:
+\[
+\begin{aligned}
+    d(x,y)\ge0,\quad d(x,y)=0 &\iff x=y,\\
+    d(x,y)&=\|-(y-x)\|=d(y,x),\\
+    d(x,z)&\le\|x-y\|+\|y-z\|=d(x,y)+d(y,z).
+\end{aligned}
+\]
+\vspace{-10pt}
+\begin{block}{Compatibility with vector operations}
+Every metric induced by a norm satisfies
+\[
+    d(x+a,y+a)=d(x,y),\qquad
+    d(\lambda x,\lambda y)=|\lambda|\,d(x,y).
+\]
+\end{block}
+\begin{example}[Discrete metric: no inducing norm]
+On $\mathbb{R}$, the discrete metric is $d(x,y)=1$ for $x\ne y$ and $d(x,x)=0$.
+Here $d(0,2)=1\ne2d(0,1)$, so no norm induces this metric.
+\end{example}
+\end{frame}
+
+\begin{frame}{Examples of Normed Vector Spaces}
+
+\setlength{\itemsep}{4pt}
+
+\begin{enumerate}
+
+    \item $\mathbb{R}^n$ or $\mathbb{C}^n$ with Euclidean norm:
+    $\|x\|_2=\left(\sum_{j=1}^n |x_j|^2\right)^{1/2}$.
+
+    \item $\mathbb{R}^n$ or $\mathbb{C}^n$ with $p$-norm ($p\in\mathbb{N}\setminus\{0\}$):
+    $\|x\|_p=\left(\sum_{j=1}^n |x_j|^p\right)^{1/p}$.
+
+    \item $\mathbb{R}^n$ or $\mathbb{C}^n$ with $\infty$-norm:
+    $\|x\|_\infty=\max_{1\le k\le n}|x_k|$.
+
+    \item $\ell^\infty$ with
+    $\|(a_n)\|_\infty=\sup_{n\in\mathbb{N}}|a_n|$.
+
+    \item $c_0$ with
+    $\|(a_n)\|_\infty=\sup_{n\in\mathbb{N}}|a_n|$.
+
+    \item $C([a,b])$ with sup norm:
+    $\|f\|_\infty=\sup_{x\in[a,b]}|f(x)|$.
+
+\end{enumerate}
+
+\end{frame}
+
+\begin{frame}{Convergence}
+\small
+
+\begin{block}{Convergence in a Metric Space}
+Let $(X,d)$ be a metric space, $(a_n)$ a sequence in $X$, and $a\in X$.
+We say that $a_n\to a$ if
+\[
+\forall \varepsilon>0\;\; \exists\,N\in\mathbb{N}\;\; 
+\forall n>N:\quad d(a_n,a)<\varepsilon.
+\]
+Equivalently, $a_n\to a\iff d(a_n,a)\to0$.
+\end{block}
+
+\begin{block}{Convergence in a Normed Vector Space}
+On $(V,\|\cdot\|)$, use the induced metric $d(x,y)=\|x-y\|$. Then
+\[
+    a_n\to a\iff d(a_n,a)\to0\iff\|a_n-a\|\to0.
+\]
+Thus the same $\varepsilon$--$N$ definition reads $\|a_n-a\|<\varepsilon$ for all $n>N$.
+\end{block}
+
+\textbf{Role of the structure:} A vector space alone specifies no notion of convergence.
+A metric supplies one, and a norm induces a metric compatible with the vector operations.
+
+\end{frame}
+
+
+
+\begin{frame}{Exercise: The Euclidean Triangle Inequality}
+\small
+\begin{exercise}
+For $v,w\in\mathbb{R}^2$, write $v\cdot w=v_1w_1+v_2w_2$ and
+$\|v\|_2=\sqrt{v_1^2+v_2^2}$.
+\begin{enumerate}
+\item Prove $\|v+w\|_2\le\|v\|_2+\|w\|_2$.
+\item Show that equality holds exactly when $v=0$, $w=0$, or $w=av$ for some $a>0$.
+\item Prove the identity
+\[
+v\cdot w=\frac{\|v+w\|_2^2-\|v-w\|_2^2}{4}.
+\]
+\end{enumerate}
+\textit{Hint for (1):} Expand $\|w-tv\|_2^2\ge0$ and choose $t$ appropriately.
+\end{exercise}
+\end{frame}
+
+\begin{frame}{Exercise: Subspaces and Norms}
+\begin{exercise}
+Decide whether each statement is true or false. 
+
+Justify your answer or give a counterexample.
+\vspace{5pt}
+\begin{enumerate}
+    \item If $V_1,V_2$ are nonempty subspaces of $V$, then $V_1\cup V_2$ is a subspace of $V$.
+    \item If $V_1,V_2$ are subspaces of $V$, then $V_1\cap V_2$ is a subspace of $V$.
+    \item The set of all linear maps $\mathbb{R}\to\mathbb{R}$ is a subspace of $C(\mathbb{R})$.
+    \item If $\|\cdot\|_1,\|\cdot\|_2$ are norms on $\mathbb{R}^n$, then $\|x\|=\|x\|_1\|x\|_2$ is a norm on $\mathbb{R}^n$.
+    \item If $\|\cdot\|_1$ is a norm on $V$ and $\|\cdot\|_2$ is a norm on $\mathbb{R}$, then $\|\cdot\|_2\circ\|\cdot\|_1$ is a norm on $V$.
+\end{enumerate}
+\end{exercise}
+\end{frame}
+
+\section{Sequences of Real Functions}
+
+\begin{frame}{Sequences of Functions}
+Consider a sequence of functions $(f_n)$ converging to $f$, e.g., $f(x)=|x|$.  
+Mathematically, there are two distinct notions of convergence:
+
+\vspace{4pt}
+
+\textbf{1. Pointwise convergence.}  
+For every $x \in [-1,1]$,
+\[
+f_n(x) \xrightarrow[n\to\infty]{} f(x)
+\quad\Longleftrightarrow\quad
+|f_n(x)-f(x)| \xrightarrow[n\to\infty]{} 0.
+\]
+
+\vspace{4pt}
+
+\textbf{2. Uniform convergence.}  
+Each $f_n$ and $f$ is an element of the normed vector space $C([-1,1])$.  
+Then
+\[
+f_n \xrightarrow[n\to\infty]{} f
+\quad\Longleftrightarrow\quad
+\|f_n - f\|_\infty \xrightarrow[n\to\infty]{} 0.
+\]
+
+\end{frame}
+
+\begin{frame}{Definitions of Convergence}
+\setlength{\parskip}{2pt}
+
+\begin{definition}[Pointwise Convergence]
+Let $\Omega \subset \mathbb{R}$ and $(f_n)$ be a sequence of functions
+$f_n : \Omega \to \mathbb{C}$. We say that $(f_n)$ \emph{converges pointwise} to
+$f:\Omega \to \mathbb{C}$ if
+\[
+\forall x \in \Omega:\quad |f_n(x) - f(x)| \xrightarrow[n\to\infty]{} 0.
+\]
+\end{definition}
+
+\begin{definition}[Uniform Convergence]
+Let $(f_n)$ have pointwise limit $f:\Omega\to \mathbb{C}$. We say that
+$(f_n)$ \emph{converges uniformly} to $f$ on $\Omega$ if
+\[
+\sup_{x \in \Omega} |f_n(x) - f(x)| \xrightarrow[n\to\infty]{} 0.
+\]
+\end{definition}
+
+\end{frame}
+
+
+\begin{frame}
+
+\begin{theorem}[Continuity of Uniform Limit]
+Let $[a,b] \subset \mathbb{R}$ be a closed interval.  
+Let $(f_n)$ be a sequence of continuous functions defined on $[a,b]$ such that
+\[
+f_n(x) \xrightarrow[n\to\infty]{} f(x) \in \mathbb{R} \quad \text{for every } x \in [a,b].
+\]
+If $(f_n)$ converges \emph{uniformly} to the function $f:[a,b]\to \mathbb{R}$,  
+then $f$ is continuous on $[a,b]$.
+\end{theorem}
+
+\begin{theorem}[Completeness of Continuous Functions]
+Let $[a,b] \subset \mathbb{R}$ be a closed interval and let 
+$C([a,b])$ denote the vector space of continuous functions on $[a,b]$,  
+endowed with the metric
+\[
+d(f,g) = \|f-g\|_\infty = \sup_{x\in[a,b]} |f(x)-g(x)|.
+\]
+
+Then the metric space $(C([a,b]), d)$ is \emph{complete}, i.e.,  
+every Cauchy sequence in $C([a,b])$ converges to a limit in $C([a,b])$.
+\end{theorem}
+\end{frame}
+
+\begin{frame}{How to Determine Uniform Convergence}
+
+Given a sequence of functions $(f_n)$ defined on $\Omega$, a common question is to find its limit and determine the type of convergence.
+
+\begin{enumerate}\setlength{\itemsep}{4pt}
+    \item First, consider the \textbf{pointwise limit}:
+    \[
+        f(x) := \lim_{n\to\infty} f_n(x), \quad \forall x \in \Omega.
+    \]
+    
+    \item Then, estimate the \emph{sup-norm distance}:
+    \[
+        \|f_n - f\| := \sup_{x\in\Omega} |f_n(x) - f(x)|, \quad n \in \mathbb{N}.
+    \]
+    
+    \item If 
+    \[
+        \|f_n - f\| \to 0 \quad \text{as } n\to\infty,
+    \]
+    then $(f_n)$ converges \textbf{uniformly} to $f$.
+    
+    \item Otherwise, the convergence is \textbf{not uniform}.
+\end{enumerate}
+
+\end{frame}
+
+\begin{frame}{Example: Pointwise Limit and Discontinuity}
+
+Consider the sequence of functions
+\[
+g_n(x) := x^n \quad \text{for } x \in [0,1).
+\]
+
+\begin{itemize}\setlength{\itemsep}{4pt}
+    \item Pointwise limit as $n \to \infty$:
+    \[
+        g(x) := \lim_{n\to\infty} g_n(x) =
+        \begin{cases}
+            0, & 0 \le x < 1, \\
+            1, & x = 1.
+        \end{cases}
+    \]
+    
+    \item Reasoning:
+    \begin{itemize}\setlength{\itemsep}{2pt}
+        \item For $0 \le x < 1$, $x^n \to 0$ as $n \to \infty$.
+        \item For $x = 1$, $1^n = 1$ for all $n$.
+    \end{itemize}
+
+    \item Observation:
+    \[
+        g \text{ is not continuous on } [0,1] \text{ because of the jump at } x=1.
+    \]
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Exercise: Convergence of Function Sequences}
+
+\begin{exercise}
+For each of the following sequences of functions $(f_n)$, calculate the pointwise limit, sketch their graphs, and determine whether the convergence is uniform:
+
+\begin{enumerate}\setlength{\itemsep}{4pt}
+    \item $f_n : \mathbb{R} \to \mathbb{R}, \quad f_n(x) = \dfrac{|x|^n}{1 + |x|^n}, \quad n \in \mathbb{N}$.  
+    \item $f_n : \mathbb{R} \to \mathbb{R}, \quad f_n(x) = \sqrt{x^2 + \frac{1}{n^2}}, \quad n \in \mathbb{N}$.  
+    \item $f_n : \mathbb{R} \to \mathbb{R}, \quad f_n(x) = \dfrac{x^2 + nx}{n}, \quad n \in \mathbb{N}^*$.  
+\end{enumerate}
+\end{exercise}
+
+\end{frame}
+
+\begin{frame}{Exercise: Uniform Convergence of Reciprocal Functions}
+
+\begin{exercise}
+Let $(f_n)$ be a sequence of functions in $C([a,b])$ such that
+\[
+f_n \xrightarrow[n\to\infty]{\text{uniformly}} f.
+\]
+
+Assume that $f(x) \neq 0$ for all $x \in [a,b]$.  
+
+Prove that the sequence of reciprocals
+\[
+\left(\frac{1}{f_n}\right)
+\]
+converges \emph{uniformly} to $1/f$ on $[a,b]$.
+\end{exercise}
+
+\end{frame}
+
+
+\begin{frame}{Exercise: \\Uniform Convergence of Monotone Functions}
+
+\begin{exercise}
+Let $(f_n)$ be a sequence of \emph{increasing} functions
+\[
+f_n : [0,1] \to [0,1]
+\]
+that converges \emph{pointwise} to a function $f$. Suppose $f$ is continuous on $[0,1]$. \\Show that the convergence of $(f_n)$ to $f$ is \emph{uniform}.
+\end{exercise}
+
+\end{frame}
+
+\begin{frame}{Exercise: Dini's Theorem}
+\begin{exercise}
+Let $f_n\in C([a,b])$ satisfy $f_{n+1}(x)\le f_n(x)$ for every $n$ and $x$.
+Suppose $f_n\to f$ pointwise and $f\in C([a,b])$.
+\begin{enumerate}
+\item Prove that $f_n\to f$ uniformly on $[a,b]$.
+\item Give counterexamples showing that the conclusion can fail if $f$ is not continuous, or if $[a,b]$ is replaced by an open interval.
+\end{enumerate}
+\textit{Hint:} If uniform convergence fails, choose $n_k\to\infty$ and $x_k\in[a,b]$ with $f_{n_k}(x_k)-f(x_k)\ge\varepsilon$. Extract a convergent subsequence and compare with a fixed $f_m-f$.
+\end{exercise}
+\end{frame}
+
+\begin{frame}{Exercise: Uniform Convergence and Moving Arguments}
+\begin{exercise}
+\begin{enumerate}
+\item Suppose $f_n\in C([a,b])$ and $f_n\to f$ uniformly. Show that $x_n\to x$ in $[a,b]$ implies $f_n(x_n)\to f(x)$.
+\item Does (1) hold without continuity of the $f_n$? Prove it or give a counterexample.
+\item Conversely, suppose $f\in C([a,b])$ and $f_n:[a,b]\to\mathbb{R}$ satisfy $f_n(x_n)\to f(x)$ for every sequence $x_n\to x$ in $[a,b]$. Prove that $f_n\to f$ uniformly.
+\end{enumerate}
+\textit{Hint for (3):} If uniform convergence fails, choose bad indices $n_k$ and points $x_k$, then use Bolzano--Weierstrass.
+\end{exercise}
+\end{frame}
+
+\begin{frame}{References and What's Next}
+\large \textbf{References:}
+\vspace{0.5em}
+\begin{itemize}
+  \item Horst Hohberger, \textit{math186\_all\_lecture\_slides (2026)}
+  \item Wenxin Chen, \textit{MATH1860J RC}, 25 Fall
+  \item Leqi Tang, \textit{MATH1860J RC}, 25 Fall
+  \item Michael Spivak, \textit{Calculus}, 3rd edition, 2008
+\end{itemize}
+\vspace{1cm}
+\large \textbf{To be continued...} \\
+\vspace{0.5em}
+\begin{itemize}
+    \item Series
+    \item Power Series
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+    \begin{center}
+    \huge \textbf{Thanks for Listening!} \\
+    \vspace{0.5cm}
+    \large \textbf{Any questions? Please feel free to ask!} \\
+    \end{center}
+\end{frame}
+
+\end{document}

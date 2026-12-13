@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor}
+\definecolor{rcDark}{HTML}{33898A}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\solution}[2]{\subsection*{\textcolor{rcDark}{#1.\enspace #2}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\textcolor{rcDark}{MATH1860J Recitation Class 10}}\\[5pt]
+{\large Solutions to Exercises 1--7}\\[3pt]
+Fall Term 2026
+\end{center}
+
+\solution{1}{Integral estimate}
+Since sine is concave on $[0,\pi/2]$, it lies above the chord joining its endpoint values. Hence $\sin\theta\ge 2\theta/\pi$ there. Also, $\sin(\pi-\theta)=\sin\theta$. For $R>0$,
+\begin{align*}
+0<\int_0^\pi e^{-R\sin\theta}\dd\theta
+&=2\int_0^{\pi/2} e^{-R\sin\theta}\dd\theta\\
+&\le 2\int_0^{\pi/2}e^{-2R\theta/\pi}\dd\theta
+=\frac{\pi}{R}(1-e^{-R})<\frac{\pi}{R}.
+\end{align*}
+The integral tends to $0$ by the squeeze theorem.
+
+\solution{2}{Gamma recurrence}
+Iterating the recurrence gives
+\[
+a_k=\frac{(-1)^k\,a_0}{4^k\,k!\,\prod_{j=1}^k(\nu+j)}.
+\]
+The factors $\nu+j$ form a product of successive shifts. Using $\Gamma(s+1)=s\Gamma(s)$ repeatedly gives
+\[
+\prod_{j=1}^k(\nu+j)=\frac{\Gamma(k+\nu+1)}{\Gamma(\nu+1)}.
+\]
+Substituting $a_0=1/\Gamma(\nu+1)$ yields
+\[
+\boxed{a_k=\frac{(-1)^k}{4^k k!\,\Gamma(k+\nu+1)}}\qquad(k\ge0).
+\]
+At $k=0$, this agrees with the prescribed initial value.
+
+\newpage
+\solution{3}{A Wallis-type integral}
+Let $I_{m,n}=\int_0^\pi\cos^{2m}\theta\,\sin^{2n}\theta\dd\theta$.
+Reflection about $\pi/2$ leaves the integrand invariant since the cosine exponent is even. Thus, using $t=\sin^2\theta$ on the half interval,
+\begin{align*}
+I_{m,n}
+&=2\int_0^{\pi/2}\cos^{2m}\theta\,\sin^{2n}\theta\dd\theta\\
+&=\int_0^1 t^{n-1/2}(1-t)^{m-1/2}\dd t
+=B\!\left(n+\tfrac12,m+\tfrac12\right).
+\end{align*}
+The substitution can first be made on a closed subinterval of $(0,\pi/2)$. Both powers on the right are greater than $-1$, so the endpoint limits exist.
+
+Now apply the Beta--Gamma relation and the half-integer Gamma formula:
+\begin{align*}
+I_{m,n}
+&=\frac{\Gamma(n+\tfrac12)\Gamma(m+\tfrac12)}
+        {\Gamma(m+n+1)}\\
+&=\boxed{\frac{\pi(2m)!(2n)!}{4^{m+n}m!\,n!\,(m+n)!}}.
+\end{align*}
+This also covers $m=0$ or $n=0$, using $0!=1$.
+
+\solution{4}{The Euler--Mascheroni constant}
+Write $H_n=\sum_{k=1}^n1/k$. The rectangle bounds for the decreasing function $1/x$ give
+\[
+\ln(n+1)=\int_1^{n+1}\frac{\dd x}{x}
+\le H_n\le 1+\int_1^n\frac{\dd x}{x}=1+\ln n.
+\]
+In particular, $0\le H_n-\ln n\le1$ for all $n\ge1$. Moreover,
+\[
+\gamma_{n+1}-\gamma_n
+=\frac1{n+1}-\int_n^{n+1}\frac{\dd x}{x}<0,
+\]
+because $1/x>1/(n+1)$ for $n\le x<n+1$. Thus $(\gamma_n)$ is decreasing and bounded below, so it has a limit $\gamma\in[0,1]$.
+
+\solution{5}{Integral test with a variable exponent}
+Let $f(x)=(\ln x)^{-\ln x}>0$ for $x>1$. Since
+\[
+\frac{\dd}{\dd x}\ln f(x)
+=-\frac{\ln(\ln x)+1}{x}<0\qquad(x\ge3),
+\]
+$f$ is decreasing on $[3,\infty)$. On a finite interval, $u=\ln x$ gives
+\[
+\int_3^B f(x)\dd x
+=\int_{\ln 3}^{\ln B}e^{u(1-\ln u)}\dd u.
+\]
+For $u\ge e^2$, the integrand is at most $e^{-u}$, which has a finite tail integral. It is continuous on $[\ln 3,e^2]$, so $\int_3^\infty f(x)\dd x$ converges. The integral test gives convergence of the series, including its finite initial term at $n=2$.
+
+\newpage
+\solution{6}{Degree-two Maclaurin polynomials}
+The binomial expansion with exponent $-1/2$ gives
+\[
+(1+x)^{-1/2}=1-\tfrac12x+\tfrac38x^2+O(x^3).
+\]
+Multiplying by $1+x^2$, we get $f(x)=1-\tfrac12x+\tfrac{11}{8}x^2+O(x^3)$. Thus
+\[
+\boxed{P_{2,f}(x)=1-\tfrac12x+\tfrac{11}{8}x^2}.
+\]
+For $g$, let $u=\sin x=x+O(x^3)$. The binomial expansion with exponent $-2$ gives
+\[
+g(x)=1-2u+3u^2+O(u^3)=1-2x+3x^2+O(x^3),
+\]
+since $u^2=x^2+O(x^4)$ and $u=O(x)$. Consequently,
+\[
+\boxed{P_{2,g}(x)=1-2x+3x^2}.
+\]
+The binomial remainders are $O(x^3)$ and $O(u^3)$ by Taylor's theorem because the relevant third derivatives are bounded near $0$.
+
+\solution{7}{Radius and endpoint convergence}
+For $c_n=(n!)^3/(3n)!$ the successive coefficient ratio is
+\[
+\frac{c_{n+1}}{c_n}=\frac{(n+1)^3}{(3n+1)(3n+2)(3n+3)}
+\longrightarrow \frac1{27}.
+\]
+Hence the radius is $27$. To test $x=\pm27$, keep the square-root factors in Stirling's formula:
+\begin{align*}
+27^n c_n
+&\sim 27^n\frac{(2\pi n)^{3/2}(n/e)^{3n}}
+                 {\sqrt{6\pi n}(3n/e)^{3n}}
+=\frac{2\pi n}{\sqrt3}.
+\end{align*}
+At $x=27$ the terms grow in magnitude, and at $x=-27$ their signs alternate with the same growing magnitudes. In both cases, divergence follows from the term test. The real interval of convergence is $\boxed{(-27,27)}$, with absolute convergence throughout.
+
+\end{document}

@@ -1,0 +1,307 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\solution}[2]{\section*{Exercise #1: #2}}
+\title{MATH1860J Recitation Class 06\\Exercise Solutions}
+\author{Sources refer to Michael Spivak, \textit{Calculus}, third edition.}
+\date{Fall Term 2026}
+\begin{document}
+\maketitle
+
+\solution{1}{Algebra of Functions}
+\textit{Source: adapted from Chapter 3, Problem 28(a)--(b).}
+
+\textbf{(1)} Let $V=\{f:\R\to\R\}$. All operations below are pointwise, so they produce functions in $V$. The additive identity is the constant function $\mathbf{0}(x)=0$, the additive inverse of $f$ is $(-f)(x)=-f(x)$, and the multiplicative identity is $\mathbf{1}(x)=1$.
+
+For $f,g,h\in V$ and $\alpha,\beta\in\R$, the real-number identities, applied at each $x$, give
+\[
+\begin{gathered}
+(f+g)+h=f+(g+h),\qquad f+g=g+f,\\
+f+\mathbf{0}=f,\qquad f+(-f)=\mathbf{0},\\
+1f=f,\qquad \alpha(f+g)=\alpha f+\alpha g,\\
+(\alpha+\beta)f=\alpha f+\beta f,\qquad
+(\alpha\beta)f=\alpha(\beta f).
+\end{gathered}
+\]
+These are the eight real vector space axioms. Pointwise multiplication also satisfies
+\[
+(fg)h=f(gh),\quad fg=gf,\quad f\mathbf{1}=f,\quad
+f(g+h)=fg+fh.
+\]
+Together with the additive abelian group properties already checked, these show that $V$ is a commutative ring with identity. Right distributivity follows from commutativity.
+
+\textbf{(2)} If $fg=\mathbf{1}$, then $f(x)g(x)=1$ for every $x$, so $f$ has no zeros. Conversely, if $f(x)\ne0$ for every $x$, the function $g(x)=1/f(x)$ belongs to $V$ and satisfies $fg=\mathbf{1}$. Thus the invertible functions are exactly the nowhere-zero functions.
+
+\textbf{(3)} The function $f(x)=x$ is nonzero as an element of $V$ but has no inverse, since $f(0)=0$. Hence $V$ is not a field. Moreover, take
+\[
+u(x)=\begin{cases}1&x\ge0,\\0&x<0,\end{cases}
+\qquad
+v(x)=\begin{cases}0&x\ge0,\\1&x<0.\end{cases}
+\]
+Both are nonzero functions, but $uv=\mathbf{0}$. A nonzero function need not be nonzero at every point.
+
+\solution{2}{Even and Odd Subspaces}
+\textit{Source: adapted from Chapter 3, Problems 12(a) and 13.}
+
+\textbf{(1)} The zero function is both even and odd. If $g_1,g_2\in E$ and $\alpha,\beta\in\R$, then
+\[
+(\alpha g_1+\beta g_2)(-x)=\alpha g_1(x)+\beta g_2(x).
+\]
+Thus $E$ is closed under addition and real scalar multiplication. The same calculation for $h_1,h_2\in O$ yields
+\[
+(\alpha h_1+\beta h_2)(-x)=-(\alpha h_1+\beta h_2)(x),
+\]
+so $O$ is also a subspace. If $q\in E\cap O$, then $q(x)=q(-x)=-q(x)$, hence $q(x)=0$ for all $x$. Therefore $E\cap O=\{\mathbf{0}\}$.
+
+\textbf{(2)} Define
+\[
+g(x)=\frac{f(x)+f(-x)}2,\qquad
+h(x)=\frac{f(x)-f(-x)}2.
+\]
+Direct substitution shows that $g$ is even, $h$ is odd, and $g+h=f$. If also $f=\widetilde g+\widetilde h$ with the same parity conditions, then
+$g-\widetilde g=\widetilde h-h\in E\cap O$. Both sides are therefore zero, proving uniqueness.
+
+\textbf{(3)} The union is not a subspace. The function $1$ is even and $x\mapsto x$ is odd, but $x\mapsto1+x$ is neither even nor odd. Hence $E\cup O$ is not closed under addition.
+
+\solution{3}{A Subspace Defined by One Equation}
+\textit{Source: adapted from Chapter 4, Appendix 1, Problem 2(a).}
+
+\textbf{(1)} We have $0\in W_v$. If $w,z\in W_v$ and $\alpha,\beta\in\R$, then
+\[
+v_1(\alpha w_1+\beta z_1)+v_2(\alpha w_2+\beta z_2)
+=\alpha(v_1w_1+v_2w_2)+\beta(v_1z_1+v_2z_2)=0.
+\]
+Thus $W_v$ is closed under addition and scalar multiplication and is a subspace.
+
+\textbf{(2)} If $v=0$, the equation is satisfied by every vector, so $W_0=\R^2$. If $v\ne0$, then
+\[
+W_v=\{t(-v_2,v_1):t\in\R\}.
+\]
+Every vector of the displayed form satisfies the equation. Conversely, if $v_1\ne0$, the equation gives $w_1=-v_2w_2/v_1$, so take $t=w_2/v_1$. If $v_1=0$, then $v_2\ne0$ and $w_2=0$; take $t=-w_1/v_2$. Geometrically this is the line through the origin perpendicular to $v$.
+
+\textbf{(3)} For $c\ne0$, the zero vector does not satisfy $v_1w_1+v_2w_2=c$. This set is therefore not a subspace. It is a line parallel to $W_v$ that does not pass through the origin.
+
+\solution{4}{The Euclidean Triangle Inequality}
+\textit{Source: Chapter 4, Appendix 1, Problem 2(d)--(e).}
+
+\textbf{(1)} First establish the needed dot-product estimate directly. If $v\ne0$, put $t=(v\cdot w)/\norm{v}_2^2$. Expanding a sum of squares gives
+\[
+0\le\norm{w-tv}_2^2
+=\norm{w}_2^2-\frac{(v\cdot w)^2}{\norm{v}_2^2}.
+\]
+Consequently $|v\cdot w|\le\norm{v}_2\norm{w}_2$, which is also true when $v=0$. Therefore
+\[
+\norm{v+w}_2^2
+=\norm{v}_2^2+2v\cdot w+\norm{w}_2^2
+\le(\norm{v}_2+\norm{w}_2)^2.
+\]
+Both sides before squaring are nonnegative, so taking square roots proves the triangle inequality.
+
+\textbf{(2)} Equality is immediate if either vector is zero. Suppose both are nonzero. Equality in the triangle inequality is equivalent to
+$v\cdot w=\norm{v}_2\norm{w}_2>0$.
+The squared norm above must then be zero, so
+\[
+w=tv,\qquad t=\frac{v\cdot w}{\norm{v}_2^2}>0.
+\]
+Conversely, $w=av$ with $a>0$ gives
+$\norm{v+w}_2=(1+a)\norm{v}_2=\norm{v}_2+\norm{w}_2$.
+
+\textbf{(3)} Expanding both squared norms gives
+\[
+\norm{v+w}_2^2=\norm{v}_2^2+2v\cdot w+\norm{w}_2^2,
+\quad
+\norm{v-w}_2^2=\norm{v}_2^2-2v\cdot w+\norm{w}_2^2.
+\]
+Subtract and divide by $4$ to obtain the required identity.
+
+\solution{5}{Subspaces and Norms}
+\textbf{(1) False.} In $V=\R^2$, let
+\[
+V_1=\{(a,0):a\in\R\},\qquad V_2=\{(0,b):b\in\R\}.
+\]
+Both are nonempty subspaces, but $(1,0),(0,1)\in V_1\cup V_2$ while their sum $(1,1)$ does not belong to the union. Thus the union is not closed under addition.
+
+\textbf{(2) True.} Both subspaces contain the zero vector, so $V_1\cap V_2$ is nonempty. If $u,v\in V_1\cap V_2$ and $\alpha,\beta$ are scalars, then $\alpha u+\beta v$ belongs to both $V_1$ and $V_2$. Hence it belongs to their intersection, which is therefore a subspace.
+
+\textbf{(3) True.} Every real linear map $T:\R\to\R$ has the form
+\[
+T(x)=T(x\cdot1)=xT(1)=ax
+\]
+for some $a\in\R$, and is continuous. The zero map is linear. If $T(x)=ax$ and $S(x)=bx$, then for real scalars $\alpha,\beta$,
+\[
+(\alpha T+\beta S)(x)=(\alpha a+\beta b)x,
+\]
+which is again linear. Thus these maps form a real vector subspace of $C(\R)$ under pointwise operations.
+
+\textbf{(4) False.} Write $p(x)=\|x\|_1\|x\|_2$. For any nonzero $x\in\R^n$ (with $n\ge1$), $p(x)>0$ and
+\[
+p(2x)=(2\|x\|_1)(2\|x\|_2)=4p(x)\ne2p(x).
+\]
+Thus absolute homogeneity fails, so $p$ is not a norm. In particular, on $\R$, taking both norms to be the absolute value gives $p(x)=|x|^2$.
+
+\textbf{(5) True.} Every norm on $\R$ is a positive multiple of the absolute value. Indeed, let $c=\|1\|_2>0$. By absolute homogeneity,
+\[
+\|t\|_2=\|t\cdot1\|_2=|t|\,\|1\|_2=c|t|
+\qquad(t\in\R).
+\]
+Since $\|v\|_1\ge0$, the composition is
+\[
+(\|\cdot\|_2\circ\|\cdot\|_1)(v)=\bigl\|\|v\|_1\bigr\|_2=c\|v\|_1.
+\]
+Multiplication of a norm by $c>0$ preserves nonnegativity, definiteness, absolute homogeneity, and the triangle inequality. The composition is therefore a norm on $V$.
+
+\solution{6}{Convergence of Function Sequences}
+\textbf{(1)} For $f_n(x)=|x|^n/(1+|x|^n)$, the pointwise limit is
+\[
+f(x)=\begin{cases}
+0,&|x|<1,\\
+\tfrac12,&|x|=1,\\
+1,&|x|>1.
+\end{cases}
+\]
+Indeed, $|x|^n$ tends to $0$, equals $1$, or tends to infinity in these respective cases. For $|x|<1$, the error approaches $1/2$ as $|x|\uparrow1$; for $|x|>1$, the error is $1/(1+|x|^n)$ and approaches $1/2$ as $|x|\downarrow1$. At $|x|=1$ the error is zero. Hence
+\[
+\sup_{x\in\R}|f_n(x)-f(x)|=\frac12
+\]
+for every $n$, so convergence is not uniform. The discontinuity of the pointwise limit also rules out uniform convergence of these continuous functions.
+
+\textit{Graph:} Each graph is even, passes through $(0,0)$ and $(\pm1,1/2)$, and approaches the horizontal asymptote $y=1$ as $|x|\to\infty$. Increasing $n$ makes the transitions near $x=\pm1$ steeper.
+
+\textbf{(2)} For $f_n(x)=\sqrt{x^2+1/n^2}$, the pointwise limit is $f(x)=|x|$. Rationalization gives
+\[
+0\le f_n(x)-|x|
+=\frac{1/n^2}{\sqrt{x^2+1/n^2}+|x|}\le\frac1n.
+\]
+Equality holds at $x=0$. Thus $\norm{f_n-f}_\infty=1/n\to0$, proving uniform convergence on all of $\R$.
+
+\textit{Graph:} Each graph is an even, smooth, rounded version of $|x|$, with its minimum at $(0,1/n)$. It lies above $|x|$, approaches its two branches at infinity, and moves down toward it as $n$ grows.
+
+\textbf{(3)} Here $f_n(x)=x+x^2/n$, so $f_n(x)\to f(x)=x$ for each fixed $x$. However,
+\[
+|f_n(x)-f(x)|=\frac{x^2}{n},\qquad
+\sup_{x\in\R}|f_n(x)-f(x)|=+\infty.
+\]
+Thus convergence is not uniform on $\R$. For example, $x_n=\sqrt n$ gives error $1$ for every $n$. On each fixed interval $[-M,M]$, the error is at most $M^2/n$, so convergence there is uniform.
+
+\textit{Graph:} These upward-opening parabolas pass through the origin and lie above $y=x$. Their vertices are $(-n/2,-n/4)$; on any bounded interval they flatten toward $y=x$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.87]
+\begin{scope}
+\draw[->] (-2.1,0)--(2.2,0) node[right] {$x$};
+\draw[->] (0,-0.1)--(0,1.9) node[above] {$y$};
+\draw[dotted] (-2,1.5)--(2,1.5);
+\node[left] at (0,1.5) {$1$};
+\foreach \n/\col in {1/blue,2/red,6/green!50!black}{
+\draw[\col,thick,domain=-2:2,samples=100] plot (\x,{1.5*abs(\x)^\n/(1+abs(\x)^\n)});}
+\node[below] at (1,0) {$1$};\node[below] at (-1,0) {$-1$};
+\node at (0,-0.8) {(1) $|x|^n/(1+|x|^n)$};
+\end{scope}
+\begin{scope}[xshift=5.5cm]
+\draw[->] (-2.1,0)--(2.2,0) node[right] {$x$};
+\draw[->] (0,-0.1)--(0,2.5) node[above] {$y$};
+\draw[dashed,gray] (-2,2)--(0,0)--(2,2);
+\foreach \n/\col in {1/blue,2/red,6/green!50!black}{
+\draw[\col,thick,domain=-2:2,samples=100] plot (\x,{sqrt(\x*\x+1/(\n*\n))});}
+\node at (0,-0.8) {(2) $\sqrt{x^2+1/n^2}$};
+\end{scope}
+\begin{scope}[xshift=11cm]
+\draw[->] (-1.6,0)--(1.7,0) node[right] {$x$};
+\draw[->] (0,-1.2)--(0,2.5) node[above] {$y$};
+\draw[dashed,gray] (-1.2,-1.2)--(1.5,1.5);
+\foreach \n/\col in {1/blue,2/red,6/green!50!black}{
+\draw[\col,thick,domain=-1.5:1.15,samples=90] plot (\x,{\x+\x*\x/\n});}
+\node at (0,-1.75) {(3) $x+x^2/n$};
+\end{scope}
+\end{tikzpicture}
+\caption{Representative graphs: $n=1$ (blue), $n=2$ (red), and $n=6$ (green). Dashed gray lines in (2) and (3) show the limits.}
+\end{figure}
+
+\solution{7}{Uniform Convergence of Reciprocal Functions}
+The uniform limit theorem implies $f\in C([a,b])$. Since $f$ has no zeros, the extreme value theorem applied to $|f|$ gives
+\[
+m:=\min_{x\in[a,b]}|f(x)|>0.
+\]
+Uniform convergence gives $N$ such that $\norm{f_n-f}_\infty<m/2$ for $n\ge N$. The reverse triangle inequality then yields
+\[
+|f_n(x)|\ge |f(x)|-|f_n(x)-f(x)|\ge m/2
+\qquad(x\in[a,b],\ n\ge N).
+\]
+Thus all sufficiently late reciprocals exist and are continuous. For these indices,
+\[
+\left|\frac1{f_n(x)}-\frac1{f(x)}\right|
+=\frac{|f_n(x)-f(x)|}{|f_n(x)||f(x)|}
+\le\frac{2}{m^2}\norm{f_n-f}_\infty.
+\]
+Taking the supremum proves uniform convergence of the reciprocal tail to $1/f$.
+
+\textbf{Precision about the original statement.} The hypotheses guarantee that $1/f_n$ is defined only for all sufficiently large $n$. They do not guarantee this for every initial term: $f_1\equiv0$ and $f_n\equiv1$ for $n\ge2$ satisfy the hypotheses. The convergence claim is therefore understood for the eventual sequence of reciprocals, or with the additional assumption that every $f_n$ is nowhere zero. 
+
+\solution{8}{Uniform Convergence of Monotone Functions}
+
+Let $\varepsilon>0$. Continuity on the compact interval implies uniform continuity of $f$. Choose $\delta>0$ such that
+\[
+|f(s)-f(t)|<\varepsilon/3\quad\text{whenever }|s-t|<\delta.
+\]
+Choose a finite partition $0=t_0<t_1<\cdots<t_m=1$ whose mesh is smaller than $\delta$. Pointwise convergence at these finitely many points gives one $N$ such that
+\[
+|f_n(t_j)-f(t_j)|<\varepsilon/3
+\quad\text{for every }j\text{ and }n\ge N.
+\]
+If $x\in[t_{j-1},t_j]$, monotonicity gives
+$f_n(t_{j-1})\le f_n(x)\le f_n(t_j)$. Consequently,
+\[
+\begin{aligned}
+f_n(x)-f(x)&\le f_n(t_j)-f(t_j)+f(t_j)-f(x)<2\varepsilon/3,\\
+f(x)-f_n(x)&\le f(x)-f(t_{j-1})+f(t_{j-1})-f_n(t_{j-1})<2\varepsilon/3.
+\end{aligned}
+\]
+These estimates hold for every $x$, hence $\norm{f_n-f}_\infty<\varepsilon$ for $n\ge N$. This proves uniform convergence. No continuity of the individual $f_n$ is needed.
+
+\solution{9}{Dini's Theorem}
+\textit{Source: Chapter 24, Problem 27(b)--(c).}
+
+\textbf{(1)} Set $g_n=f_n-f$. Each $g_n$ is continuous, $g_n\ge0$, and $g_{n+1}\le g_n$, with pointwise limit zero.
+
+Suppose convergence is not uniform. There are $\varepsilon>0$, strictly increasing indices $n_k$, and $x_k\in[a,b]$ such that $g_{n_k}(x_k)\ge\varepsilon$. Compactness gives a subsequence, still denoted by $x_k$, with $x_k\to x_*\in[a,b]$. Fix any positive integer $m$. For all sufficiently large $k$, $n_k\ge m$, so
+\[
+g_m(x_k)\ge g_{n_k}(x_k)\ge\varepsilon.
+\]
+By continuity, $g_m(x_*)\ge\varepsilon$. This holds for every $m$, contradicting $g_m(x_*)\to0$. Thus convergence is uniform.
+
+\textbf{(2) Discontinuous limit.} On $[0,1]$, let $f_n(x)=x^n$. These continuous functions decrease pointwise to the function that is zero for $x<1$ and one at $x=1$. The limit is discontinuous, and the supremum error equals $1$ for every $n$ (approached as $x\uparrow1$).
+
+\textbf{Open interval.} On $(0,1)$, again take $f_n(x)=x^n$. The limit is the continuous zero function, but $\sup_{0<x<1}x^n=1$. Thus the convergence is not uniform even though all functions and their limit are continuous.
+
+\solution{10}{Uniform Convergence and Moving Arguments}
+\textit{Source: Chapter 24, Problem 28(a)--(c).}
+
+\textbf{(1)} The uniform limit $f$ is continuous. If $x_n\to x$, then
+\[
+|f_n(x_n)-f(x)|\le \norm{f_n-f}_\infty+|f(x_n)-f(x)|\longrightarrow0.
+\]
+The first term tends to zero by uniform convergence and the second by continuity.
+
+\textbf{(2)} The statement can fail. On $[0,1]$, let every $f_n$ equal
+\[
+f(t)=\begin{cases}0,&t=0,\\1,&t>0.\end{cases}
+\]
+Then $f_n\to f$ uniformly, since the error is identically zero. However, $x_n=1/n\to0$ while $f_n(x_n)=1\not\to f(0)=0$.
+
+\textbf{(3)} Suppose uniform convergence fails. Choose $\varepsilon>0$, strictly increasing indices $n_k$, and $y_k\in[a,b]$ such that
+\[
+|f_{n_k}(y_k)-f(y_k)|\ge\varepsilon.
+\]
+By compactness, pass to a subsequence such that $y_k\to x\in[a,b]$. Define a full sequence $(z_n)$ by $z_{n_k}=y_k$ and $z_n=x$ for indices outside this subsequence. Then $z_n\to x$. The assumed property gives $f_n(z_n)\to f(x)$, hence $f_{n_k}(y_k)\to f(x)$. Continuity also gives $f(y_k)\to f(x)$. Their difference tends to zero, contradicting the displayed lower bound. Therefore $f_n\to f$ uniformly.
+
+The full sequence $(z_n)$ is needed because the hypothesis initially concerns sequences indexed by all $n$, whereas failure of uniform convergence may occur only along selected indices.
+\end{document}

@@ -1,0 +1,684 @@
+\documentclass[11pt, aspectratio=169, dvipsnames]{beamer}
+\usepackage[utf8]{inputenc}      % UTF-8编码支持
+\usepackage[T1]{fontenc}         % 字体编码
+\usepackage{amsmath,amssymb}  % 数学符号和环境（beamer自带proof/\qed，无需amsthm，避免冲突）
+\usepackage{graphicx}            % 图片插入
+\usepackage{xcolor}              % 颜色支持
+\usepackage{tikz}                % TikZ绘图
+\usepackage{framed}              % 框架环境
+\usepackage{tcolorbox}           % 彩色盒子（用于定理环境）
+\usepackage{verbatim}
+\tcbuselibrary{skins, breakable, theorems}   % tcolorbox的定理/皮肤库（enhanced、drop shadow 需要 skins）
+\renewcommand{\familydefault}{\sfdefault}
+\usetheme{Madrid}
+\usecolortheme{dolphin}
+\makeatletter
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.37\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+      \usebeamerfont{author in head/foot}\insertshortauthor\expandafter\ifblank\expandafter{\beamer@shortinstitute}{}{~~(\insertshortinstitute)}
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.37\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+      \usebeamerfont{title in head/foot}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.26\paperwidth,ht=2.25ex,dp=1ex,center]{date in head/foot}%
+      \usebeamerfont{date in head/foot}\usebeamertemplate{page number in head/foot}\hspace*{2ex}%
+    \end{beamercolorbox}}%
+  \vskip0pt%
+}
+\makeatother
+\setbeamercolor{titlelike}{bg=Emerald!20, fg=JungleGreen!75!NavyBlue}
+\setbeamerfont{title}{series=\bfseries}
+%title page
+\setbeamercolor{subtitle}{fg=Emerald!70!white}
+\setbeamercolor{author}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{institute}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{date}{fg=Emerald!70!white}
+% footline
+\setbeamercolor{footline}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{author in head/foot}{bg=Emerald!10, fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{title in head/foot}{bg=Emerald!18, fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{page number in head/foot}{bg=Emerald!25, fg=JungleGreen!60!NavyBlue}
+\setbeamercolor{date in head/foot}{fg=Emerald, bg=Emerald!25}
+\setbeamercolor{navigation symbols}{fg=NavyBlue!50}
+% table of contents / items
+\setbeamercolor{structure}{fg=JungleGreen!80!NavyBlue}
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamercolor{section in toc}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{section number projected}{bg=BlueGreen, fg=NavyBlue}
+\setbeamercolor{item projected}{bg=BlueGreen, fg=NavyBlue}
+\setbeamercolor{item}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{subitem}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{subsubitem}{fg=JungleGreen!80!NavyBlue}
+\AtBeginDocument{
+  \color{JungleGreen!80!NavyBlue}
+}
+
+\theoremstyle{plain}
+\newtheorem{proposition}[theorem]{\translate{Proposition}}
+\theoremstyle{definition}
+\newtheorem{exercise}{\translate{Exercise}}
+\setcounter{exercise}{0}
+\BeforeBeginEnvironment{exercise}{\begingroup\setbeamertemplate{theorems}[numbered]}
+\AfterEndEnvironment{exercise}{\endgroup}
+\newtheorem{remark}[theorem]{\translate{Remark}}
+
+\title{MATH1860J Recitation Class 09}
+\subtitle{Single Variable Differential \& Integral Calculus: Chapters 19-20}
+\author{Shuhan Yu}
+\institute{SJTU Global College}
+\date{Fall Term 2026}
+
+\begin{document}
+
+\AtBeginSection[]
+{
+  {
+    \setbeamercolor{background canvas}{bg=Aquamarine!75}
+    \setbeamercolor{normal text}{fg=white}
+    \setbeamercolor{frametitle}{fg=white}
+
+    \begin{frame}[plain]
+      \vfill
+      {\bfseries\Large\color{white!60}
+        \thesection.~\insertsection
+
+        \vspace{0.3em}
+        \noindent
+        \textcolor{white}{\rule{0.58\paperwidth}{1pt}}%
+        \textcolor{white!45}{\rule{0.27\paperwidth}{1pt}}
+      }
+      \vfill
+    \end{frame}
+  }
+}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+    \tableofcontents
+\end{frame}
+\section{Recap of RC8}
+\begin{frame}{Recap of RC8}
+\begin{itemize}
+    \item RC8 slides revised!! Take a look at the new version on canvas (Exercise 1)
+    \vspace{0.5em}
+    \item Formal Power Series
+    \begin{itemize}
+        \item Form: \(\sum_{n=0}^{\infty} a_n x^n\)
+        \item Addition and Multiplication (Cauchy Product)
+        \item Differentiation and Summation
+        \item Convergence and Radius of Convergence
+    \end{itemize}
+    \vspace{0.5em}
+    \item Exponential Function and Logarithm
+    \begin{itemize}
+        \item Series representation: \(e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}\)
+        \item Inverse function: \(\ln(x)\)
+        \item Properties: \(e^{x+y} = e^x e^y\), \(\ln(xy) = \ln(x) + \ln(y)\)
+        \item Derivatives: \((e^x)' = e^x\), \((\ln(x))' = \frac{1}{x}\)
+    \end{itemize}
+    \vspace{0.5em}
+    \item Abel Sum, Dirichlet Test and Leibniz Test
+\end{itemize}
+\end{frame}
+\section{The Trigonometric Functions}
+
+\begin{frame}{Euler's Formula}
+
+Recall the definition of the exponential function:
+\[
+e^{ix} = \sum_{k=0}^{\infty} \frac{(ix)^k}{k!}.
+\]
+
+We define the trigonometric functions using the complex exponential:
+\[
+\cos(x) := \Re(e^{ix}) = \frac{e^{ix} + e^{-ix}}{2},
+\qquad
+\sin(x) := \Im(e^{ix}) = \frac{e^{ix} - e^{-ix}}{2i}.
+\]
+
+Thus we obtain Euler's formula:
+\[
+e^{ix} = \cos(x) + i \sin(x).
+\]
+\end{frame}
+\begin{frame}{Trigonometric Series}
+The series representations of the trigonometric functions are:
+\[
+\cos(x) = \sum_{k=0}^{\infty} (-1)^k \frac{x^{2k}}{(2k)!},
+\]
+\[
+\sin(x) = \sum_{k=0}^{\infty} (-1)^k \frac{x^{2k+1}}{(2k+1)!}.
+\]
+
+\end{frame}
+
+\begin{frame}{Refreshment on Trigonometric Functions}
+
+\[
+\sin(-x) = -\sin(x) = \sin(x + \pi), \qquad
+\cos(-x) = \cos(x) = -\cos(x + \pi)
+\]
+
+\[
+\sin(x + 2\pi) = \sin(x) = \cos\left(x - \frac{\pi}{2}\right), \qquad
+\cos(x + 2\pi) = \cos(x) = \sin\left(x + \frac{\pi}{2}\right)
+\]
+
+\[
+\cos'(x) = -\sin(x), \qquad 
+\sin'(x) = \cos(x)
+\]
+\vspace{-0.1em}
+\[
+\sin(x + y) = \sin(x)\cos(y) + \sin(y)\cos(x), \qquad
+\cos(x + y) = \cos(x)\cos(y) - \sin(x)\sin(y)
+\]
+
+\[
+\tan x := \frac{\sin x}{\cos x},
+\qquad
+\sec x := \frac{1}{\cos x},
+\]
+
+\[
+\cot x := \frac{\cos x}{\sin x},
+\qquad
+\csc x := \frac{1}{\sin x}.
+\]
+
+\end{frame}
+
+\begin{frame}{Derivatives of Inverse Trigonometric Functions}
+
+The inverse trigonometric functions are defined as follows:
+
+\[
+\arcsin : [-1,1] \to \left[-\frac{\pi}{2}, \frac{\pi}{2}\right], \quad
+\arccos : [-1,1] \to [0, \pi], \quad
+\arctan : \mathbb{R} \to \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)
+\]
+
+Their derivatives can be computed using the chain rule:
+
+\[
+(\arcsin x)' = \frac{1}{(\sin y)'} \Big|_{y = \arcsin x} = \frac{1}{\cos y} \Big|_{y = \arcsin x} = \frac{1}{\sqrt{1-x^2}}
+\]
+
+\[
+(\arccos x)' = \frac{1}{(\cos y)'} \Big|_{y = \arccos x} = -\frac{1}{\sin y} \Big|_{y = \arccos x} = -\frac{1}{\sqrt{1-x^2}}
+\]
+
+\[
+(\arctan x)' = \frac{1}{(\tan y)'} \Big|_{y = \arctan x} = \frac{1}{1 + \tan^2 y} \Big|_{y = \arctan x} = \frac{1}{1 + x^2}
+\]
+
+\end{frame}
+
+
+
+% --------------------------------------------------
+
+\begin{frame}{Hyperbolic Functions and Their Inverse}
+\textbf{Hyperbolic Functions and Derivatives:}
+
+\[
+\sinh x := \frac{e^x - e^{-x}}{2}, \qquad \cosh x := \frac{e^x + e^{-x}}{2}
+\]
+
+\[
+(\sinh x)' = \cosh x, \qquad (\cosh x)' = \sinh x
+\]
+
+\textbf{Inverse Hyperbolic Functions and Derivatives:}
+
+\[
+\displaystyle arcsinh(x) = \ln(x + \sqrt{x^2+1}), 
+\qquad \frac{d}{dx}arcsinh(x) = \frac{1}{\sqrt{x^2+1}}
+\]
+
+\[
+\displaystyle arccosh(x) = \ln(x + \sqrt{x^2-1}), 
+\qquad \frac{d}{dx}arccosh(x) = \frac{1}{\sqrt{x^2-1}}
+\]
+
+\[
+\displaystyle artanh(x) = \frac{1}{2} \ln\Big(\frac{1+x}{1-x}\Big), 
+\qquad \frac{d}{dx}artanh(x) = \frac{1}{1-x^2}
+\]
+
+\end{frame}
+
+
+\begin{frame}{Exercises: Estimating Remainders of Taylor Series \\ \& Trigonometric Series and Integrals}
+\begin{exercise}
+Prove the following inequalities for small \(x\):
+
+\[
+\Bigl| e^x - \bigl(1 + x + \frac{x^2}{2} \bigr) \Bigr| 
+\le \frac{|x^3|}{6}, \quad x \le 0
+\]
+
+\[
+\Bigl| \cos(x) - \bigl(1 - \frac{x^2}{2} \bigr) \Bigr| 
+\le \frac{|x^3|}{6}, \quad x \in \mathbb{R}
+\]
+
+\medskip
+by directly analyzing the function using derivatives and the Mean Value Theorem.
+
+\end{exercise}
+This will be the Taylor expansion of \(e^x\) and \(\cos(x)\) around \(x=0\) with the Lagrange form of the remainder, which you will encounter soon in chapter 22, hopefully :)
+\end{frame}
+
+% --------------------------------------------------
+\begin{frame}
+\begin{exercise}
+\begin{enumerate}
+    \item Derive the formula for the sum of cosines and sines:
+    \[
+    \frac{1}{2} + \cos x + \cos 2x + \cdots + \cos nx = 
+    \frac{\sin \big((n+\frac{1}{2})x\big)}{2 \sin \frac{x}{2}},
+    \]
+    \[
+    \sin x + \sin 2x + \cdots + \sin nx = 
+    \frac{\sin \frac{(n+1)x}{2} \cdot \sin \frac{nx}{2}}{\sin \frac{x}{2}}.
+    \]
+
+    Use these formulas to compute:
+    \[
+    \int_0^b \sin x \, dx
+    \]
+
+    \item Another approach: using complex exponentials,
+    \[
+    \sum_{k=1}^{n} e^{ikx} = e^{ix} \frac{1 - e^{inx}}{1 - e^{ix}} 
+    = \frac{\sin \frac{nx}{2}}{\sin \frac{x}{2}} e^{i(n+1)x/2}.
+    \]
+\end{enumerate}
+\end{exercise}
+\end{frame}
+
+\section{Calculus: Overview and Definitions}
+
+\begin{frame}{Overview}
+    To estimate the area under curves, multiple methods are used to define or approximate these areas which lead to:
+    \begin{itemize}
+        \item \textbf{Regulated Integral}
+        \item \textbf{Darboux Integral}
+        \item \textbf{Riemann Integral}
+    \end{itemize}
+    \vspace{0.5em}
+    However, no matter which method we use to define the integral, if this method can find the integral value, the result should coincide with the other methods'.
+    
+    \vspace{0.5cm}
+    \textbf{Key Points:}
+    \begin{itemize}
+        \item Show integrability
+        \item Calculate integrals
+        \item Use integration techniques
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Partition and Step Functions}
+    \begin{definition}[Partition]
+    A \textbf{partition} is a tuple that divides an interval. For $[a,b]$, a partition $P = (a_0, a_1, \dots, a_n)$ satisfies:
+    \[
+    a = a_0 < a_1 < \dots < a_n = b.
+    \]
+    \end{definition}
+
+    \begin{definition}[Step Function]
+    We define a step function w.r.t some partition $P$ if the function is constant at each sub-interval $(a_i, a_{i+1})$.
+    \end{definition}
+The set of all step functions on $[a,b]$ is denoted by   $\text{Step}([a,b])$, which forms a \textbf{vector space}. 
+\end{frame}
+
+\begin{frame}{Step Function}
+   Equivalently, the algebraic structure of all step functions on the interval $[a,b]$ is a vector space over $\mathbb{R}$, therefore, $\forall \lambda \in \mathbb{R}$ $\forall \phi_1, \phi_2 \in \text{Step}([a,b])$, we have the closure property:
+    \[
+    \phi_1, \phi_2 \in \text{Step}([a,b]) \implies \lambda \phi_1 + \phi_2 \in \text{Step}([a,b])
+    \]
+
+    For a step function $\phi \in \text{Step}([a,b])$ with values $y_{i+1}$ on $(a_i, a_{i+1})$, the integral is:
+    \[
+    \int_a^b \phi := \sum_{i=0}^{n-1} (a_{i+1} - a_i)y_{i+1}
+    \]
+    And the integral inherits the linearity property from the vector space structure:
+    \[
+    \int_a^b (\lambda \phi_1 + \phi_2) = \lambda \int_a^b \phi_1 + \int_a^b \phi_2
+    \]
+\end{frame}
+
+\begin{frame}{Regulated Integral}
+    \begin{definition}[Regulated Function]
+    A function $f \in L^\infty([a, b])$ is said to be \emph{regulated} if for any $\varepsilon > 0$ 
+    there exists a step function $\varphi$ such that
+    \[
+        \sup_{x \in [a, b]} |f(x) - \varphi(x)| < \varepsilon.
+    \]
+    Equivalently, a function $f$ is \textit{regulated} if it's the uniform limit of a step functions sequence $(\phi_n)$.
+    \end{definition}
+    
+    \begin{theorem}
+    (Piecewise) continuous functions on closed intervals are regulated.
+    \end{theorem}
+
+    \textbf{Additivity over interval:}
+    If $a < c < b$, then for $f \in L^\infty([a,b])$,
+    \[
+    \int_a^b f = \int_a^c f + \int_c^b f.
+    \]
+\end{frame}
+
+\begin{frame}{Properties of Regulated Integral}
+    \textbf{Definition of Integral:}
+    \[
+    \int_a^b f := \lim_{n \to \infty} \int_a^b \phi_n, \quad \text{where } \phi_n \to f \text{ uniformly}.
+    \]
+
+    \begin{theorem}
+    Let $(f_n)$ be a sequence of regulated functions such that $f_n \to f$ uniformly (i.e., $\|f - f_n\|_\infty \to 0$). Then $f$ is regulated and
+    \[
+    \int_a^b f_n \xrightarrow{n \to \infty} \int_a^b f.
+    \]
+    \end{theorem}
+
+    \textbf{Estimation to keep in mind:}
+    \[
+\boxed{
+(b-a)\inf_{x\in[a,b]}f(x)
+\leq\int_a^b f
+\leq(b-a)\sup_{x\in[a,b]}f(x), \quad
+\left|\int_a^b f\right|
+\leq\int_a^b|f(x)|\,dx
+\leq(b-a)\|f\|_\infty
+}
+\]
+\end{frame}
+
+\begin{frame}{Darboux Integral}
+    Let $\mathcal{U}_f$ be the set of all upper step functions ($\phi \geq f$) and $\mathcal{L}_f$ be the set of all lower step functions ($\phi \leq f$).
+
+    \begin{definition}
+    \begin{itemize}
+        \item \textbf{Upper Integral:} $\overline{I}(f) := \inf \{ \int_a^b \phi \mid \phi \in \mathcal{U}_f \}$
+        \item \textbf{Lower Integral:} $\underline{I}(f) := \sup \{ \int_a^b \phi \mid \phi \in \mathcal{L}_f \}$
+    \end{itemize}
+    Always: $\underline{I}(f) \leq \overline{I}(f)$.
+    \end{definition}
+
+    \begin{theorem}
+    If $\underline{I}(f) = \overline{I}(f)$, we say $f$ is \textbf{Darboux-integrable} and define the integral as this common value.
+    \end{theorem}
+\end{frame}
+
+\begin{frame}{Riemann Sum}
+    \begin{definition}[Tagged Partition]
+    A tagged partition $(P, \Xi)$ on $[a,b]$ consists of a partition $P=\{x_0, \dots, x_n\}$ and tags $\Xi = \{\xi_1, \dots, \xi_n\}$ such that $\xi_k \in [x_{k-1}, x_k]$.
+    \end{definition}
+
+    \textbf{Mesh size:} $m(P) := \max_{k=1,\dots,n} (x_k - x_{k-1})$.
+
+    \textbf{Riemann Sum:}
+    \[
+    \sum_{k=1}^n f(\xi_k)(x_k - x_{k-1})
+    \]
+    
+    Basically, this approximates the area using rectangles with height $f(\xi_k)$.
+\end{frame}
+
+\begin{frame}{Riemann Integral}
+    \begin{definition}
+    $f$ is \textbf{Riemann integrable} with integral $L$ if the Riemann sums converge to $L$ as the mesh size goes to zero.
+    \end{definition}
+
+    Formally:
+    \[
+    \exists L \in \mathbb{R}, \forall \epsilon > 0, \exists \delta > 0 \text{ s.t. }
+    \]
+    \[
+    m(P) < \delta \implies \left| \sum_{k=1}^n f(\xi_k)(x_k - x_{k-1}) - L \right| < \epsilon.
+    \]
+    
+    Then we write:
+    \[
+    L = \int_a^b f.
+    \]
+\end{frame}
+
+%==============================================================================
+% 内容：Primitives & Formulae
+%==============================================================================
+
+\section{Calculation and Formulae}
+
+\begin{frame}{Primitives and Integration}
+    \begin{definition}[Primitive]
+    We say that a function $F$ is the \textbf{primitive} (or antiderivative) of $f$, if $F' = f$.
+    \end{definition}
+
+    To integrate is actually to find the primitive. By the Fundamental Theorem of Calculus:
+    \[
+    \int_a^b f(x) \, dx = F(b) - F(a).
+    \]
+    
+    \textbf{Indefinite Integral Notation:}
+    \[
+    \int f(x) \, dx := F(x) + C
+    \]
+    
+    \textbf{Initial Value Problem:}
+    If $G(x) = \int g(x) dx$ and $G(0) = s$, then $G(x) = G_1(x) + C$, where $C = s - G_1(0)$.
+\end{frame}
+
+\begin{frame}{Integral Table (Remember it! Won't be provided in the exam.)}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{table}
+    \centering
+    \begin{tabular}{l|l}
+        \hline
+        \textbf{Function} & \textbf{Integral} ($+C$) \\
+        \hline
+        $\int k \, dx$ & $kx$ \\
+        $\int x^n \, dx$ & $\frac{x^{n+1}}{n+1} \quad (n \neq -1)$ \\
+        $\int \frac{1}{x} \, dx$ & $\ln|x|$ \\
+        $\int e^x \, dx$ & $e^x$ \\
+        $\int a^x \, dx$ & $\frac{a^x}{\ln a} \quad (a>0, a \neq 1)$ \\
+        $\int \sin x \, dx$ & $-\cos x$ \\
+        $\int \cos x \, dx$ & $\sin x$ \\
+        $\int \sec^2 x \, dx$ & $\tan x$ \\
+        \hline
+    \end{tabular}
+    \end{table}
+\end{frame}
+
+\begin{frame}{Integral Table}
+    \renewcommand{\arraystretch}{1.8}
+    \begin{table}
+    \centering
+    \small
+    \begin{tabular}{l|l}
+        \hline
+        \textbf{Function} & \textbf{Integral} ($+C$) \\
+        \hline
+        $\int \csc^2 x \, dx$ & $-\cot x$ \\
+        $\int \sec x \tan x \, dx$ & $\sec x$ \\
+        $\int \csc x \cot x \, dx$ & $-\csc x$ \\
+        $\int \frac{1}{\sqrt{1-x^2}} \, dx$ & $\arcsin x$ \\
+        $\int \frac{-1}{\sqrt{1-x^2}} \, dx$ & $\arccos x$ \\
+        $\int \frac{1}{1+x^2} \, dx$ & $\arctan x$ \\
+        $\int \frac{1}{\sqrt{x^2+1}} \, dx$ & $\text{arsinh } x = \ln(x+\sqrt{x^2+1})$ \\
+        $\int \frac{1}{\sqrt{x^2-1}} \, dx$ & $\text{arcosh } x = \ln|x+\sqrt{x^2-1}|$ \\
+        \hline
+    \end{tabular}
+    \end{table}
+\end{frame}
+
+%==============================================================================
+% 内容：Techniques
+%==============================================================================
+
+\section{Integration Techniques}
+
+\begin{frame}{Substitution Rule}
+    \begin{theorem}
+    Let $f \in \text{Reg}([\alpha, \beta])$ and $g: [a,b] \to [\alpha, \beta]$ be continuously differentiable. Then:
+    \[
+    \int_a^b f(g(x))g'(x) \, dx = \int_{g(a)}^{g(b)} f(y) \, dy
+    \]
+    \end{theorem}
+    
+    \textbf{Symmetry Properties:}
+    \begin{itemize}
+        \item If $f$ is even ($f(x)=f(-x)$), $\int_{-r}^r f(x)dx = 2\int_0^r f(x)dx$.
+        \item If $f$ is odd ($f(x)=-f(-x)$), $\int_{-r}^r f(x)dx = 0$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Example: Substitution}
+    \textbf{Problem:} Compute $\displaystyle \int_0^R \frac{1}{\sqrt{R^2-x^2}} \, dx$.
+    
+    \begin{exampleblock}{Solution}
+    Let $x = R \sin t$ for $t \in [0, \pi/2]$.
+    \begin{itemize}
+        \item $dx = R \cos t \, dt$.
+        \item Limits: $x=0 \implies t=0$; $x=R \implies t=\pi/2$.
+    \end{itemize}
+    
+    \[
+    \begin{aligned}
+    I &= \int_0^{\frac{\pi}{2}} \frac{1}{\sqrt{R^2 - R^2 \sin^2 t}} \cdot R \cos t \, dt \\
+      &= \int_0^{\frac{\pi}{2}} \frac{R \cos t}{R \cos t} \, dt \\
+      &= \int_0^{\frac{\pi}{2}} 1 \, dt = t \Big|_0^{\frac{\pi}{2}} = \frac{\pi}{2}.
+    \end{aligned}
+    \]
+    \end{exampleblock}
+\end{frame}
+\begin{frame}
+\begin{exampleblock}{Example: $\int \sin^3 x \cos^2 x \, dx$}
+    Strategy: Odd power of sine, so save one $\sin x$ for $du$ substitution.
+    \begin{align*}
+    \int \sin^3 x \cos^2 x \, dx &= \int \sin^2 x \cos^2 x \sin x \, dx \\
+    &= \int (1-\cos^2 x) \cos^2 x \sin x \, dx \\
+    &= -\int (1-u^2) u^2 \, du \quad &\text{(let $u = \cos x$, $du = -\sin x \, dx$)} \\
+    &= -\int (u^2 - u^4) \, du \\
+    &= -\left(\frac{u^3}{3} - \frac{u^5}{5}\right) + C \\
+    &= \frac{\cos^5 x}{5} - \frac{\cos^3 x}{3} + C.
+    \end{align*}
+\end{exampleblock}
+\end{frame}
+\begin{frame}{Integration by Parts}
+Recall that in the last RC, we computed the sum of a series by part: 
+For integers $m\le n$, define
+\[
+B_{m,k}:=\sum_{j=m}^{k}b_j,\qquad B_{m,m-1}:=0.
+\]
+Since $b_k=B_{m,k}-B_{m,k-1}$, 
+\begin{align*}
+\sum_{k=m}^{n}a_kb_k
+&=\sum_{k=m}^{n}a_k(B_{m,k}-B_{m,k-1})\\
+&=\sum_{k=m}^{n}a_kB_{m,k}
+ -\sum_{k=m}^{n-1}a_{k+1}B_{m,k}\\
+&=a_nB_{m,n}+\sum_{k=m}^{n-1}(a_k-a_{k+1})B_{m,k}.
+\end{align*}
+The identity is the discrete analogue of integration by parts. 
+\end{frame}
+
+\begin{frame}{Integration by Parts}
+Comparing the forms of the following two formulas, we can see the similarity between the discrete and continuous cases:
+\begin{equation}\label{eq:sbp}
+\boxed{\displaystyle
+\sum_{k=m}^{n}a_kb_k
+=a_nB_{m,n}+\sum_{k=m}^{n-1}(a_k-a_{k+1})B_{m,k}.}
+\end{equation}
+\vspace{-0.5em}
+    \begin{theorem}
+    Let $f, g \in C^1([a,b], \mathbb{C})$. Then:
+    \begin{equation}
+    \boxed{\displaystyle
+    \int_a^b f'(x)g(x) \, dx = f(x)g(x) \Big|_a^b - \int_a^b f(x)g'(x) \, dx.}
+    \end{equation}
+    \end{theorem}
+
+    \textbf{Idea:} $\int fg' = fg - \int f'g$. Often, we choose $f$ to be the function that becomes simpler when differentiated, and $g'$ to be the function that is easy to integrate. This is the reverse of the product rule for differentiation. You can find more examples on ``Integration Techniques'' :)
+\end{frame}
+\begin{frame}
+\small   
+\begin{exampleblock}{Example: $\int \sin x e^x \, dx$}
+    Let $u = \sin x$ (so $du = \cos x \, dx$) and $dv = e^x dx$ (so $v = e^x$).
+    \begin{align*}
+    \int \sin x e^x \, dx &= \sin x e^x - \int \cos x e^x \, dx \\
+    &= \sin x e^x - \left(\cos x e^x - \int (-\sin x) e^x \, dx\right) \\
+    &= \sin x e^x - \cos x e^x - \int \sin x e^x \, dx.
+    \end{align*}
+    Therefore: $2\int \sin x e^x \, dx = e^x(\sin x - \cos x)$, so $\int \sin x e^x \, dx = \frac{e^x(\sin x - \cos x)}{2} + C$.
+\end{exampleblock} 
+\begin{exampleblock}{Example: $\int \ln x \, dx$}
+    Let $u = \ln x$ (so $du = \frac{1}{x}dx$) and $dv = 1 \, dx$ (so $v = x$).
+    \[
+    \int 1 \cdot \ln x \, dx = x \ln x - \int x \cdot \frac{1}{x} \, dx = x \ln x - x + C.
+    \]
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Exercise Set 1: Basic \& Rational Functions}
+    \begin{exercise}
+    \textbf{Compute the following integrals:}
+    
+    \begin{enumerate}
+        \item $\displaystyle \int \frac{2}{\sqrt{x^3}} \, dx$
+        \item $\displaystyle \int \frac{1}{x^2+6x+5} \, dx$
+        \item $\displaystyle \int_0^1 \frac{1}{1+x^2} \, dx$
+    \end{enumerate}
+    \end{exercise}
+    Hint: Distiguish between the infinite and definite integrals.
+\end{frame}
+
+\begin{frame}{Exercise Set 2: Trigonometric \& Substitution}
+    \begin{exercise}
+    \textbf{Compute:}
+    \begin{enumerate}
+        \item $\displaystyle \int \sin x \cos x \, dx$
+        \item $\displaystyle \int \tan x \, dx$
+        \item $\displaystyle \int_7^9 \frac{dx}{1+\sqrt{x}}$
+        \item $\displaystyle \int_3^9 \frac{x}{3x^2+6x+10} \, dx$
+    \end{enumerate}
+    \end{exercise}
+\end{frame}
+
+\begin{frame}{Exercise Set 3: Integration by Parts}
+    \begin{exercise}
+    \textbf{Compute:}
+    \begin{enumerate}
+        \item $\displaystyle \int \arctan x \, dx$
+        \item $\displaystyle \int x^2 e^x \, dx$
+        \item $\displaystyle \int x \sin x \, dx$
+    \end{enumerate}
+
+    \textbf{Prove using symmetry:}
+    \[
+    \int_0^\infty \frac{\ln x}{1+x^2} \, dx = 0
+    \]
+    \textit{Hint for symmetry:} Let $u = 1/x$. Then $dx = -1/u^2 du$. The integral transforms into its negative.
+\end{exercise}
+\end{frame}
+
+\begin{frame}{References}
+\begin{thebibliography}{9}
+    \item Horst Hohberger, \textit{math186\_all\_lecture\_slides (2026)}
+    \item Wenxin Chen, \textit{MATH1860J RC}, 25 Fall
+    \item Leqi Tang, \textit{MATH1860J RC}, 25 Fall
+    \item Yuebo Hu, \textit{Integration Techniques}, 25 Fall
+    \item Herbert Amann and Joachim Escher, \textit{Analysis I}, Birkhäuser, 2005.
+\end{thebibliography}
+\vspace{0.5cm}
+\huge \textbf{Thanks for listening!}\\
+\vspace{0.5em}
+Good luck with your studies and have a magical day!
+\end{frame}
+\end{document}

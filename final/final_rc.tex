@@ -1,0 +1,606 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,tikz}
+\definecolor{rcTeal}{HTML}{009DAA}
+\definecolor{rcMint}{HTML}{C8EAE3}
+\definecolor{rcDark}{HTML}{33898A}
+\definecolor{rcPale}{HTML}{E6F2F0}
+\setbeamercolor{structure}{fg=rcTeal}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{palette primary}{fg=rcTeal,bg=rcMint!85!white}
+\setbeamercolor{palette secondary}{fg=rcTeal,bg=rcMint!70!white}
+\setbeamercolor{palette tertiary}{fg=rcTeal,bg=rcMint!45!white}
+\setbeamercolor{frametitle}{fg=rcTeal,bg=rcMint}
+\setbeamercolor{title}{fg=rcTeal,bg=rcMint}
+\setbeamercolor{subtitle}{fg=rcDark}
+\setbeamercolor{author}{fg=rcTeal}
+\setbeamercolor{institute}{fg=rcTeal}
+\setbeamercolor{date}{fg=rcDark}
+\setbeamercolor{block title}{fg=white,bg=rcDark}
+\setbeamercolor{block body}{fg=black,bg=rcPale}
+\setbeamercolor{block title alerted}{fg=white,bg=rcDark}
+\setbeamercolor{block body alerted}{fg=black,bg=rcPale}
+\setbeamercolor{block title example}{fg=white,bg=rcDark}
+\setbeamercolor{block body example}{fg=black,bg=rcPale}
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamertemplate{items}[triangle]
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries}
+\setbeamerfont{title}{series=\bfseries}
+\setbeamerfont{subtitle}{series=\bfseries}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_\infty}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\Step}{\operatorname{Step}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\exercise}[2]{\begin{block}{Exercise #1}#2\end{block}}
+\newcommand{\answer}[1]{\textcolor{rcDark}{\textbf{Answer:}} #1}
+\title[MATH1860J Final Recitation]{MATH1860J Final Recitation Part 4}
+\subtitle{Single Variable Integral Calculus: Chapters 20--22}
+\author[Shuhan Yu]{Shuhan Yu}
+\institute{SJTU Global College}
+\date[]{Fall Term 2026}
+\AtBeginSection[]{\begin{frame}[plain]\centering\vfill\Large\textcolor{rcTeal}{\insertsectionnumber. \insertsectionhead}\vfill\end{frame}}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Outline}\tableofcontents\end{frame}
+\section{Regulated Functions and Integrals}
+\begin{frame}{Partitions and Step Functions}
+A partition of $[a,b]$ is $P=(a_0,\ldots,a_n)$, where
+\[a=a_0<a_1<\cdots<a_n=b.\]
+A step function $\varphi$ is constant, say $y_k$, on each $(a_{k-1},a_k)$; values at partition points are arbitrary.
+\begin{columns}[T]\column{.56\textwidth}
+\begin{block}{Integral of a step function}
+\[\int_a^b\varphi:=\sum_{k=1}^n y_k(a_k-a_{k-1}).\]
+A common refinement proves independence of the partition and linearity.
+\end{block}
+\column{.42\textwidth}
+\centering\begin{tikzpicture}[scale=.8]
+\draw[->] (-.2,0)--(5,0) node[right]{$x$};\draw[->](0,-.2)--(0,2.8);
+\foreach \a/\b/\h in {0/1/1,1/2/2,2/3/1.5,3/4/2.4}{\fill[rcMint] (\a,0) rectangle (\b,\h);\draw[rcDark,thick](\a,\h)--(\b,\h);\draw[dashed,gray](\b,0)--(\b,\h);}
+\node[below] at (0,0){$a$};\node[below] at (4,0){$b$};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+\begin{frame}{Regulated Functions and Integrals}
+\begin{block}{Definition (Lecture 4.1.14, 4.1.20)}
+$f\in L^\infty([a,b])$ is regulated if for every $\varepsilon>0$ there is $\varphi\in\Step([a,b])$ such that $\norm{f-\varphi}<\varepsilon$.
+Equivalently, $\varphi_n\to f$ uniformly for a sequence of step functions. Define
+\[\int_a^b f:=\lim_{n\to\infty}\int_a^b\varphi_n.\]
+\end{block}
+Why does the limit exist and not depend on the approximating sequence?
+\[\left|\int_a^b(\varphi_n-\varphi_m)\right|\le(b-a)\norm{\varphi_n-\varphi_m}.\]
+Use completeness and apply the same estimate to two approximating sequences.
+\end{frame}
+\begin{frame}{Regulated Integral: Important Properties}
+For regulated $f,g$ and $\lambda\in\C$,
+\begin{align*}
+\int_a^b(\lambda f+g)&=\lambda\int_a^b f+\int_a^b g,\\
+\int_a^b f&=\int_a^c f+\int_c^b f,\qquad a<c<b,\\
+\left|\int_a^b f\right|&\le\int_a^b|f|\le(b-a)\norm{f}.
+\end{align*}
+For real $f$, $(b-a)\inf f\le\int_a^b f\le(b-a)\sup f$.
+\begin{block}{Uniform convergence (4.1.22)}
+If $f_n\in\Reg([a,b])$ and $f_n\to f$ uniformly, then $f\in\Reg([a,b])$ and $\int_a^b f_n\to\int_a^b f$.
+\end{block}
+\end{frame}
+\begin{frame}{How to Prove a Function Is Regulated}
+\begin{itemize}
+\item Continuous functions on $[a,b]$ are uniformly continuous. Choose a partition of mesh $<\delta$ and approximate by a constant on each subinterval.
+\item Piecewise continuous functions with finite one-sided limits are regulated (lecture 4.1.19).
+\item Monotone real-valued functions on $[a,b]$ are regulated. Their finite one-sided limits follow from completeness; alternatively partition the range into strips of height $<\varepsilon$.
+\end{itemize}
+\begin{block}{Useful characterization (supplement)}
+A function on $[a,b]$ is regulated iff all its relevant one-sided limits exist and are finite (right limit at $a$, left limit at $b$).
+\end{block}
+\end{frame}
+\begin{frame}{Exercise: Limit Existence and Monotonicity}
+\exercise{1}{Let $f:[a,b]\to\R$ be regulated. Prove that $\lim_{x\downarrow x_0}f(x)$ exists for every $x_0\in[a,b)$. Then show that every monotone $f:[a,b]\to\R$ is regulated.}
+\end{frame}
+
+\begin{frame}{Darboux Integral}
+For bounded real $f$, let $U_f=\{u\in\Step:u\ge f\}$ and $L_f=\{v\in\Step:v\le f\}$.
+\[\overline I(f):=\inf_{u\in U_f}\int_a^b u,\qquad \underline I(f):=\sup_{v\in L_f}\int_a^b v.\]
+Always $\underline I(f)\le\overline I(f)$.
+\begin{block}{Darboux criterion}
+$f$ is Darboux-integrable iff for every $\varepsilon>0$ there exist $v\le f\le u$ with $\int_a^b(u-v)<\varepsilon$.
+\end{block}
+Regulated $\Rightarrow$ Darboux: if $\norm{f-\varphi}<\eta$, take $v=\varphi-\eta$ and $u=\varphi+\eta$. Their integral gap is $2\eta(b-a)$.
+\end{frame}
+\begin{frame}{Riemann Integral}
+Let $P=(a_0,\ldots,a_n)$, $\xi_k\in[a_{k-1},a_k]$, and $m(P)=\max_k(a_k-a_{k-1})$.
+\[S(f,P,\Xi)=\sum_{k=1}^n f(\xi_k)(a_k-a_{k-1}).\]
+\begin{block}{Definition}
+A bounded real $f$ is Riemann-integrable with integral $I$ if
+\[\forall\varepsilon>0\ \exists\delta>0\ \forall(P,\Xi):\quad m(P)<\delta\ \Rightarrow\ |S(f,P,\Xi)-I|<\varepsilon.\]
+\end{block}
+\centering\textbf{Regulated $\Longrightarrow$ Darboux-integrable $\Longleftrightarrow$ Riemann-integrable.}
+\end{frame}
+\begin{frame}{Three Notions of Integration: Comparison}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.14\textwidth}*{3}{>{\raggedright\arraybackslash}p{.25\textwidth}}@{}}
+\toprule
+ & \textbf{Regulated} & \textbf{Darboux} & \textbf{Riemann} \\
+\midrule
+Construction & Step functions $\varphi_n$ & Lower and upper step functions $v,u$ & Tagged partitions $(P,\Xi)$ \\
+Controlled Factor & Uniform error of the function & Area between upper and lower bounds & Error of the integral sum \\
+Criterion & $\norm{f-\varphi_n}\to0$ & $v\le f\le u$, $\int_a^b(u-v)\to0$ & $|S(f,P,\Xi)-I|\to0$ as $m(P)\to0$ \\
+Quantifier & Exists a sequence of step functions & Exists a pair for every tolerance & All sufficiently fine tagged partitions \\
+Integral Value & $\lim_n\int_a^b\varphi_n$ & $\underline I(f)=\overline I(f)$ & $\lim_{m(P)\to0}S(f,P,\Xi)$ \\
+\bottomrule
+\end{tabular}
+\begin{block}{Relationship}
+$C([a,b])\subsetneq\Reg([a,b])\subsetneq\{\text{Darboux-integrable}\}=\{\text{Riemann-integrable}\}$ for real functions on $a<b$.
+\end{block}
+\end{frame}
+\begin{frame}{Regulated vs. Riemann: The Same Step Function?}
+\small
+For a tagged partition, define $\varphi_{P,\Xi}(x)=f(\xi_k)$ on $(a_{k-1},a_k)$, with arbitrary values at partition points. Then
+\[\int_a^b\varphi_{P,\Xi}=S(f,P,\Xi).\]
+\vspace{-1.5em}
+\begin{columns}[T]
+\column{.48\textwidth}
+\begin{block}{Regulated: uniform approximation}
+There exists a step function sequence with
+\[\sup_{x\in[a,b]}|f(x)-\varphi_n(x)|\to0.\]
+Every point must be approximated accurately. Partition points can be placed at jumps.
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Riemann: convergence of sums}
+As $m(P)\to0$,
+\[\left|\int_a^b\varphi_{P,\Xi}-I\right|\to0\]
+uniformly over the choice of tags. Large local errors are allowed on sufficiently short intervals.
+\end{block}
+\end{columns}
+For Riemann-integrable $f$, even $\int_a^b|f-\varphi_{P,\Xi}|\to0$ as $m(P)\to0$. Uniform approximation implies this type of error control via
+\[\int_a^b|f-\varphi_n|\le(b-a)\norm{f-\varphi_n}.\]
+\end{frame}
+\begin{frame}{Why Uniform Approximation Is Stronger}
+\begin{columns}[T]
+\column{.55\textwidth}
+Consider $f(0)=0$ and $f(x)=\sin(1/x)$ for $0<x\le1$.
+\begin{itemize}
+\item \textbf{Not regulated:} on every $(0,\delta)$, $f$ takes both $-1$ and $1$. Any step function is constant on some such interval, so $\norm{f-\varphi}\ge1$.
+\item \textbf{Darboux-integrable:} the upper and lower bounds $1,-1$ on $[0,\delta]$ contribute at most $2\delta$ to the integral gap. On $[\delta,1]$, use uniform continuity to make the remaining gap arbitrarily small.
+\item Hence $f$ is also Riemann-integrable.
+\end{itemize}
+\column{.43\textwidth}
+\centering
+\begin{tikzpicture}[x=4.6cm,y=1.05cm]
+\fill[rcMint] (0,-1) rectangle (.18,1);
+\draw[->] (-.025,0)--(1.06,0) node[right]{$x$};
+\draw[->] (0,-1.18)--(0,1.25);
+\draw[rcDark,thick,domain=.018:1,samples=850] plot (\x,{sin(1/\x r)});
+\draw[dashed,gray] (0,1)--(.18,1)--(.18,-1)--(0,-1);
+\node[left] at (0,1){$1$};\node[left] at (0,-1){$-1$};
+\node[below] at (.18,-1){$\delta$};
+\node[below] at (1,0){$1$};
+\end{tikzpicture}
+\small\par Vertical oscillation: $2$ (fixed).\par Area of shaded strip: $2\delta\to0$.
+\end{columns}
+\begin{block}{Takeaway}
+Regulated controls the maximum vertical error; Darboux controls the total upper--lower area gap; Riemann controls all sufficiently fine tagged sums.
+\end{block}
+\end{frame}
+
+\begin{frame}{Exercise: Integrability and Riemann Sums}
+\exercise{2}{\begin{enumerate}[(i)]
+\item Show directly that $f(x)=x^2$ is regulated on $[0,1]$ by constructing step functions.
+\item Compute $\int_0^1x^2\dd x$ using a sequence of step integrals (not the FTC).
+\item Is changing the values of a regulated function at finitely many points sufficient to change its integral? Justify.
+\end{enumerate}}
+\end{frame}
+\section{Practical Integration and Integration Techniques}
+\begin{frame}{Choosing an Integration Technique}
+\centering\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{ll}\toprule
+Recognize the form & Try first\\\midrule
+$g'(x)f(g(x))$ & Substitution\\
+$\ln x,\ \arctan x,\ x^ne^{ax},\ e^{ax}\sin bx$ & Integration by parts\\
+$P(x)/Q(x)$ & Division, factorization, partial fractions\\
+$\sqrt{R^2\pm x^2},\ \sqrt{x^2-R^2}$ & Trigonometric / hyperbolic substitution\\
+$\sin^m x\cos^n x$ or products at different frequencies & Power identities or product-to-sum\\
+Definite integral with reflection symmetry & Reflect the interval or use parity\\
+Singularity or infinite interval & Establish convergence; then evaluate\\\bottomrule
+\end{tabular}
+\end{frame}
+\begin{frame}{The Fundamental Theorem of Calculus}
+\begin{block}{Theorem (4.2.1, 4.2.3)}
+If $f\in C([a,b];\C)$, then $F(x)=\int_a^x f(t)\dd t$ satisfies $F'(x)=f(x)$ for $x\in(a,b)$. If $G$ is a primitive of $f$, continuous up to the endpoints, then
+\[\int_a^b f(x)\dd x=G(b)-G(a).\]
+\end{block}
+Proof idea:
+\[\left|\frac{F(x+h)-F(x)}h-f(x)\right|\le\sup_{t\text{ between }x\text{ and }x+h}|f(t)-f(x)|\to0.\]
+Indefinite integral: $\int f(x)\dd x=G(x)+C$ on an interval.
+\end{frame}
+\begin{frame}{Integral Table (I)}
+\centering\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{>{$\displaystyle}l<{$}>{$\displaystyle}l<{$}}\toprule
+\text{Integrand} & \text{Primitive }(+C)\\\midrule
+k & kx\\
+x^\alpha & \frac{x^{\alpha+1}}{\alpha+1}\quad(\alpha\ne-1)\\
+1/x & \ln|x|\\
+e^x,\quad a^x & e^x,\quad \frac{a^x}{\ln a}\quad(a>0,\ a\ne1)\\
+\sin x,\quad\cos x & -\cos x,\quad\sin x\\
+\sec^2 x,\quad\csc^2 x & \tan x,\quad-\cot x\\
+\sec x\tan x,\quad\csc x\cot x & \sec x,\quad-\csc x\\\bottomrule
+\end{tabular}
+\end{frame}
+\begin{frame}{Integral Table (II)}
+\centering\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{>{$\displaystyle}l<{$}>{$\displaystyle}l<{$}}\toprule
+\text{Integrand} & \text{Primitive }(+C)\\\midrule
+\frac{1}{\sqrt{1-x^2}} & \arcsin x\quad (|x|<1)\\
+\frac{-1}{\sqrt{1-x^2}} & \arccos x\\
+\frac{1}{1+x^2} & \arctan x\\
+\frac{1}{\sqrt{1+x^2}} & \arsinh x=\ln(x+\sqrt{x^2+1})\\
+\frac{1}{\sqrt{x^2-1}} & \ln|x+\sqrt{x^2-1}|\quad (|x|>1)\\
+\frac{1}{1-x^2} & \frac12\ln\left|\frac{1+x}{1-x}\right|\quad(x\ne\pm1)\\\bottomrule
+\end{tabular}
+\end{frame}
+\begin{frame}{Substitution Rule}
+\begin{block}{Theorem (4.2.4)}
+For $f\in\Reg([\alpha,\beta])$ and $g\in C^1([a,b])$ with range in $[\alpha,\beta]$,
+\[\int_a^b f(g(x))g'(x)\dd x=\int_{g(a)}^{g(b)}f(y)\dd y.\]
+\end{block}
+For continuous $f$, the chain rule applied to a primitive $F$ gives $(F\circ g)'=(f\circ g)g'$.
+\begin{itemize}
+\item Set $u=g(x)$ and $\dd u=g'(x)\dd x$. Express the entire integrand in $u$.
+\item Change the limits for definite integrals and substitute back for indefinite integrals.
+\item For improper integrals, apply the rule first on a proper interval, then take the limit.
+\end{itemize}
+\end{frame}
+\begin{frame}{Examples: Root and Power Substitution}
+\begin{exampleblock}{Root substitution}
+\[\int_7^9\frac{\dd x}{1+\sqrt x}=\int_{\sqrt7}^3\frac{2u}{1+u}\dd u=\left[2u-2\ln(1+u)\right]_{\sqrt7}^{3},\quad u=\sqrt x.\]
+\end{exampleblock}
+\begin{exampleblock}{Power substitution}
+\[\int\frac{\dd x}{x(x^3+8)}\quad\text{can use }u=x^3,\quad\frac{\dd x}{x}=\frac{\dd u}{3u}.\]
+Then use partial fractions to integrate
+\[
+\frac13\int\frac{\dd u}{u(u+8)}
+=\frac{1}{24}\int\left(\frac{1}{u}-\frac{1}{u+8}\right)\dd u
+=\frac{1}{24}\ln\left|\frac{x^3}{x^3+8}\right|+C.
+\]
+\end{exampleblock}
+\end{frame}
+\begin{frame}{Symmetry Properties}
+\begin{align*}
+\int_{-r}^{r}f(x)\dd x&=2\int_0^r f(x)\dd x &&(f\text{ even}),\\
+\int_{-r}^{r}f(x)\dd x&=0 &&(f\text{ odd}),\\
+\int_a^b f(x)\dd x&=\int_a^b f(a+b-x)\dd x.&&
+\end{align*}
+\begin{exampleblock}{Reflection trick}
+If $f(a+b-x)=f(x)$, then
+\[\int_a^b x f(x)\dd x=\frac{a+b}{2}\int_a^b f(x)\dd x.\]
+Add the integral to its reflected form.
+\end{exampleblock}
+For $(0,\infty)$, use $x=1/u$ to pair the two sides of $1$ after checking convergence.
+\end{frame}
+\begin{frame}{Integration by Parts}
+\begin{block}{Theorem (4.2.8)}
+For $u,v\in C^1([a,b];\C)$,
+\[\int_a^b u v'=[uv]_a^b-\int_a^b u'v,\qquad \int u\dd v=uv-\int v\dd u.\]
+\end{block}
+Choose $u$ to simplify under differentiation and $\dd v$ to be easy to integrate. The formula reverses the product rule, just as Abel's summation formula does for sums.
+\begin{exampleblock}{Logarithm}
+\[\int\ln x\dd x=x\ln x-\int x\frac1x\dd x=x\ln x-x+C.\]
+\end{exampleblock}
+\end{frame}
+\begin{frame}{Trigonometric Substitution}
+For $R>0$, choose a branch on which the square root simplifies correctly.
+\centering\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{llll}\toprule
+Radical & Substitution & Differential & Branch\\\midrule
+$\sqrt{R^2-x^2}$ & $x=R\sin t$ & $R\cos t\dd t$ & $|t|\le\pi/2$\\
+$\sqrt{R^2+x^2}$ & $x=R\tan t$ & $R\sec^2t\dd t$ & $|t|<\pi/2$\\
+$\sqrt{x^2-R^2}$ & $x=R\sec t$ & $R\sec t\tan t\dd t$ & $0\le t<\pi/2$ ($x\ge R$)\\\bottomrule
+\end{tabular}
+\vspace{.5em}
+\begin{itemize}
+\item For $x\le-R$, use $x=-R\sec t$ on the same branch.
+\item Always handle absolute values: $\sqrt{\cos^2t}=|\cos t|$.
+\item Hyperbolic alternatives: $x=R\sinh t$ for $\sqrt{R^2+x^2}$, $x=R\cosh t$ for $x\ge R$.
+\end{itemize}
+\end{frame}
+\begin{frame}{Example: Area of a Disc}
+\begin{columns}\column{.60\textwidth}
+With $x=R\sin t$,
+\begin{align*}
+\int_0^R\sqrt{R^2-x^2}\dd x&=R^2\int_0^{\pi/2}\cos^2 t\dd t\\
+&=\frac{R^2}{2}\left[t+\frac{\sin 2t}{2}\right]_0^{\pi/2}\\
+&=\frac{\pi R^2}{4}.
+\end{align*}
+The area of the full disc is $\pi R^2$.
+\column{.36\textwidth}\centering
+\begin{tikzpicture}[scale=1.15]
+\fill[rcMint](0,0)--(2,0) arc(0:90:2)--cycle;\draw[->](-.2,0)--(2.5,0)node[right]{$x$};\draw[->](0,-.2)--(0,2.5)node[above]{$y$};\draw[rcDark,thick](2,0)arc(0:90:2);\draw(0,0)--(55:2);\draw[dashed](55:2)--({2*cos(55)},0);\node[below]at(2,0){$R$};\node[left]at(0,2){$R$};\end{tikzpicture}
+\end{columns}
+\end{frame}
+\begin{frame}{Trigonometric Integrands: Powers and Products}
+\begin{exampleblock}{Example}
+\begin{align*}
+\int\sin^3x\cos^2x\dd x&=\int(1-\cos^2x)\cos^2x\sin x\dd x\\
+&=-\int(1-u^2)u^2\dd u\qquad(u=\cos x)\\
+&=\frac{\cos^5x}{5}-\frac{\cos^3x}{3}+C.
+\end{align*}
+\end{exampleblock}
+\begin{itemize}
+\item If the sine power is odd, save one sine factor and set $u=\cos x$. If the cosine power is odd, save one cosine factor and set $u=\sin x$.
+\item Both even: use $\sin^2x=(1-\cos2x)/2$, $\cos^2x=(1+\cos2x)/2$.
+\item Products with different frequencies: $2\sin A\cos B=\sin(A+B)+\sin(A-B)$.
+\end{itemize}
+\end{frame}
+\begin{frame}{Trigonometric Integrands: Reduction Formula}
+Let $I_n=\int\sin^n x\dd x$. For $n\ge2$, integrate
+$\sin^{n-1}x\cdot\sin x$ by parts and use $\cos^2x=1-\sin^2x$:
+\begin{align*}
+I_n&=-\sin^{n-1}x\cos x+(n-1)\int\sin^{n-2}x\cos^2x\dd x\\
+   &=-\sin^{n-1}x\cos x+(n-1)(I_{n-2}-I_n).
+\end{align*}
+Thus, up to an additive constant,
+\[
+I_n=-\frac{\sin^{n-1}x\cos x}{n}+\frac{n-1}{n}I_{n-2}.
+\]
+Repeat until reaching $I_0=x$ or $I_1=-\cos x$.
+\end{frame}
+\begin{frame}{Practice: Substitution and Trigonometry}
+\exercise{3(i)--(iv)}{Compute the following integrals:
+\begin{alignat*}{2}
+\text{(i)}\ &\int\frac{\ln x}{x}\dd x
+&\qquad \text{(ii)}\ &\int_0^\pi\sqrt{\sin^3x-\sin^5x}\dd x\\
+\text{(iii)}\ &\int\sin(mx)\cos(mx)\dd x,\quad m\in\R
+&\qquad \text{(iv)}\ &\int\sin(mx)\cos(nx)\dd x,\quad m,n\in\R.
+\end{alignat*}}
+\end{frame}
+\begin{frame}{Additional Case 1: Quadratic Denominator}
+Let $Q(x)=ax^2+bx+c$ with $a>0$ and $\Delta=b^2-4ac$.
+\begin{itemize}
+\item $\Delta>0$: factor into distinct linear factors; use partial fractions and logarithms.
+\item $\Delta=0$: $Q=a(x-r)^2$; primitive of $1/Q$ is $-1/[a(x-r)]$.
+\item $\Delta<0$: complete the square, $Q=a[(x+b/(2a))^2+d^2]$, $d=\sqrt{-\Delta}/(2a)$.
+\[\int\frac{\dd x}{Q(x)}=\frac1{ad}\arctan\frac{x+b/(2a)}d+C.\]
+\end{itemize}
+For a linear numerator $Ax+B$, write it as $\lambda Q'(x)+\mu$. The first term gives $\lambda\ln|Q(x)|$ and the second uses the cases above.
+\end{frame}
+\begin{frame}{Additional Case 2: Rational Functions}
+For $\int P(x)/Q(x)\dd x$, first divide if $\deg P\ge\deg Q$. Factor the denominator of the proper fraction over $\R$.
+\begin{block}{General decomposition}
+Each factor $(x-r)^m$ contributes $\sum_{j=1}^m A_j/(x-r)^j$. Each irreducible quadratic $q(x)^m$ contributes $\sum_{j=1}^m(B_jx+C_j)/q(x)^j$.
+\end{block}
+\begin{exampleblock}{Example}
+\[\frac1{x^2+6x+5}=\frac14\left(\frac1{x+1}-\frac1{x+5}\right).\]
+\[\int\frac{\dd x}{x^2+6x+5}=\frac14\ln\left|\frac{x+1}{x+5}\right|+C.\]
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Additional Case 3: Products with an Exponential}
+\begin{block}{Polynomial factor $P(x)$}
+For $\int e^{ax}P(x)\dd x$ with $a\ne0$, integrate by parts until the polynomial factor disappears. Alternatively, seek a primitive $e^{ax}Q(x)$ and match the coefficients in $Q'+aQ=P$.
+\end{block}
+\begin{block}{Trigonometric factor}
+When $a,b\ne0$, two integrations by parts bring back the original integral. Solving for it gives the following formula, valid for $a^2+b^2>0$:
+\[
+\int e^{ax}\sin(bx)\dd x
+=\frac{e^{ax}}{a^2+b^2}\bigl(a\sin(bx)-b\cos(bx)\bigr)+C.
+\]
+\end{block}
+\end{frame}
+\begin{frame}{Example: Cyclic Integration by Parts}
+Let $I$ and $J$ be primitives of $e^x\sin x$ and $e^x\cos x$, with integration constants suppressed. Integrating $e^x$ each time gives
+\[
+I=e^x\sin x-J,\qquad J=e^x\cos x+I.
+\]
+Substitute the second equation into the first and solve for $I$:
+\[
+\int e^x\sin x\dd x=\frac{e^x}{2}(\sin x-\cos x)+C.
+\]
+\end{frame}
+\begin{frame}{Practice}
+\exercise{3(v)--(ix)}{Compute the following integrals:
+\[
+\text{(v)}\ \int\frac{x^3}{x^2+x-6}\dd x
+\qquad
+\text{(vi)}\ \int\frac{\dd x}{x^4+1}.
+\]
+\[
+\text{(vii)}\ \int(\ln x)^2\dd x
+\qquad
+\text{(viii)}\ \int e^x\sin(2x)\dd x
+\qquad
+\text{(ix)}\ \int\sin(\ln x)\dd x.
+\]}
+\end{frame}
+\section{Improper Integrals and the Gamma Function}
+\begin{frame}{Improper Integrals}
+Suppose $f$ is regulated on every compact subinterval of $[a,b)$, with $b\le\infty$.
+\begin{block}{Definition (4.2.10)}
+\[\int_a^b f:=\lim_{t\uparrow b}\int_a^t f\]
+provided this limit exists and is finite. Similarly for a singular lower endpoint.
+\end{block}
+If both endpoints are improper, or there is an interior singularity, split the integral and require each relevant one-sided limit to exist separately.
+\begin{alertblock}{Warning}
+$\int_{-1}^1\frac{\dd x}{x}$ diverges, although the symmetric truncated integrals are zero. A principal value is not an improper integral.
+\end{alertblock}
+\end{frame}
+\begin{frame}{The $p$-Integrals and Comparison Test}
+\begin{columns}[T]\column{.48\textwidth}
+\begin{block}{At infinity}
+\[\int_1^\infty x^{-p}\dd x\]
+converges iff $p>1$, with value $1/(p-1)$.
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Near zero}
+\[\int_0^1 x^{-p}\dd x\]
+converges iff $p<1$, with value $1/(1-p)$.
+\end{block}
+\end{columns}
+\begin{block}{Comparison Test (4.2.16)}
+If $|f|\le g$ and $\int g$ converges ($g\ge0$), then $\int f$ converges absolutely. If $f\ge g\ge0$ and $\int g$ diverges, then $\int f$ diverges.
+\end{block}
+First locate all improper points (infinite endpoints or interior singularities), then compare the integrand near each such point with a suitable \(p\)-integral. Every singularity can be reduced by translation to one of two model cases, \(\int_1^\infty x^{-p}\,dx\) (converges iff \(p>1\)) or \(\int_0^1 x^{-p}\,dx\) (converges iff \(p<1\)).
+\end{frame}
+\begin{frame}{Convergence Depends on Local Behavior}
+   \begin{block}{Remark}
+Whether an improper integral converges depends only on the local behavior of the integrand near its \textbf{improper points} (singularities or infinity); the part away from the singularities does not affect convergence at all.
+   \end{block}
+The part away from the singularities is an ordinary integral. If $f$ is continuous (or bounded) on $[c,d]$, then $\int_c^d f$ is necessarily a finite number; it merely adds a constant to the result and cannot make the integral diverge.
+Split the integral as
+\[
+\int_a^b f
+=
+\underbrace{\int_a^{c-\eta} f}_{\text{ordinary part}}
++
+\underbrace{\int_{c-\eta}^{c} f}_{\text{near the singularity, determines convergence}},
+\]
+where $c$ is an interior singularity and $\eta>0$ is sufficiently small.
+
+The first term is finite, hence
+\[
+\int_a^b f \ \text{converges}
+\iff
+\int_{c-\eta}^{c} f \ \text{converges}.
+\]
+\end{frame}
+\begin{frame}{Cauchy Criterion and Dirichlet Integral}
+\begin{block}{Cauchy Criterion (4.2.13)}
+$\int_a^\infty f$ converges iff
+\[\forall\varepsilon>0\ \exists R>0\ \forall y>x>R:\quad \left|\int_x^y f(t)\dd t\right|<\varepsilon.\]
+\end{block}
+Example: $\int_0^\infty\frac{\sin t}{t}\dd t$ converges. Near 0 the integrand has a removable singularity. At infinity, integration by parts yields
+\[\left|\int_x^y\frac{\sin t}{t}\dd t\right|\le\frac1x+\frac1y+\int_x^y\frac{\dd t}{t^2}\le\frac2x.\]
+It is not absolutely convergent (compare intervals on which $|\sin t|\ge1/2$ with the harmonic series).
+\begin{block}{Remark}
+Apply continuous extension at the removable singularity and the Cauchy criterion to show that $\int_0^\infty\frac{\sin t}{t}\dd t=\frac\pi2$. The convergence comes from oscillating (alternating) terms cancelling each other.
+\end{block}
+\end{frame}
+\begin{frame}{Exercise: Improper Integrals and Symmetry}
+\exercise{4}{\begin{enumerate}[(i)]
+\item Determine for which $p\in\R$ the integral $\displaystyle\int_0^\infty\frac{x^{p-1}}{1+x^2}\dd x$ converges.
+\item Prove absolute convergence, then evaluate
+\[\int_0^\infty\frac{\ln x}{1+x^2}\dd x.\]
+\item Evaluate $\displaystyle\int_0^R\frac{\dd x}{\sqrt{R^2-x^2}}$ for $R>0$ by a justified trigonometric substitution.
+\end{enumerate}}
+\end{frame}
+\begin{frame}{Euler Gamma Function}
+\begin{block}{Definition (4.2.8)}
+\[\Gamma(t):=\int_0^\infty z^{t-1}e^{-z}\dd z,\qquad t>0.\]
+\end{block}
+\begin{itemize}
+\item At 0: $z^{t-1}e^{-z}\le z^{t-1}$, integrable iff $t>0$.
+\item At $\infty$: the exponential dominates every power; for large $z$, $z^{t-1}e^{-z}\le z^{-2}$.
+\item Integration by parts gives $\Gamma(t+1)=t\Gamma(t)$, since $[z^t e^{-z}]_0^\infty=0$.
+\end{itemize}
+$\Gamma(1)=1$, hence $\Gamma(n+1)=n!$. Recurrence extends $\Gamma$ away from the nonpositive integers.
+\end{frame}
+\begin{frame}{Challenge: Symmetry and Logarithmic Integrals}
+\begin{block}{Optional exercise}
+Evaluate $J=\int_0^\pi x\ln(\sin x)\dd x$.
+\end{block}
+First establish convergence: near zero, $\sin x\sim x$, so $\ln(\sin x)=\ln x+o(1)$; near $\pi$ use reflection.
+Let $I=\int_0^{\pi/2}\ln(\sin x)\dd x$. Symmetry gives $I=\int_0^{\pi/2}\ln(\cos x)\dd x$, hence
+\[2I=\int_0^{\pi/2}\ln(\sin 2x)\dd x-\frac\pi2\ln2=I-\frac\pi2\ln2.\]
+Therefore $I=-\frac\pi2\ln2$. Reflecting $J$ about $\pi/2$ yields
+\[J=\frac\pi2\int_0^\pi\ln(\sin x)\dd x=-\frac{\pi^2}{2}\ln2.\]
+\end{frame}
+\section{Applications of Integration}
+\begin{frame}{Integral Test for Series}
+\begin{block}{Integral Test (4.3.1)}
+If $f:[m,\infty)\to[0,\infty)$ is decreasing, then
+\[\sum_{n=m}^\infty f(n)\text{ converges}\iff\int_m^\infty f(x)\dd x\text{ converges}.\]
+\end{block}
+For $N\ge m$,
+\[\int_m^{N+1} f(x)\dd x\le\sum_{n=m}^N f(n)\le f(m)+\int_m^N f(x)\dd x.\]
+\begin{exampleblock}{Logarithmic series}
+$\sum_{n=2}^\infty\frac1{n(\ln n)^p}$ converges iff $p>1$ (eventual monotonicity suffices; substitute $u=\ln x$).
+\end{exampleblock}
+\end{frame}
+\begin{frame}{Exercise: Integral Test}
+\exercise{5}{Determine for which $p\in\R$ the series
+\[
+\sum_{n=3}^\infty\frac1{n\ln n(\ln\ln n)^p}
+\]
+converges. Justify eventual monotonicity before applying the integral test.}
+\end{frame}
+\begin{frame}{Uniform Convergence and Integration}
+If $f_n\to f$ uniformly on $[a,b]$, with $f_n$ regulated, then
+\[\left|\int_a^b f_n-\int_a^b f\right|\le(b-a)\norm{f_n-f}\to0.\]
+Consequently a uniformly convergent series of regulated functions can be integrated term by term.
+\begin{block}{Why pointwise convergence is not enough}
+$f_n(x)=n^2x(1-x)^n$ on $[0,1]$ converges pointwise to 0, but
+\[\int_0^1 f_n(x)\dd x=\frac{n^2}{(n+1)(n+2)}\to1.\]
+\end{block}
+\end{frame}
+\begin{frame}{Differentiating a Sequence of Functions}
+\begin{block}{Theorem (4.3.3)}
+Let $f_n\in C^1([a,b])$. If $f_n'\to g$ uniformly and $f_n(x_0)\to c$ for some $x_0\in[a,b]$, then $f_n\to f$ uniformly, $f\in C^1([a,b])$, and $f'=g$.
+\end{block}
+Indeed, define $f(x)=c+\int_{x_0}^x g$. By the FTC,
+\begin{align*}
+|f_n(x)-f(x)|&\le |f_n(x_0)-c|+\left|\int_{x_0}^x(f_n'-g)\right|\\
+&\le |f_n(x_0)-c|+(b-a)\norm{f_n'-g}\to0.
+\end{align*}
+Apply this to partial sums to justify termwise differentiation.
+\end{frame}
+\begin{frame}{Differentiation and Integration of Power Series}
+For $f(x)=\sum_{n=0}^\infty a_n(x-x_0)^n$ with radius of convergence $\rho>0$,
+\begin{align*}
+f'(x)&=\sum_{n=1}^\infty n a_n(x-x_0)^{n-1},\\
+\int_{x_0}^x f(t)\dd t&=\sum_{n=0}^\infty\frac{a_n}{n+1}(x-x_0)^{n+1}.
+\end{align*}
+Both series have radius $\rho$. On each compact subinterval of $(x_0-\rho,x_0+\rho)$, the required series converge uniformly.
+\[a_n=\frac{f^{(n)}(x_0)}{n!}.\]
+\textbf{Boundary points:} must be analyzed separately.
+\end{frame}
+\begin{frame}{Beyond the Exam: Taylor Expansion and Related Topics}
+\small
+\begin{block}{Taylor expansion}
+The Taylor polynomial matches the derivatives of $f$ at $x_0$:
+\[
+T_n(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k.
+\]
+The remainder $f(x)-T_n(x)$ measures the approximation error. Taylor's theorem can express it as an integral. Where the remainder tends to zero, the Taylor series represents $f$.
+\end{block}
+\begin{itemize}
+\item \textbf{Abel's theorem and Abel summation.} When $\sum a_n$ converges, its sum equals $\lim_{r\uparrow1}\sum a_nr^n$. The same limit can assign an Abel sum to some divergent series.
+\item \textbf{Zeta regularization.} Analytic continuation gives values of the zeta function outside the region where its defining series converges.
+\item \textbf{Stirling's formula.} The factorial satisfies $n!\sim\sqrt{2\pi n}(n/e)^n$ as $n\to\infty$.
+\end{itemize}
+\end{frame}
+\section{Final Review}
+\begin{frame}{Final Exam Checklist}
+\begin{itemize}
+\item Definitions: partition, step function, regulated function, Darboux and Riemann integrability, improper integral.
+\item Theorems: FTC, substitution, integration by parts, Cauchy criterion, comparison and integral tests, and uniform convergence under the integral.
+\item Standard primitives, convergence at each endpoint, and rigorous use of limits.
+\item Be able to identify which hypothesis is needed before invoking a theorem.
+\item Work through the sample exam and assignments; review earlier post-midterm RCs as well. Don't be panic and trust yourself!
+\end{itemize}
+\vfill\centering\Large\textcolor{rcTeal}{Thanks for listening!}\\[.6em]
+\normalsize Good luck with your final exam, and have a magical day!
+\end{frame}
+\begin{frame}{References}
+\begin{itemize}
+\item Horst Hohberger, \emph{Honors Mathematics II}, Fall 2026.
+\item Wenxin Chen, \emph{Final Exam Big RC}, Fall 2025.
+\item Michael Spivak, \emph{Calculus}, 3rd ed., 1994.
+\end{itemize}
+\vspace{0.5cm}
+\begin{block}{Last Words}
+You are all amazing students, and it has been a privilege to spend this semester with you. \\ As MATH186 draws to a close, we hope you will remember the quiet pleasure of a difficult idea coming into focus, and the patience that brought you there. Wherever your studies take you next, may you keep finding mathematics in places you never thought to look.
+\end{block}
+\vspace{0.25cm}
+{\centering\color[HTML]{19733F}
+{\large\bfseries ``Mathematical analysis is as extensive as nature itself.''\par}
+\smallskip
+{\small Joseph Fourier, \emph{The Analytical Theory of Heat}\par}
+}
+\end{frame}
+\end{document}

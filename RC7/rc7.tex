@@ -1,0 +1,838 @@
+\documentclass[11pt, aspectratio=169, dvipsnames]{beamer}
+\usepackage[utf8]{inputenc}      % UTF-8编码支持
+\usepackage[T1]{fontenc}         % 字体编码
+\usepackage{amsmath,amssymb}  % 数学符号和环境（beamer自带proof/\qed，无需amsthm，避免冲突）
+\usepackage{graphicx}            % 图片插入
+\usepackage{xcolor}              % 颜色支持
+\usepackage{tikz}                % TikZ绘图
+\usepackage{framed}              % 框架环境
+\usepackage{tcolorbox}           % 彩色盒子（用于定理环境）
+\usepackage{verbatim}
+\tcbuselibrary{skins, breakable, theorems}   % tcolorbox的定理/皮肤库（enhanced、drop shadow 需要 skins）
+\renewcommand{\familydefault}{\sfdefault}
+\usetheme{Madrid}
+\usecolortheme{dolphin}
+\makeatletter
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.37\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+      \usebeamerfont{author in head/foot}\insertshortauthor\expandafter\ifblank\expandafter{\beamer@shortinstitute}{}{~~(\insertshortinstitute)}
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.37\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+      \usebeamerfont{title in head/foot}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.26\paperwidth,ht=2.25ex,dp=1ex,center]{date in head/foot}%
+      \usebeamerfont{date in head/foot}\usebeamertemplate{page number in head/foot}\hspace*{2ex}%
+    \end{beamercolorbox}}%
+  \vskip0pt%
+}
+\makeatother
+\setbeamercolor{titlelike}{bg=Emerald!20, fg=JungleGreen!75!NavyBlue}
+\setbeamerfont{title}{series=\bfseries}
+%title page
+\setbeamercolor{subtitle}{fg=Emerald!70!white}
+\setbeamercolor{author}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{institute}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{date}{fg=Emerald!70!white}
+% footline
+\setbeamercolor{footline}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{author in head/foot}{bg=Emerald!10, fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{title in head/foot}{bg=Emerald!18, fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{page number in head/foot}{bg=Emerald!25, fg=JungleGreen!60!NavyBlue}
+\setbeamercolor{date in head/foot}{fg=Emerald, bg=Emerald!25}
+\setbeamercolor{navigation symbols}{fg=NavyBlue!50}
+% table of contents / items
+\setbeamercolor{structure}{fg=JungleGreen!80!NavyBlue}
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamercolor{section in toc}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{section number projected}{bg=BlueGreen, fg=NavyBlue}
+\setbeamercolor{item projected}{bg=BlueGreen, fg=NavyBlue}
+\setbeamercolor{item}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{subitem}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{subsubitem}{fg=JungleGreen!80!NavyBlue}
+\AtBeginDocument{
+  \color{JungleGreen!80!NavyBlue}
+}
+
+% Theorem-like environments not predefined by beamer
+\theoremstyle{plain}
+\newtheorem{proposition}[theorem]{\translate{Proposition}}
+\theoremstyle{definition}
+\newtheorem{exercise}{\translate{Exercise}}
+\setcounter{exercise}{0}
+\BeforeBeginEnvironment{exercise}{\begingroup\setbeamertemplate{theorems}[numbered]}
+\AfterEndEnvironment{exercise}{\endgroup}
+\newtheorem{remark}[theorem]{\translate{Remark}}
+
+\title{MATH1860J Recitation Class 07}
+\subtitle{Single Variable Differential Calculus: Chapter 16}
+\author{Shuhan Yu}
+\institute{SJTU Global College}
+\date{Fall Term 2026}
+
+\begin{document}
+
+\AtBeginSection[]
+{
+  {
+    \setbeamercolor{background canvas}{bg=Aquamarine!75}
+    \setbeamercolor{normal text}{fg=white}
+    \setbeamercolor{frametitle}{fg=white}
+
+    \begin{frame}[plain]
+      \vfill
+      {\bfseries\Large\color{white!60}
+        \thesection.~\insertsection
+
+        \vspace{0.3em}
+        \noindent
+        \textcolor{white}{\rule{0.58\paperwidth}{1pt}}%
+        \textcolor{white!45}{\rule{0.27\paperwidth}{1pt}}
+      }
+      \vfill
+    \end{frame}
+  }
+}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+    \tableofcontents
+\end{frame}
+\section{Recap on RC6}
+
+\begin{frame}{Vector Space Axioms}
+Let $V$ be a set with operations
+$+ : V\times V\to V$ and $\cdot : \mathbb F\times V\to V$.
+These maps already require \textbf{closure under addition and scalar multiplication}.
+\begin{block}{The remaining eight axioms}
+For all $u,v,w\in V$ and $\alpha,\beta\in\mathbb F$:
+\begin{enumerate}
+\setlength{\itemsep}{0.25em}
+\item $u+v=v+u$ \hfill (commutativity of addition)
+\item $(u+v)+w=u+(v+w)$ \hfill (associativity of addition)
+\item There exists $0\in V$ with $v+0=v$ \hfill (additive identity)
+\item Every $v\in V$ has $-v\in V$ with $v+(-v)=0$ \hfill (additive inverse)
+\item $\alpha(u+v)=\alpha u+\alpha v$ \hfill (distributivity of scalar multiplication over vector addition)
+\item $(\alpha+\beta)v=\alpha v+\beta v$ \hfill (distributivity of scalar multiplication over scalar addition)
+\item $\alpha(\beta v)=(\alpha\beta)v$ \hfill (compatibility of scalar multiplication with field multiplication)
+\item $1v=v$ \hfill (identity of scalar multiplication)
+\end{enumerate}
+\end{block}
+\end{frame}
+
+\begin{frame}{Closure in the Definition and in Subspace Tests}
+\begin{block}{Closure is part of the vector space definition}
+Writing $+ : V\times V\to V$ means $u+v\in V$ for every $u,v\in V$.
+Writing $\cdot : \mathbb F\times V\to V$ means $\alpha v\in V$ for every
+$\alpha\in\mathbb F$, $v\in V$.
+\end{block}
+\textbf{Two equivalent presentations:} define these two maps and list eight
+axioms, or list the two closure requirements explicitly alongside those eight.
+Closure is required in both presentations.
+\medskip
+
+\textbf{For a subset $W\subseteq V$:} the inherited operations may leave $W$.
+To prove $W$ is a subspace, check $W\ne\varnothing$ and closure under addition
+and scalar multiplication. The other axioms are inherited from $V$.
+\medskip
+
+\textbf{Example:} $W=[0,\infty)\subset\mathbb R$ is closed under addition,
+but $(-1)\cdot1=-1\notin W$, so $W$ is not a real vector subspace.
+\end{frame}
+
+\begin{frame}{Norms and Convergence of Function Sequences}
+A \textbf{norm} is a map $\|\cdot\|:V\to[0,\infty)$ such that
+\[
+\|v\|=0\iff v=0,\qquad \|\alpha v\|=|\alpha|\|v\|,\qquad
+\|u+v\|\le\|u\|+\|v\|.
+\]
+In a normed space, $f_n\to f$ means $\|f_n-f\|\to0$.
+\begin{itemize}
+\setlength{\itemsep}{0.6em}
+\item \textbf{Pointwise convergence}: $f_n(x)\to f(x)$ for each $x\in I$.
+\item \textbf{Uniform convergence}: $\sup_{x\in I}|f_n(x)-f(x)|\to0$.
+For bounded functions this is convergence in the \textbf{supremum norm}.
+\item If each $f_n$ is continuous and $f_n\to f$ uniformly, then $f$ is continuous.
+\end{itemize}
+\end{frame}
+
+\section{Series}
+
+\begin{frame}{Series}
+
+\textbf{A series is ``a sequence together with the wish to sum.''}
+
+Let $(a_n)$ be a sequence in a normed vector space $(V,\|\cdot\|)$.
+We say that $(a_n)$ is \textbf{summable} with sum $s \in V$ if
+\[
+s_n := \sum_{k=0}^{n} a_k, \qquad \lim_{n\to\infty} s_n = s.
+\]
+
+\vspace{3pt}
+
+The value $s_n$ is called the \textbf{$n$-th partial sum}.
+
+\vspace{3pt}
+
+We write $\sum_{k=0}^{\infty} a_k$ to denote both the limit $s$ and the
+\emph{procedure of summing the sequence}.  
+
+This expression is called an \textbf{infinite series}.
+
+\vspace{3pt}
+
+The series \textbf{converges} if $(s_n)$ converges; otherwise, it \textbf{diverges}.
+\end{frame}
+
+\begin{frame}{Cauchy Criterion for Series}
+
+Let $\sum a_k$ be a series in a \textbf{complete} normed vector space $(V,\|\cdot\|)$.
+Then the following statements are equivalent:
+
+\medskip
+
+\begin{enumerate}
+  \item $\displaystyle \sum_{k=0}^{\infty} a_k$ \textbf{converges}. (The definition of convergence of series.)
+  
+  \item The sequence of partial sums $s_n = \sum_{k=0}^{n} a_k$ \textbf{converges}. (Taking $\lim_{n \to \infty} s_n$ gives 1.)
+  
+  \item The sequence $(s_n)$ is \textbf{Cauchy}. (Every Cauchy sequence in a complete space converges.)
+  
+  \item  (Cauchy criterion) For every $\varepsilon > 0$ there exists $N \in \mathbb{N}$ such that  
+  \[
+      m > n > N \quad \Rightarrow \quad \|s_m - s_n\| < \varepsilon.
+  \]
+  
+  \item Equivalently,
+  \[
+     m > n > N 
+     \quad \Rightarrow \quad 
+     \left\| \sum_{k=n+1}^{m} a_k \right\| < \varepsilon.
+  \]
+\end{enumerate}
+
+\end{frame}
+
+\begin{frame}{Practice: Cauchy Criterion}
+\begin{exercise}[Spivak 23--22, p.~489]
+
+Suppose $a_n\ge0$ is decreasing and $\sum_{n=1}^\infty a_n$ converges.
+Prove that $na_n\to0$.
+
+\end{exercise}
+\medskip\textbf{Hint:} Apply the Cauchy criterion to the block from $\lfloor n/2\rfloor+1$ to $n$.
+\end{frame}
+
+
+\begin{frame}{Geometric Series and p-Series}
+
+\begin{theorem}[Geometric Series]
+For a complex number $z \in \mathbb{C}$, the geometric series
+$
+\sum_{k=0}^{\infty} z^k
+$
+converges to $\displaystyle \frac{1}{1-z}$ if $\lvert z \rvert < 1$,  
+and diverges if $\lvert z \rvert \ge 1$.
+\end{theorem}
+
+\medskip
+
+\begin{theorem}[$p$-Series]
+For $p\in\mathbb R$, the series
+$
+\sum_{k=1}^{\infty} \frac{1}{k^p}
+$
+converges if and only if $p > 1$, and diverges when $p \le 1$.
+\end{theorem}
+Examples: $\sum_{k=1}^{\infty} \frac{1}{k^2}$ converges, while $\sum_{k=1}^{\infty} \frac{1}{k}$ diverges.
+\end{frame}
+
+\begin{frame}{Absolute Convergence}
+
+\begin{definition}[Absolute Convergence]
+A series $\sum a_k$ in a normed vector space $(V,\|\cdot\|)$ is said to be
+\textbf{absolutely convergent} if
+\[
+\sum \|a_k\| \quad \text{converges}.
+\]
+A sequence $(a_k)$ is \textbf{absolutely summable} if its series is absolutely convergent.
+\textbf{Conditionally convergent series} are those that converge but do not converge absolutely.
+\end{definition}
+\vspace{0.5cm}
+Example: The series $\sum_{k=1}^{\infty} \frac{(-1)^k}{k}$ converges, but is not absolutely convergent since $\sum_{k=1}^{\infty} \frac{1}{k}$ diverges. Therefore, $\sum_{k=1}^{\infty} \frac{(-1)^k}{k}$ is conditionally convergent.
+\end{frame}
+
+\begin{frame}{Absolute Convergence Implies Convergence: Cauchy Criterion}
+\begin{theorem}
+Every absolutely convergent series $\sum a_k$ in a \textbf{complete} normed vector space
+$(V,\|\cdot\|)$ is convergent.
+\end{theorem}
+Proof: Let $s_n = \sum_{k=0}^{n} a_k$ be the sequence of partial sums.
+Since $\sum \|a_k\|$ converges, for every $\varepsilon > 0$ there exists $N \in \mathbb{N}$ such that
+\[
+m > n > N \quad \Rightarrow \quad \sum_{k=n+1}^{m} \|a_k\| < \varepsilon.
+\]
+By the triangle inequality, we have
+\[
+\left\| \sum_{k=n+1}^{m} a_k \right\| \le \sum_{k=n+1}^{m} \|a_k\| < \varepsilon.
+\]
+This shows that $(s_n)$ is Cauchy, and hence convergent in $V$.
+\end{frame}
+
+\begin{frame}{Absolute Convergence of Series of Functions}
+Let $f_k\in C(I;\mathbb C)$, where $I=[a,b]$.
+\begin{block}{Absolute convergence in the supremum norm (normal convergence)}
+\[
+\sum_{k=0}^\infty\|f_k\|_\infty<\infty,
+\qquad \|f_k\|_\infty=\sup_{x\in I}|f_k(x)|.
+\]
+Since $C(I;\mathbb C)$ is complete in this norm, the partial sums
+converge \textbf{uniformly} to a continuous function.
+\end{block}
+\textbf{Distinguish from pointwise absolute convergence:}
+$\sum_k|f_k(x)|<\infty$ for each fixed $x$ is a weaker condition.
+It alone does not imply uniform convergence or continuity of the sum.
+\end{frame}
+
+\section{Convergence Tests for Series}
+\begin{frame}{Comparison Test}
+
+\begin{theorem}[Comparison Test]
+Let $(a_k)$ and $(b_k)$ be real sequences with
+\[
+0 \le a_k \le b_k \quad \text{for all sufficiently large } k.
+\]
+Then
+\[
+\sum b_k \ \text{converges} \quad \Rightarrow \quad \sum a_k \ \text{converges}.
+\]
+\end{theorem}
+
+\vspace{4pt}
+
+\begin{remark}
+In practice one also uses the contrapositive:  
+if $0 \le a_k \le b_k$ eventually, then
+\[
+\sum a_k \ \text{diverges} \quad \Rightarrow \quad \sum b_k \ \text{diverges}.
+\]
+\end{remark}
+
+\end{frame}
+
+\begin{frame}{Practice: Comparison Test}
+\begin{exercise}[Spivak 23--1(i), p.~482]
+
+For a fixed $\theta\in\mathbb R$, determine whether
+\[
+\sum_{n=1}^\infty\frac{\sin(n\theta)}{n^2}
+\]
+converges absolutely.
+
+\end{exercise}
+\end{frame}
+
+\begin{frame}{Limit Comparison Test}
+\begin{theorem}[Limit Comparison Test]
+For positive $a_n,b_n$, if $a_n/b_n\to M\in(0,\infty)$, then
+$\sum a_n$ and $\sum b_n$ either both converge or both diverge.
+\end{theorem}
+For large $n$, $(M/2)b_n\le a_n\le(3M/2)b_n$; apply comparison twice.
+\begin{exercise}[Spivak 23--24, p.~489]
+
+Prove that if $a_n>0$ and $\sum a_n$ diverges, then
+\[
+\sum_{n=1}^\infty\frac{a_n}{1+a_n}
+\]
+also diverges. Does the converse hold?
+\end{exercise}
+\medskip\textbf{Hint:} Separate the cases $a_n\to0$ and $a_n\not\to0$ before using limit comparison.
+\end{frame}
+
+\begin{frame}{Root Test}
+
+\begin{theorem}[Root Test]
+Let $(a_k)$ be a sequence of positive real numbers.
+
+\medskip
+
+(i) If there exists $q<1$ such that $\sqrt[k]{a_k} \le q$ for all sufficiently large $k$,  
+then $\sum a_k$ converges.
+
+(ii) If $\sqrt[k]{a_k} \ge 1$ for all sufficiently large $k$,  
+then $\sum a_k$ diverges.
+\end{theorem}
+
+\medskip
+
+\begin{theorem}[Root Test Using Limits]
+If the limit $L := \lim_{k\to\infty} \sqrt[k]{a_k}$ exists, then:
+\[
+L < 1 \ \Rightarrow\ \sum a_k \text{ converges}, \qquad
+L > 1 \ \Rightarrow\ \sum a_k \text{ diverges}.
+\]
+\end{theorem}
+\smallskip\textbf{When $L=1$, the limit form is inconclusive.}
+\end{frame}
+
+\begin{frame}{Practice: Root Test}
+\begin{exercise}[Spivak 23--1(xi), p.~483]
+
+Use the root test to determine whether
+\[
+\sum_{n=2}^\infty\frac{1}{(\ln n)^n}
+\]
+converges.
+
+\end{exercise}
+\end{frame}
+
+
+
+
+\begin{frame}{Ratio Test}
+
+\begin{theorem}[Ratio Test]
+Let $(a_k)$ be a sequence of strictly positive real numbers.
+
+\medskip
+
+(i) If there exists $q<1$ such that 
+$
+\frac{a_{k+1}}{a_k} \le q
+$
+for all sufficiently large $k$, then $\sum a_k$ converges.
+
+(ii) If 
+$
+\frac{a_{k+1}}{a_k} \ge 1
+$
+for all sufficiently large $k$, then $\sum a_k$ diverges.
+\end{theorem}
+
+\medskip
+
+\begin{theorem}[Ratio Test Using Limits]
+If the limit
+$
+L := \lim_{k\to\infty} \frac{a_{k+1}}{a_k}
+$
+exists, then:
+\[
+L < 1 \ \Rightarrow\ \sum a_k \text{ converges}, \qquad
+L > 1 \ \Rightarrow\ \sum a_k \text{ diverges}.
+\]
+\end{theorem}
+
+\smallskip\textbf{When $L=1$, the limit form is inconclusive.}
+\end{frame}
+
+\begin{frame}{Practice: Ratio Test}
+\begin{exercise}[Spivak 23--1(xix), p.~483]
+
+Use the ratio test to determine whether
+\[
+\sum_{n=1}^\infty\frac{2^n n!}{n^n}
+\]
+converges.
+
+\end{exercise}
+\end{frame}
+
+
+
+
+
+\begin{frame}{Ratio Comparison Test}
+
+\begin{theorem}[Ratio Comparison Test]
+Let $(a_k)$ and $(b_k)$ be sequences of strictly positive real numbers.
+
+\medskip
+
+Assume that the series $\sum b_k$ converges and that
+\[
+\frac{a_{k+1}}{a_k} \;\le\; \frac{b_{k+1}}{b_k}
+\]
+for all sufficiently large $k$. Then the series $\sum a_k$ converges.
+\end{theorem}
+
+\end{frame}
+
+\begin{frame}{Practice: Ratio Comparison Test}
+\begin{exercise}[Spivak 23--1(vii), p.~483]
+
+Show that $\sum_{n=1}^\infty n^2/n!$ converges by comparing successive-term
+ratios with those of $b_n=2^{-n}$.
+
+\end{exercise}
+\medskip\textbf{Hint:} For $a_n=n^2/n!$, compute $a_{n+1}/a_n$ and compare it with $1/2$ eventually.
+\end{frame}
+
+
+\begin{frame}{Raabe's Test: How fast does this ratio approach 1?}
+Raabe's test is a refinement of the ratio test. It can be used to determine convergence of series when the ratio test is inconclusive (i.e., when the limit of the ratio $a_{k+1}/a_k$ is 1).
+\begin{theorem}[Raabe's Test]
+Let $(a_k)$ be a sequence of positive real numbers.
+
+\medskip
+
+If there exists a number $p>1$ such that
+\[
+\frac{a_{k+1}}{a_k} \;\le\; 1 - \frac{p}{k}
+\]
+for all sufficiently large $k$, then the series $\sum a_k$ converges.
+\end{theorem}
+Another expression: Suppose $a_n > 0$ for all $n$. $R=\lim_{n\to\infty} n(\frac{a_n}{a_{n+1}}-1)$. If R > 1, then $\sum a_n$ converges; if R < 1, then $\sum a_n$ diverges; if R = 1, the test is inconclusive.
+
+\end{frame}
+
+\begin{frame}{Raabe's Test}
+  \centering
+  \includegraphics[width=0.6\textwidth]{Raabe.png}
+\end{frame}
+
+\begin{frame}{Practice: Raabe's Test}
+\begin{exercise}[Spivak 23--1(xvii), p.~483]
+
+Use the stated form of Raabe's test to prove convergence of
+\[
+\sum_{n=2}^\infty\frac{1}{n^2\ln n}.
+\]
+
+\end{exercise}
+\medskip\textbf{Hint:} Show that $n(1-a_{n+1}/a_n)\to2$, and choose $1<p<2$.
+\end{frame}
+
+
+
+\begin{frame}{Weierstraß M-Test}
+Weierstraß M-test is a powerful tool for establishing uniform convergence of series of \textbf{functions.} It provides a sufficient condition for uniform convergence based on bounding the terms of the series by a convergent numerical series.
+\begin{theorem}[Weierstraß M-Test]
+Let $\Omega \subset \mathbb{R}$ and $f_k : \Omega \to \mathbb{C}$ satisfy
+$
+\sup_{x \in \Omega} |f_k(x)| \le M_k.
+$
+
+If the numerical series $\sum M_k$ converges, then  
+the function series
+\[
+f(x) := \sum_{k=0}^{\infty} f_k(x)
+\]
+converges for every $x\in\Omega$.
+
+\medskip
+
+Moreover, the partial sums
+$
+F_n(x) = \sum_{k=0}^{n} f_k(x)
+$
+converge \textbf{uniformly} to $f$ on $\Omega$.
+\end{theorem}
+
+\end{frame}
+\begin{frame}{Weierstraß M-Test}
+  \centering
+  \includegraphics[width=0.6\textwidth]{Wei.png}
+\end{frame}
+\begin{frame}{Practice: Weierstrass M-Test}
+\begin{exercise}[Spivak 24--8, p.~510]
+
+Prove that the series
+\[
+\sum_{n=1}^\infty\frac{x}{n(1+nx^2)}
+\]
+converges uniformly on $\mathbb R$.
+
+\end{exercise}
+\medskip\textbf{Hint:} Use $2\sqrt n\,|x|\le1+nx^2$ to find a bound independent of $x$.
+\end{frame}
+
+
+\begin{frame}{Comments on Convergence Tests}
+\begin{itemize}
+\setlength{\itemsep}{0.65em}
+\item Comparison, root, ratio, ratio comparison and Raabe tests are stated for
+positive (or, where allowed, nonnegative) terms. For a real or complex series,
+apply them to $|a_k|$ to test \textbf{absolute convergence}.
+\item The \textbf{Cauchy criterion} tests convergence itself, including conditional convergence.
+\item The \textbf{M-test} gives uniform and pointwise absolute convergence of a function series.
+\item \textbf{Dirichlet and Leibniz tests} can establish conditional convergence.
+\item Absolute convergence allows arbitrary rearrangements without changing the sum.
+For conditionally convergent real series, order can change the sum.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Rearrangement of Series}
+
+\begin{theorem}[Rearrangement of Absolutely Convergent Series]
+Let $\sum a_k$ be an absolutely convergent series in a complete normed vector space.  
+If the terms are rearranged by a bijection $k:\mathbb{N}\to\mathbb{N}$,  
+the new series $\sum b_j$, where $b_j = a_{k(j)}$, converges absolutely with the same sum as $\sum a_k$.
+
+\medskip
+
+In particular, if $\sum a_k$ and $\sum b_k$ are absolutely convergent, then  
+$\sum (a_k + b_k)$ is absolutely convergent and equals $\sum a_k + \sum b_k$.
+\end{theorem}
+
+\medskip
+
+\begin{theorem}[Riemann Rearrangement Theorem]
+Let $\sum a_k$ be a conditionally convergent series of real numbers.  
+Then for any $\ell \in \mathbb{R}$, there exists a rearrangement $b_j = a_{k(j)}$  
+such that $\sum b_j = \ell$.
+\end{theorem}
+
+\end{frame}
+
+\begin{frame}{Dirichlet's Test}
+\begin{theorem}[Dirichlet's Test]
+Suppose $\ell_k\in\mathbb C$ and $L_n=\sum_{k=1}^n\ell_k$ are bounded.
+If $a_k\ge0$ decreases to $0$, then
+\[
+\sum_{k=1}^\infty\ell_k a_k\quad\text{converges}.
+\]
+\end{theorem}
+\textbf{Proof tool:} summation by parts. Bounded partial sums supply
+cancellation; the decreasing weights control the tails.
+\medskip
+
+Taking $\ell_k=(-1)^{k+1}$ gives the alternating-series (Leibniz) test.
+\end{frame}
+
+\begin{frame}{Practice: Dirichlet's Test}
+\begin{exercise}[Spivak 23--19(c), p.~488]
+
+Prove that $\sum_{n=1}^\infty\cos(nx)/n$ converges whenever
+$x\notin2\pi\mathbb Z$. What happens for $x\in2\pi\mathbb Z$?
+
+\end{exercise}
+\medskip\textbf{Hint:} Bound $\sum_{n=1}^N e^{inx}$ by the finite geometric-sum formula.
+\end{frame}
+
+\begin{frame}{Leibniz's Alternating-Series Test}
+\begin{theorem}[Leibniz's Test]
+If $a_n\ge0$ decreases to $0$, then $\sum_{n=1}^\infty(-1)^{n+1}a_n$ converges.
+For its sum $S$ and $N$th partial sum $S_N$,
+\[
+|S-S_N|\le a_{N+1}.
+\]
+\end{theorem}
+The limit lies between successive partial sums; the error has the sign
+of the first omitted term. Monotonicity and $a_n\to0$ are both required.
+\end{frame}
+\begin{frame}{Practice: Alternating-Series Error}
+\begin{exercise}[Spivak 23--6, p.~485]
+
+Under the hypotheses of Leibniz's test, prove the remainder bound
+$|S-S_N|\le a_{N+1}$ and identify the sign of $S-S_N$.
+
+\end{exercise}
+\end{frame}
+
+
+\section{Cauchy Product}
+\begin{frame}{Cauchy Product of Series}
+
+\begin{theorem}[Cauchy Product]
+Let $\sum a_k$ and $\sum b_k$ be absolutely convergent series of real or complex numbers.  
+Define the \textbf{Cauchy product} $\sum c_k$ by
+\[
+c_k := \sum_{i+j=k} a_i b_j.
+\]
+Then $\sum c_k$ converges absolutely and
+\[
+\sum c_k = \left(\sum a_k\right)\left(\sum b_k\right).
+\]
+\end{theorem}
+
+\end{frame}
+
+\begin{frame}{Extra Material: Cauchy Product as Discrete Convolution}
+For sequences indexed by $n\ge0$, extend them by zero for $n<0$.
+Their \textbf{discrete convolution} is
+\[
+(a*b)_n=\sum_{k=0}^n a_kb_{n-k}.
+\]
+Thus the coefficients of a Cauchy product are a convolution.
+If $A(z)=\sum a_nz^n$ and $B(z)=\sum b_nz^n$ both converge absolutely at $z$, then
+\[
+A(z)B(z)=\sum_{n=0}^\infty(a*b)_nz^n.
+\]
+\textbf{Example:} $a_n=b_n=1$ gives $(a*b)_n=n+1$, so for $|z|<1$,
+\[
+\left(\sum_{n=0}^\infty z^n\right)^2
+=\sum_{n=0}^\infty(n+1)z^n=\frac{1}{(1-z)^2}.
+\]
+\end{frame}
+\begin{frame}{Extra Material: Convolution in Machine Learning}
+\small
+\textbf{Definition:} convolution combines shifted copies of one input,
+weighted by another. For sequences on $\mathbb Z$,
+\[
+(a*b)_n=\sum_{k\in\mathbb Z}a_kb_{n-k}
+\qquad\text{(when the sum converges absolutely).}
+\]
+For functions, the continuous analogue is
+$(f*g)(t)=\int_{\mathbb R}f(s)g(t-s)\,ds$ when this integral exists absolutely.
+\medskip
+
+\textbf{Convolutional neural networks (CNNs):} a small learned kernel slides
+across an image, computing a weighted sum in each local patch. For one input
+and output channel, a typical layer computes
+\[
+Y_{i,j}=b+\sum_{u,v}K_{u,v}X_{i+u,j+v}.
+\]
+The same weights are shared at every location. Learned kernels can detect
+edges and textures; later layers combine features for image classification
+and object detection.
+\medskip
+
+{\footnotesize\textbf{Convention:} the CNN formula above is technically
+\emph{cross-correlation}; mathematical convolution flips the kernel.
+\href{https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html}{Source: PyTorch Conv2d documentation.}}
+\end{frame}
+
+\begin{frame}{Extra Material: Convolution and Sums of Independent Random Variables}
+Let $X,Y$ be independent random variables with values in $\{0,1,2,\ldots\}$.
+Write $p_k=\mathbb P(X=k)$ and $q_k=\mathbb P(Y=k)$. Independence gives
+\[
+\mathbb P(X+Y=n)=\sum_{k=0}^n p_kq_{n-k}=(p*q)_n.
+\]
+Since $\sum p_k=\sum q_k=1$, the Cauchy product theorem ensures
+$\sum_n(p*q)_n=1$.
+\begin{block}{Example: two independent Bernoulli random variables}
+If $\mathbb P(X=1)=\mathbb P(Y=1)=r$, then $p=q=(1-r,r,0,\ldots)$ and
+\[
+p*q=\big((1-r)^2,\ 2r(1-r),\ r^2,\ 0,\ldots\big).
+\]
+Equivalently, $[(1-r)+rz]^2$ is the generating polynomial of $X+Y$.
+\end{block}
+\end{frame}
+
+
+\begin{frame}{Riemann Rearrangement Theorem}
+For a conditionally convergent \textbf{real} series $\sum a_n$, define
+$a_n^+=\max(a_n,0)$ and $a_n^-=\max(-a_n,0)$.
+Both $\sum a_n^+$ and $\sum a_n^-$ diverge to $+\infty$.
+\begin{itemize}
+\item \textbf{Finite target $B$:} take unused positive terms in their original order
+until the sum exceeds $B$, then unused negative terms until it is below $B$; repeat.
+Overshoots tend to zero since $a_n\to0$, so \emph{all} partial sums tend to $B$.
+\item \textbf{Target $+\infty$:} at stage $j$, insert the next unused negative term,
+then at least one unused positive term and enough positives to exceed $j$.
+The negative terms tend to zero, so all partial sums tend to $+\infty$.
+Reverse the signs for $-\infty$.
+\item Insert any zero terms along the way. Every original term must appear exactly once;
+taking only positive terms would be a subseries, not a rearrangement.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Cauchy Condensation Test}
+\begin{theorem}[Cauchy Condensation Test]
+For $a_1\ge a_2\ge\cdots\ge0$,
+\[
+\sum_{n=1}^\infty a_n<\infty\iff\sum_{k=0}^\infty2^k a_{2^k}<\infty.
+\]
+\end{theorem}
+Each dyadic block has $2^k$ terms, so
+\[
+2^k a_{2^{k+1}}\le \sum_{n=2^k}^{2^{k+1}-1}a_n\le 2^k a_{2^k}.
+\]
+Summing the bounds and shifting the index in the lower bound proves both directions.
+\medskip
+
+For example, $a_n=n^{-p}$ gives $2^k a_{2^k}=2^{k(1-p)}$.
+\end{frame}
+
+\begin{frame}{Practice: Cauchy Condensation}
+\begin{exercise}[Spivak 23--1(xvi), p.~483]
+
+Use condensation to determine whether
+\[
+\sum_{n=2}^\infty\frac{1}{n(\ln n)^2}
+\]
+converges.
+
+\end{exercise}
+\end{frame}
+
+\begin{frame}{Exercises: Convergence of Series}
+\begin{exercise}[Logarithmic Powers]
+Determine whether $\displaystyle\sum_{n=2}^\infty(\ln n)^{-\ln n}$ converges.
+\end{exercise}
+\medskip
+\begin{exercise}[A Sine Series]
+For $0<x<\pi$, determine whether $\displaystyle\sum_{n=1}^\infty\sin(x/n)$ converges.
+\end{exercise}
+\medskip
+\end{frame}
+
+\begin{frame}{Exercises: Convergence of Series}
+\begin{exercise}[A Cosine Difference Series]
+For fixed $x\in\mathbb R$, determine whether $\displaystyle\sum_{n=1}^\infty(1-\cos(x/n))$ converges.
+\end{exercise}
+\medskip
+\begin{exercise}[A Factorial Series]
+Determine whether $\displaystyle\sum_{n=0}^\infty\frac{4n(n+2)!}{(2n)!}$ converges.
+\end{exercise}
+\medskip
+\end{frame}
+
+\begin{frame}{Exercises: Convergence of Series}
+\begin{exercise}[A Borderline Ratio]
+Determine whether $\displaystyle\sum_{n=0}^\infty\frac{(2n)!}{4^n(n+1)!n!}$ converges.
+\end{exercise}
+\medskip
+\begin{exercise}[A Logarithmic Difference]
+Determine whether $\displaystyle\sum_{n=1}^\infty\left(\frac1n-\ln\frac{n+1}{n}\right)$ converges.
+\end{exercise}
+\medskip
+\end{frame}
+
+\begin{frame}{Exercises: Convergence of Series}
+\begin{exercise}[The Term Test]
+Determine whether $\displaystyle\sum_{n=1}^\infty(1-1/n)^n$ converges.
+\end{exercise}
+\medskip
+\begin{exercise}[Absolute or Conditional?]
+For every $x\in\mathbb R$, classify $\displaystyle\sum_{n=1}^\infty\frac{\cos(nx)}n$ as absolutely convergent, conditionally convergent, or divergent.
+\end{exercise}
+\medskip
+\end{frame}
+
+
+
+
+\begin{frame}{References and What's Next}
+\large \textbf{References:}
+\vspace{0.5em}
+\begin{itemize}
+  \item Horst Hohberger, \textit{math186\_all\_lecture\_slides (2026)}
+  \item Wenxin Chen, \textit{MATH1860J RC}, 25 Fall
+  \item Leqi Tang, \textit{MATH1860J RC}, 25 Fall
+  \item Michael Spivak, \textit{Calculus}, 3rd edition, 1994; Chapters 23--24
+\end{itemize}
+\vspace{1cm}
+\large \textbf{To be continued...} \\
+\vspace{0.5em}
+\begin{itemize}
+    \item Power Series
+    \item Exponential Function
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+    \begin{center}
+    \huge \textbf{Thanks for Listening!} \\
+    \vspace{0.5cm}
+    \large \textbf{Any questions? Please feel free to ask!} \\
+    \end{center}
+\end{frame}
+
+\end{document}

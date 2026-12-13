@@ -1,0 +1,799 @@
+\documentclass[11pt,aspectratio=169,xcolor=dvipsnames]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usetheme{Madrid}
+\usecolortheme{default}
+\definecolor{RCNavy}{RGB}{31,56,81}
+\definecolor{RCGray}{RGB}{246,247,248}
+\setbeamercolor{structure}{fg=RCNavy}
+\setbeamercolor{title}{fg=white,bg=CadetBlue}
+\setbeamercolor{subtitle}{fg=white,bg=RCNavy}
+\setbeamercolor{frametitle}{fg=CadetBlue,bg=RCGray}
+\setbeamercolor{block title}{fg=RCNavy,bg=RCNavy!10}
+\setbeamercolor{block body}{fg=black,bg=RCGray}
+\setbeamercolor{item}{fg=RCNavy}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\scriptsize MATH1860J \quad RC05 \quad \insertframenumber/\inserttotalframenumber\hspace{1.5em}\vspace{0.8ex}}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\tiny$\blacksquare$}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.15ex}{\tiny$\bullet$}}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\newenvironment{rcexercise}[1]{\begin{block}{Exercise #1}}{\end{block}}
+\newenvironment{rcsolution}[1]{\begin{block}{Solution to Exercise #1}}{\end{block}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\title{\textbf{MATH1860J Recitation Class 05}}
+\subtitle{Chapters 12-13: Differentiation}
+\author{Shuhan Yu}
+\institute{SJTU Global College}
+\date{Fall 2026}
+
+\begin{document}
+\AtBeginSection[]
+{
+  {
+    \setbeamercolor{background canvas}{bg=CadetBlue!75}
+    \setbeamercolor{normal text}{fg=white}
+    \setbeamercolor{frametitle}{fg=white}
+
+    \begin{frame}[plain]
+      \vfill
+      {\bfseries\Large\color{white!60}
+        \thesection.~\insertsection
+
+        \vspace{0.3em}
+        \noindent
+        \textcolor{white}{\rule{0.58\paperwidth}{1pt}}%
+        \textcolor{white!45}{\rule{0.27\paperwidth}{1pt}}
+      }
+      \vfill
+    \end{frame}
+  }
+}
+\begin{frame}[plain]\titlepage\end{frame}
+\begin{frame}[plain]{Outline}\tableofcontents\end{frame}
+
+\section{Linear Approximation and Differentiability}
+
+\begin{frame}{Linear Maps and Linear Approximation}
+\begin{definition}[Linear Map]
+A map $L:\R^n\to\R^m$ is linear if, for all $u,v\in\R^n$ and $\lambda\in\R$,
+\[
+L(u+v)=L(u)+L(v),\qquad L(\lambda u)=\lambda L(u).
+\]
+In one variable, every linear map has the form $L(h)=\alpha h$.
+\end{definition}
+\medskip
+To approximate $f$ near $x$, write
+\[
+f(x+h)=f(x)+L_x(h)+r_x(h).
+\]
+The approximation is first order if
+\[
+r_x(h)=o(h),\qquad\text{meaning}\qquad
+\lim_{h\to0}\frac{r_x(h)}{h}=0.
+\]
+\end{frame}
+
+\begin{frame}{Differentiability and the Derivative}
+\begin{definition}
+Let $x$ be an interior point of $\Omega\subset\R$ and $f:\Omega\to\R$.
+We say that $f$ is \textbf{differentiable at $x$} if there is a linear map $L_x$ such that
+\[
+f(x+h)=f(x)+L_x(h)+o(h)\qquad(h\to0).
+\]
+This map is unique and has the form $L_x(h)=f'(x)h$.
+\end{definition}
+\begin{itemize}
+\item $L_x$ is a linear \emph{map}; $f'(x)$ is its scalar coefficient.
+\item $f$ is differentiable on an open set $U$ if it is differentiable at every point of $U$.
+\end{itemize}
+\textbf{Uniqueness:} If $\alpha h+o(h)=\beta h+o(h)$, divide by $h\ne0$ and let $h\to0$ to obtain $\alpha=\beta$.
+\end{frame}
+
+\begin{frame}{Difference Quotients and Tangent Lines}
+\begin{theorem}
+At an interior point $x$, differentiability is equivalent to the existence of the finite limit
+\[
+f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}.
+\]
+\end{theorem}
+\begin{itemize}
+\item The tangent line at $(x,f(x))$ is $y=f(x)+f'(x)(t-x)$.
+\item At fixed $x$, $f'(x)$ is a number. As $x$ varies, $f'$ is a function.
+\item Higher derivatives are denoted by $f''$, $f'''$, $\ldots$, $f^{(n)}$.
+\end{itemize}
+\medskip
+\textbf{Leibniz notation:} If $y=f(x)$, then $f'(x)=\dfrac{dy}{dx}$ and
+\[
+\frac{dy}{dx}=\lim_{\Delta x\to0}\frac{\Delta y}{\Delta x},
+\qquad\Delta y=f(x+\Delta x)-f(x).
+\]
+\end{frame}
+
+\begin{frame}{Differentiability, Continuity, and Smoothness}
+\begin{theorem}
+If $f$ is differentiable at $x$, then $f$ is continuous at $x$.
+\end{theorem}
+Indeed, $f(x+h)-f(x)=f'(x)h+o(h)\to0$.
+\medskip
+\begin{itemize}
+\item The converse fails: $f(t)=|t|$ is continuous at $0$, but its left and right derivatives differ.
+\item Differentiability does not imply continuity of the derivative.
+\item On an open interval $I$, $f\in C^k(I)$ means that derivatives through order $k$ exist and are continuous.
+\end{itemize}
+\[
+C^2(I)\subset C^1(I)\subset
+\{\text{differentiable functions on }I\}\subset C^0(I).
+\]
+\textbf{Caution:} Twice differentiable need not mean $C^2$.
+\end{frame}
+
+\section{Derivative Rules and Inverse Functions}
+
+\begin{frame}{Derivative Rules}
+Suppose $f$ and $g$ are differentiable at the points involved.
+\begin{align*}
+(f+g)'(x)&=f'(x)+g'(x),\\
+(\lambda f)'(x)&=\lambda f'(x),\qquad\lambda\in\R,\\
+(fg)'(x)&=f'(x)g(x)+f(x)g'(x),\\
+\left(\frac{f}{g}\right)'(x)&=
+\frac{f'(x)g(x)-f(x)g'(x)}{g(x)^2},\qquad g(x)\ne0,\\
+(f\circ g)'(x)&=f'(g(x))g'(x).
+\end{align*}
+\medskip
+For the chain rule, $g$ must be differentiable at $x$ and $f$ at $g(x)$.
+\end{frame}
+
+\begin{frame}{Table of Common Derivatives}
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{columns}[t]
+\begin{column}{0.48\textwidth}
+\begin{tabular}{c|c}
+\textbf{Function}&\textbf{Derivative}\\\hline
+$c$&$0$\\[3pt]
+$x^n$&$nx^{n-1}$\\[3pt]
+$e^x$&$e^x$\\[3pt]
+$a^x$&$a^x\ln a$\\[3pt]
+$\ln x$&$1/x$\\[3pt]
+$\log_a x$&$1/(x\ln a)$\\[3pt]
+$\sqrt{x}$&$1/(2\sqrt{x})$
+\end{tabular}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{tabular}{c|c}
+\textbf{Function}&\textbf{Derivative}\\\hline
+$\sin x$&$\cos x$\\[3pt]
+$\cos x$&$-\sin x$\\[3pt]
+$\tan x$&$\sec^2x$\\[3pt]
+$\cot x$&$-\csc^2x$\\[3pt]
+$\arcsin x$&$1/\sqrt{1-x^2}$\\[3pt]
+$\arctan x$&$1/(1+x^2)$\\[3pt]
+$\sinh x$&$\cosh x$\\[3pt]
+$\tanh x$&$\operatorname{sech}^2x$
+\end{tabular}
+\end{column}
+\end{columns}
+\medskip
+\raggedright
+Use each formula where the derivative exists; $a>0$, and $a\ne1$ for $\log_a x$.
+\end{frame}
+
+\begin{frame}{Inverse Function Theorem}
+\begin{theorem}
+Let $I\subset\R$ be an open interval and let $f:I\to\R$ be differentiable and strictly monotonic. Its inverse $g=f^{-1}:f(I)\to I$ is differentiable at any $y$ for which $f'(g(y))\ne0$, with
+\[
+g'(y)=\frac{1}{f'(g(y))}
+=\frac{1}{f'(f^{-1}(y))}.
+\]
+\end{theorem}
+\medskip
+The identity $f(g(y))=y$ gives $f'(g(y))g'(y)=1$ whenever $g'$ exists.
+\medskip
+\begin{itemize}
+\item Evaluate $f'$ at the \emph{inverse image} $g(y)$.
+\item The nonzero derivative assumption matters: $f(x)=x^3$ is invertible, but $f^{-1}(y)=\sqrt[3]{y}$ is not differentiable at $0$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Exercise 1: Basic Derivatives}
+\begin{rcexercise}{1}
+Calculate the derivative of each function at every point where it exists.
+\begin{enumerate}
+\item $(2x+5x^2)^6$
+\medskip
+\item $\displaystyle\frac{x+1}{3x^2+2}$
+\medskip
+\item $3^{x^2+1}$
+\medskip
+\item $\displaystyle\frac{\sqrt{x}}{x+1}$
+\end{enumerate}
+\end{rcexercise}
+\end{frame}
+
+\begin{frame}{Exercise 2: Composite Functions}
+\begin{rcexercise}{2}
+Calculate the derivative of each function, and identify any points in its domain where it is not differentiable.
+\begin{enumerate}
+\item $\displaystyle\sqrt[3]{\frac{3x^2+x}{x^2+1}}$
+\medskip
+\item $\displaystyle\sqrt[3]{\frac{3x^2+2}{x^2+1}}$
+\medskip
+\item $\ln\big((2x+5x^2)^6+3\big)$
+\end{enumerate}
+\end{rcexercise}
+\end{frame}
+
+\begin{frame}{Exercise 3: Derivatives in Terms of $g$}
+\begin{rcexercise}{3}
+Let $a$ be constant and assume that $g$ is differentiable wherever needed. Find $f'(x)$.
+\begin{enumerate}
+\item $f(x)=g(xg(a))$
+\medskip
+\item $f(x)=g(x+g(x))+g(x)$
+\medskip
+\item $\displaystyle f(x)=g(x+g(x))+\frac{1}{g(x)}$, where $g(x)\ne0$
+\medskip
+\item $f(x)=g(x)(x-a)$
+\end{enumerate}
+\end{rcexercise}
+\end{frame}
+
+\section{Extrema and Mean Value Theorems}
+
+\begin{frame}{Global and Local Extrema}
+\begin{definition}
+Let $\Omega\subset\dom f$ and $x_0\in\Omega$.
+\begin{itemize}
+\item $x_0$ is a \textbf{global maximum point} on $\Omega$ if
+\[
+f(x_0)\ge f(x)\qquad\text{for every }x\in\Omega.
+\]
+\item $x_0$ is a \textbf{local maximum point} on $\Omega$ if this inequality holds for every $x\in\Omega\cap(x_0-\eps,x_0+\eps)$ for some $\eps>0$.
+\end{itemize}
+Reverse the inequalities to define minimum points.
+\end{definition}
+\medskip
+Distinguish the \textbf{extremum point} $x_0$, the \textbf{extremum value} $f(x_0)$, and the point $(x_0,f(x_0))$ on the graph.
+\end{frame}
+
+\begin{frame}{Stationary Points and Candidates for Extrema}
+\begin{theorem}[Fermat's Theorem]
+If $x_0$ is an interior local extremum and $f$ is differentiable at $x_0$, then $f'(x_0)=0$.
+\end{theorem}
+\begin{definition}[Critical Point]
+Following the course convention, a point where $f'(x_0)=0$ is called a \textbf{critical point} (or stationary point). Its value $f(x_0)$ is a critical value.
+\end{definition}
+\textbf{To find extrema on $[a,b]$, check:}
+\begin{enumerate}
+\item Stationary points in $(a,b)$.
+\item Interior points where $f'$ does not exist.
+\item The endpoints $a$ and $b$.
+\end{enumerate}
+If $f$ is continuous on $[a,b]$, global extrema exist; compare the candidate values.
+\end{frame}
+
+\begin{frame}{Rolle's Theorem and the Mean Value Theorem}
+\begin{theorem}[Rolle's Theorem]
+Suppose $f$ is continuous on $[a,b]$, differentiable on $(a,b)$, and $f(a)=f(b)$. Then some $c\in(a,b)$ satisfies $f'(c)=0$.
+\end{theorem}
+\begin{theorem}[Mean Value Theorem]
+Suppose $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$. Then some $c\in(a,b)$ satisfies
+\[
+f'(c)=\frac{f(b)-f(a)}{b-a}.
+\]
+\end{theorem}
+\textbf{Check both hypotheses.} The function $f(x)=1-|x-1|$ on $[0,2]$ has equal endpoint values, but no zero derivative; it is not differentiable at $1$.
+\end{frame}
+
+\begin{frame}{Consequences of the Mean Value Theorem}
+Let $f$ be differentiable on an open interval $I$.
+\begin{itemize}
+\item If $f'=0$ on $I$, then $f$ is constant on $I$.
+\medskip
+\item If $f'\ge0$ on $I$, then $f$ is nondecreasing; if $f'>0$, it is strictly increasing.
+\medskip
+\item If $f'\le0$ on $I$, then $f$ is nonincreasing; if $f'<0$, it is strictly decreasing.
+\medskip
+\item If $|f'|\le M$ on $I$, then
+\[
+|f(y)-f(x)|\le M|y-x|\qquad(x,y\in I).
+\]
+\end{itemize}
+\medskip
+Each conclusion follows from $f(y)-f(x)=f'(c)(y-x)$ for a suitable $c$ between $x$ and $y$.
+\end{frame}
+
+\begin{frame}{First and Second Derivative Tests}
+\textbf{First derivative test:} At an interior point $x_0$ where $f$ is continuous,
+\begin{itemize}
+\item $f'$ changes from $-$ to $+$: a local minimum.
+\item $f'$ changes from $+$ to $-$: a local maximum.
+\end{itemize}
+\begin{theorem}[Second Derivative Test]
+Suppose $f$ is differentiable near $x_0$ and $f''(x_0)$ exists.
+If $f'(x_0)=0$, then
+\[
+f''(x_0)>0\Rightarrow\text{strict local minimum},\qquad
+f''(x_0)<0\Rightarrow\text{strict local maximum}.
+\]
+Conversely, a local minimum implies $f''(x_0)\ge0$, and a local maximum implies $f''(x_0)\le0$.
+\end{theorem}
+If $f''(x_0)=0$, the test is inconclusive: compare $x^4$, $-x^4$, and $x^3$ at $0$.
+\end{frame}
+
+\begin{frame}{Exercise 4: A Polynomial Zero}
+\begin{rcexercise}{4}
+Let $a_0,\ldots,a_n\in\R$ and suppose
+\[
+\frac{a_0}{1}+\frac{a_1}{2}+\cdots+\frac{a_n}{n+1}=0.
+\]
+Prove that there exists $x\in[0,1]$ such that
+\[
+a_0+a_1x+\cdots+a_nx^n=0.
+\]
+\end{rcexercise}
+\end{frame}
+
+\begin{frame}{Exercise 5: Extrema and a Differential Equation}
+\begin{rcexercise}{5}
+Let $f\in C([a,b])$ be twice differentiable on $(a,b)$, and let $g:(a,b)\to\R$ be a function. Suppose
+\[
+f''(x)+g(x)f'(x)-f(x)=0\qquad(x\in(a,b)).
+\]
+Prove that if $f(a)=f(b)=0$, then
+\[
+f(x)=0\qquad\text{for every }x\in[a,b].
+\]
+\end{rcexercise}
+\end{frame}
+
+\section{Convexity and Inequalities}
+
+\begin{frame}{Convexity and Concavity}
+\begin{definition}
+A function $f:I\to\R$ on an interval is \textbf{convex} if, for all $a,b\in I$ and $t\in[0,1]$,
+\[
+f((1-t)a+tb)\le(1-t)f(a)+tf(b).
+\]
+It is \textbf{strictly convex} if the inequality is strict when $a\ne b$ and $0<t<1$. It is (strictly) concave if $-f$ is (strictly) convex.
+\end{definition}
+\medskip
+For $a<x<b$, the convexity inequality is equivalently
+\[
+\frac{f(x)-f(a)}{x-a}\le\frac{f(b)-f(a)}{b-a}.
+\]
+\textbf{Geometry:} A convex graph lies below its secant segments.
+\end{frame}
+
+\begin{frame}{Convexity, Tangent Lines, and Derivatives}
+Let $f$ be differentiable on an open interval $I$.
+\begin{itemize}
+\item $f$ is convex if and only if $f'$ is nondecreasing.
+\item $f$ is strictly convex if and only if $f'$ is strictly increasing.
+\item A convex graph lies above every tangent line:
+\[
+f(x)\ge f(a)+f'(a)(x-a),\qquad a,x\in I.
+\]
+For strictly convex $f$, this is strict when $x\ne a$.
+\end{itemize}
+\begin{theorem}[Second Derivative Criterion]
+If $f$ is twice differentiable on $I$, then
+\[
+f''\ge0\ \Longleftrightarrow\ f\text{ is convex},\qquad
+f''>0\ \Longrightarrow\ f\text{ is strictly convex}.
+\]
+Reverse the signs for concavity. Strict convexity does not require $f''>0$ everywhere; for example, $f(x)=x^4$.
+\end{theorem}
+\end{frame}
+
+\begin{frame}{Equal Endpoint Values for a Strictly Convex Function}
+\begin{theorem}
+Let $f:I\to\R$ be differentiable with $f'$ strictly increasing. If $a<b$ in $I$ and $f(a)=f(b)$, then
+\[
+f(x)<f(a)=f(b)\qquad(a<x<b).
+\]
+\end{theorem}
+\medskip
+Since $f$ is strictly convex, its graph lies strictly below the horizontal secant segment joining $(a,f(a))$ and $(b,f(b))$.
+\medskip
+More generally, convexity compares a function value at a weighted average with the weighted average of function values.
+\end{frame}
+
+\begin{frame}{Exercise 6: A Power Inequality}
+\begin{rcexercise}{6}
+For $a,b\in\R$ and an integer $n\ge1$, prove that
+\[
+|a+b|^n\le2^{n-1}\bigl(|a|^n+|b|^n\bigr).
+\]
+Use derivatives to establish the convexity needed in your proof.
+\end{rcexercise}
+\end{frame}
+
+\begin{frame}{Exercise 7: Jensen's Inequality and Weighted AM-GM}
+\begin{rcexercise}{7}
+Let $\lambda_i>0$ with $\sum_{i=1}^n\lambda_i=1$.
+\begin{enumerate}
+\item If $f$ is convex on $[a,b]$ and $x_i\in[a,b]$, prove
+\[
+f\left(\sum_{i=1}^n\lambda_ix_i\right)
+\le\sum_{i=1}^n\lambda_if(x_i).
+\]
+\item For $a_1,\ldots,a_n>0$, deduce
+\[
+\prod_{i=1}^na_i^{\lambda_i}\le\sum_{i=1}^n\lambda_ia_i.
+\]
+\end{enumerate}
+\end{rcexercise}
+\end{frame}
+
+\section{Curve Sketching}
+
+\begin{frame}{Curve Sketching Checklist}
+\begin{enumerate}
+\item \textbf{Domain and intercepts:} Find excluded points, zeros, and the $y$-intercept; check symmetry if useful.
+\medskip
+\item \textbf{Limits and asymptotes:} Examine domain boundaries and $x\to\pm\infty$.
+\medskip
+\item \textbf{First derivative:} Find stationary and nondifferentiable points, monotonicity intervals, and local/global extrema.
+\medskip
+\item \textbf{Second derivative:} Determine convexity, concavity, and inflection points.
+\medskip
+\item \textbf{Sketch:} Draw a large, clear curve. Label axes, intercepts, extrema, and inflection points; draw asymptotes with dashed lines.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Asymptotes and Inflection Points}
+\begin{itemize}
+\item \textbf{Vertical asymptote $x=c$:} At least one of the one-sided limits at $c$ is $+\infty$ or $-\infty$.
+\medskip
+\item \textbf{Horizontal asymptote $y=\ell$:}
+$\displaystyle\lim_{x\to+\infty}f(x)=\ell$ or $\displaystyle\lim_{x\to-\infty}f(x)=\ell$.
+\medskip
+\item \textbf{Oblique asymptote $y=mx+q$, $m\ne0$:}
+\[
+m=\lim_{x\to\pm\infty}\frac{f(x)}{x},\qquad
+q=\lim_{x\to\pm\infty}\bigl(f(x)-mx\bigr),
+\]
+where both finite limits use the same direction.
+\medskip
+\item \textbf{Inflection point:} A point on a continuous graph where convexity changes to concavity or conversely. The equation $f''(c)=0$ gives candidates; verify a change of concavity.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Exercise 8: A Complete Curve Analysis}
+\begin{rcexercise}{8}
+Consider
+\[
+f(x)=\frac{x^2+x}{x^2+1}.
+\]
+Find the following and sketch the graph:
+\begin{enumerate}
+\item Domain and intercepts.
+\item Asymptotes and limiting behavior.
+\item Increasing/decreasing intervals and local/global extrema.
+\item Intervals of convexity/concavity and inflection points.
+\end{enumerate}
+\end{rcexercise}
+\end{frame}
+
+\section{L'H\^opital's Rule}
+
+\begin{frame}{Cauchy's Mean Value Theorem}
+\begin{theorem}
+If $f,g$ are continuous on $[a,b]$ and differentiable on $(a,b)$, then some $c\in(a,b)$ satisfies
+\[
+(f(b)-f(a))g'(c)=(g(b)-g(a))f'(c).
+\]
+\end{theorem}
+\medskip
+If $g'(x)\ne0$ throughout $(a,b)$, then Rolle's theorem gives $g(b)\ne g(a)$, so the identity becomes
+\[
+\frac{f'(c)}{g'(c)}=\frac{f(b)-f(a)}{g(b)-g(a)}.
+\]
+\medskip
+Taking $g(x)=x$ recovers the ordinary mean value theorem.
+\end{frame}
+
+\begin{frame}{L'H\^opital's Rule}
+\begin{theorem}[$0/0$ and $\infty/\infty$ Forms]
+Suppose $f,g$ are differentiable on a one-sided punctured interval approaching $b$, and $g'\ne0$ there. Assume either
+\[
+f(x)\to0,\quad g(x)\to0,
+\qquad\text{or}\qquad
+|f(x)|\to\infty,\quad |g(x)|\to\infty.
+\]
+If $\displaystyle\lim_{x\to b}\frac{f'(x)}{g'(x)}=L$ exists in $\R\cup\{\pm\infty\}$, then
+\[
+\lim_{x\to b}\frac{f(x)}{g(x)}=L.
+\]
+\end{theorem}
+The rule also applies as $x\to\pm\infty$. For a two-sided limit, check both sides.
+\medskip
+\textbf{Before applying:} Check the indeterminate form and hypotheses. Rewrite $0\cdot\infty$ or $\infty-\infty$ as a quotient; use logarithms for $1^\infty$, $0^0$, or $\infty^0$.
+\end{frame}
+
+\section{Exercise Solutions}
+
+\begin{frame}{Solution to Exercise 1: Basic Derivatives}
+\begin{rcsolution}{1}
+\begin{enumerate}
+\item $\displaystyle\frac{d}{dx}(2x+5x^2)^6=6(2x+5x^2)^5(2+10x)$.
+\medskip
+\item $\displaystyle\frac{d}{dx}\frac{x+1}{3x^2+2}
+=\frac{-3x^2-6x+2}{(3x^2+2)^2}$.
+\medskip
+\item $\displaystyle\frac{d}{dx}3^{x^2+1}=2x\ln(3)\,3^{x^2+1}$.
+\medskip
+\item For $x>0$,
+\[
+\frac{d}{dx}\frac{\sqrt{x}}{x+1}
+=\frac{(x+1)/(2\sqrt{x})-\sqrt{x}}{(x+1)^2}
+=\frac{1-x}{2\sqrt{x}(x+1)^2}.
+\]
+At $0$, the right difference quotient is $1/(\sqrt{h}(1+h))\to+\infty$; there is no finite right derivative.
+\end{enumerate}
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 2: A Cube Root with Zeros}
+\begin{rcsolution}{2(1)}
+Write $u(x)=(3x^2+x)/(x^2+1)$. Then
+\[
+u'(x)=\frac{(6x+1)(x^2+1)-2x(3x^2+x)}{(x^2+1)^2}
+=\frac{-x^2+6x+1}{(x^2+1)^2}.
+\]
+For $x\notin\{0,-1/3\}$, the chain rule gives
+\[
+\frac{d}{dx}\sqrt[3]{u(x)}
+=\frac{-x^2+6x+1}{3(x^2+1)^2\bigl(\sqrt[3]{u(x)}\bigr)^2}.
+\]
+The domain is $\R$; the possible exceptions are $x=0$ and $x=-1/3$.
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 2: Differentiability at the Zeros}
+\begin{rcsolution}{2(1), continued}
+Let $u(x)=(3x^2+x)/(x^2+1)$. At each zero $r\in\{0,-1/3\}$,
+\[
+u(r)=0,\qquad u'(r)\ne0,\qquad
+\frac{u(r+h)}{h}\longrightarrow u'(r).
+\]
+The difference quotient for $f(x)=\sqrt[3]{u(x)}$ satisfies
+\[
+\left|\frac{\sqrt[3]{u(r+h)}}{h}\right|
+=\frac{|u(r+h)/h|^{1/3}}{|h|^{2/3}}\longrightarrow\infty.
+\]
+Thus $f$ has no finite derivative at $0$ or $-1/3$; it is differentiable everywhere else.
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 2: A Positive Radicand and a Logarithm}
+\begin{rcsolution}{2(2)--(3)}
+\textbf{(2)} Let $v(x)=(3x^2+2)/(x^2+1)>0$. Since
+\[
+v'(x)=\frac{2x}{(x^2+1)^2},
+\qquad
+\frac{d}{dx}\sqrt[3]{v(x)}
+=\frac{2x}{3(x^2+1)^2v(x)^{2/3}},
+\]
+this function is differentiable for every $x\in\R$.
+\medskip
+\textbf{(3)} The logarithm's argument is at least $3$, so the function is differentiable on $\R$. With $w(x)=2x+5x^2$,
+\[
+\frac{d}{dx}\ln\bigl(w(x)^6+3\bigr)
+=\frac{6w(x)^5w'(x)}{w(x)^6+3}
+=\frac{6(2x+5x^2)^5(2+10x)}{(2x+5x^2)^6+3}.
+\]
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 3: Derivatives in Terms of $g$}
+\begin{rcsolution}{3}
+\begin{enumerate}
+\item $g(a)$ is constant, so
+\[
+f'(x)=g'(xg(a))g(a).
+\]
+\item By the chain rule and sum rule,
+\[
+f'(x)=g'(x+g(x))(1+g'(x))+g'(x).
+\]
+\item Differentiating the reciprocal term gives
+\[
+f'(x)=g'(x+g(x))(1+g'(x))-\frac{g'(x)}{g(x)^2}.
+\]
+\item By the product rule, $f'(x)=g'(x)(x-a)+g(x)$.
+\end{enumerate}
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 4: A Polynomial Zero}
+\begin{rcsolution}{4}
+Define the polynomial
+\[
+F(x)=a_0x+\frac{a_1}{2}x^2+\cdots+\frac{a_n}{n+1}x^{n+1}.
+\]
+Then
+\[
+F(0)=0,\qquad F(1)=\sum_{k=0}^n\frac{a_k}{k+1}=0.
+\]
+As $F$ is continuous on $[0,1]$ and differentiable on $(0,1)$, Rolle's theorem gives a point $c\in(0,1)$ with
+\[
+0=F'(c)=a_0+a_1c+\cdots+a_nc^n.
+\]
+In particular, the required zero lies in $[0,1]$.
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 5: Extrema and a Differential Equation}
+\begin{rcsolution}{5}
+Assume $f\not\equiv0$. By continuity, $f$ attains extrema on $[a,b]$.
+\begin{itemize}
+\item If $f$ takes a positive value, its positive maximum is at some $c\in(a,b)$, since $f(a)=f(b)=0$. At $c$,
+\[
+f'(c)=0,\quad f''(c)\le0,\qquad
+f''(c)=f(c)>0.
+\]
+a contradiction.
+\item Otherwise its negative minimum is at some $d\in(a,b)$, where
+\[
+f'(d)=0,\quad f''(d)\ge0,\qquad f''(d)=f(d)<0.
+\]
+again a contradiction.
+\end{itemize}
+Therefore $f=0$ on $[a,b]$.
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 6: A Power Inequality}
+\begin{rcsolution}{6}
+For $n=1$, the statement is the triangle inequality.
+\medskip
+For $n\ge2$, let $\phi(t)=t^n$ on $[0,\infty)$. Since
+\[
+\phi''(t)=n(n-1)t^{n-2}\ge0\qquad(t>0),
+\]
+$\phi$ is convex on $(0,\infty)$ and, by continuity, on $[0,\infty)$.
+Midpoint convexity yields
+\[
+\left(\frac{|a|+|b|}{2}\right)^n
+\le\frac{|a|^n+|b|^n}{2}.
+\]
+Using $|a+b|\le|a|+|b|$ gives
+\[
+|a+b|^n\le(|a|+|b|)^n
+\le2^{n-1}\bigl(|a|^n+|b|^n\bigr).
+\]
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 7: Jensen's Inequality}
+\begin{rcsolution}{7(1)}
+Induct on $n$: the case $n=1$ is equality, and $n=2$ is convexity.
+\medskip
+For $n\ge3$, assume the result for $n-1$ and set
+\[
+s=1-\lambda_n>0,\qquad
+\bar x=\sum_{i=1}^{n-1}\frac{\lambda_i}{s}x_i\in[a,b].
+\]
+The normalized weights sum to $1$. By convexity, then induction,
+\begin{align*}
+f\left(\sum_{i=1}^n\lambda_ix_i\right)
+&\le s f(\bar x)+\lambda_nf(x_n)\\
+&\le s\sum_{i=1}^{n-1}\frac{\lambda_i}{s}f(x_i)+\lambda_nf(x_n)
+=\sum_{i=1}^n\lambda_if(x_i).
+\end{align*}
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 7: Weighted AM-GM}
+\begin{rcsolution}{7(2)}
+Since $(\ln t)''=-1/t^2<0$ for $t>0$, the logarithm is strictly concave.
+Apply the concave version of Jensen's inequality:
+\[
+\ln\left(\sum_{i=1}^n\lambda_ia_i\right)
+\ge\sum_{i=1}^n\lambda_i\ln a_i
+=\ln\left(\prod_{i=1}^na_i^{\lambda_i}\right).
+\]
+Exponentiation preserves the inequality, so
+\[
+\prod_{i=1}^na_i^{\lambda_i}\le\sum_{i=1}^n\lambda_ia_i.
+\]
+Because all weights are positive, equality holds exactly when $a_1=\cdots=a_n$.
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 8: Domain, Intercepts, and Asymptotes}
+\begin{rcsolution}{8(1)--(2)}
+\begin{itemize}
+\item Since $x^2+1>0$, the domain is $\R$ and there are no vertical asymptotes.
+\medskip
+\item $x^2+x=x(x+1)=0$ gives intercepts $(-1,0)$ and $(0,0)$.
+\medskip
+\item Write
+\[
+f(x)=1+\frac{x-1}{x^2+1}.
+\]
+Thus $y=1$ is the horizontal asymptote in both directions. The curve approaches it from below as $x\to-\infty$ and from above as $x\to+\infty$.
+\medskip
+\item The curve crosses its horizontal asymptote at $(1,1)$.
+\end{itemize}
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 8: Monotonicity and Extrema}
+\begin{rcsolution}{8(3)}
+\[
+f'(x)=\frac{-x^2+2x+1}{(x^2+1)^2}
+=\frac{2-(x-1)^2}{(x^2+1)^2}.
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c|ccccc}
+$x$&$(-\infty,1-\sqrt2)$&$1-\sqrt2$&$(1-\sqrt2,1+\sqrt2)$&$1+\sqrt2$&$(1+\sqrt2,\infty)$\\\hline
+$f'(x)$&$-$&$0$&$+$&$0$&$-$
+\end{tabular}
+\end{center}
+\[
+f(1-\sqrt2)=\frac{1-\sqrt2}{2},\qquad
+f(1+\sqrt2)=\frac{1+\sqrt2}{2}.
+\]
+These are the global minimum and maximum values, respectively. The sign pattern and the limits $f(x)\to1$ show they are global.
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 8: Convexity and Inflection Points}
+\begin{rcsolution}{8(4)}
+\[
+f''(x)=\frac{2(x+1)(x^2-4x+1)}{(x^2+1)^3}.
+\]
+The zeros are $-1<2-\sqrt3<2+\sqrt3$, and $f''$ changes sign at each one.
+\begin{itemize}
+\item Strictly convex on $(-1,2-\sqrt3)$ and $(2+\sqrt3,\infty)$.
+\item Strictly concave on $(-\infty,-1)$ and $(2-\sqrt3,2+\sqrt3)$.
+\end{itemize}
+The inflection points are
+\[
+(-1,0),\qquad
+\left(2-\sqrt3,\frac{3-\sqrt3}{4}\right),\qquad
+\left(2+\sqrt3,\frac{3+\sqrt3}{4}\right).
+\]
+\end{rcsolution}
+\end{frame}
+
+\begin{frame}{Solution to Exercise 8: The Graph}
+\centering
+\includegraphics[width=0.92\textwidth,height=0.78\textheight,keepaspectratio]{rc5_curve.pdf}
+\end{frame}
+
+
+\begin{frame}
+\large \textbf{References:}
+\vspace{0.5em}
+\begin{itemize}
+  \item Horst Hohberger, \textit{math186\_all\_lecture\_slides (2026)}
+  \item Wenxin Chen, \textit{MATH1860J RC}, 25 Fall
+  \item Leqi Tang, \textit{MATH1860J RC}, 25 Fall
+  \item Zhun Wang, \textit{MATH1860J RC}, 25 Fall
+\end{itemize}
+\vspace{0.7cm}
+\large \textbf{To be continued...} \\
+\vspace{0.5em}
+\begin{itemize}
+    \item Vector Spaces
+    \item Sequences of Real Functions
+    \item Series
+\end{itemize}
+\vspace{0.7cm}
+\huge \textbf{Thanks for Listening!}
+\end{frame}
+\end{document}

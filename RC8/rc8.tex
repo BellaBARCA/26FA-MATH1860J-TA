@@ -1,0 +1,500 @@
+\documentclass[11pt, aspectratio=169, dvipsnames]{beamer}
+\usepackage[utf8]{inputenc}      % UTF-8编码支持
+\usepackage[T1]{fontenc}         % 字体编码
+\usepackage{amsmath,amssymb}  % 数学符号和环境（beamer自带proof/\qed，无需amsthm，避免冲突）
+\usepackage{graphicx}            % 图片插入
+\usepackage{xcolor}              % 颜色支持
+\usepackage{tikz}                % TikZ绘图
+\usepackage{framed}              % 框架环境
+\usepackage{tcolorbox}           % 彩色盒子（用于定理环境）
+\usepackage{verbatim}
+\tcbuselibrary{skins, breakable, theorems}   % tcolorbox的定理/皮肤库（enhanced、drop shadow 需要 skins）
+\renewcommand{\familydefault}{\sfdefault}
+\usetheme{Madrid}
+\usecolortheme{dolphin}
+\makeatletter
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.37\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+      \usebeamerfont{author in head/foot}\insertshortauthor\expandafter\ifblank\expandafter{\beamer@shortinstitute}{}{~~(\insertshortinstitute)}
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.37\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+      \usebeamerfont{title in head/foot}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.26\paperwidth,ht=2.25ex,dp=1ex,center]{date in head/foot}%
+      \usebeamerfont{date in head/foot}\usebeamertemplate{page number in head/foot}\hspace*{2ex}%
+    \end{beamercolorbox}}%
+  \vskip0pt%
+}
+\makeatother
+\setbeamercolor{titlelike}{bg=Emerald!20, fg=JungleGreen!75!NavyBlue}
+\setbeamerfont{title}{series=\bfseries}
+%title page
+\setbeamercolor{subtitle}{fg=Emerald!70!white}
+\setbeamercolor{author}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{institute}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{date}{fg=Emerald!70!white}
+% footline
+\setbeamercolor{footline}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{author in head/foot}{bg=Emerald!10, fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{title in head/foot}{bg=Emerald!18, fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{page number in head/foot}{bg=Emerald!25, fg=JungleGreen!60!NavyBlue}
+\setbeamercolor{date in head/foot}{fg=Emerald, bg=Emerald!25}
+\setbeamercolor{navigation symbols}{fg=NavyBlue!50}
+% table of contents / items
+\setbeamercolor{structure}{fg=JungleGreen!80!NavyBlue}
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamercolor{section in toc}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{section number projected}{bg=BlueGreen, fg=NavyBlue}
+\setbeamercolor{item projected}{bg=BlueGreen, fg=NavyBlue}
+\setbeamercolor{item}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{subitem}{fg=JungleGreen!80!NavyBlue}
+\setbeamercolor{subsubitem}{fg=JungleGreen!80!NavyBlue}
+\AtBeginDocument{
+  \color{JungleGreen!80!NavyBlue}
+}
+
+% Theorem-like environments not predefined by beamer
+\theoremstyle{plain}
+\newtheorem{proposition}[theorem]{\translate{Proposition}}
+\theoremstyle{definition}
+\newtheorem{exercise}{\translate{Exercise}}
+\setcounter{exercise}{0}
+\BeforeBeginEnvironment{exercise}{\begingroup\setbeamertemplate{theorems}[numbered]}
+\AfterEndEnvironment{exercise}{\endgroup}
+\newtheorem{remark}[theorem]{\translate{Remark}}
+
+\title{MATH1860J Recitation Class 08}
+\subtitle{Single Variable Differential Calculus: Chapter 17-18}
+\author{Shuhan Yu}
+\institute{SJTU Global College}
+\date{Fall Term 2026}
+
+\begin{document}
+
+\AtBeginSection[]
+{
+  {
+    \setbeamercolor{background canvas}{bg=Aquamarine!75}
+    \setbeamercolor{normal text}{fg=white}
+    \setbeamercolor{frametitle}{fg=white}
+
+    \begin{frame}[plain]
+      \vfill
+      {\bfseries\Large\color{white!60}
+        \thesection.~\insertsection
+
+        \vspace{0.3em}
+        \noindent
+        \textcolor{white}{\rule{0.58\paperwidth}{1pt}}%
+        \textcolor{white!45}{\rule{0.27\paperwidth}{1pt}}
+      }
+      \vfill
+    \end{frame}
+  }
+}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+    \tableofcontents
+\end{frame}
+\section{Recap on RC7}
+\begin{frame}{Series and Convergence}
+  A series is ``a sequence together with the wish to sum''.
+
+  Convergence of a series is defined by the convergence of its sequence of partial sums.
+
+  \textbf{Convergence Criteria:}
+  \begin{itemize}
+    \item Cauchy Criterion
+    \item Absolute Convergence implies Convergence
+    \item Comparison Test and Limit Comparison Test
+    \item Ratio Test and Ratio Test Using Limits
+    \item Ratio Comparison Test
+    \item Root Test
+    \item Raabe's Test (generalized Ratio Test)
+    \item Weierstrass M-Test for function series
+    \item Dirichlet's Test (written as the Leibniz Theorem in lecture slides)
+    \item Leibniz's Alternating-Series Test (special case of Dirichlet's Test)
+  \end{itemize}
+\end{frame}
+\begin{frame}{Exercise: Comparison Between Ratio Test and Root Test}
+
+\begin{exercise}
+Let $(a_n)$ be a sequence of positive numbers.
+
+\begin{enumerate}
+    \item Prove that
+    \[
+    \liminf_{n\to\infty}\frac{a_{n+1}}{a_n} \leq \liminf_{n\to\infty}\sqrt[n]{a_n} \leq \limsup_{n\to\infty}\sqrt[n]{a_n} \leq \limsup_{n\to\infty}\frac{a_{n+1}}{a_n}.
+    \]
+
+    \item Corollary: if the limit of $a_{n+1}/a_n$ exists, then
+    \[
+    \lim_{n\to\infty}\sqrt[n]{a_n}
+    =\lim_{n\to\infty}\frac{a_{n+1}}{a_n}.
+    \]
+
+    \item Explain why the Root Test is more
+    powerful than the Ratio Test.
+    Is the converse of (2) true?
+\end{enumerate}
+\end{exercise}
+\end{frame}
+
+\begin{frame}{Hint: Comparison Between Ratio Test and Root Test}
+\begin{itemize}
+    \item Recall the \emph{product representation} of a positive sequence:
+    \[
+        a_n = a_1 \cdot \frac{a_2}{a_1} \cdot \frac{a_3}{a_2} \cdots \frac{a_n}{a_{n-1}} = a_1 \prod_{k=1}^{n-1} \frac{a_{k+1}}{a_k}.
+    \]
+    \item Take the \(n\)-th root on both sides:
+    \[
+        \sqrt[n]{a_n} = \sqrt[n]{a_1} \cdot \left(\prod_{k=1}^{n-1} \frac{a_{k+1}}{a_k}\right)^{1/n}.
+    \]
+    \item Use the property of \(\limsup\) (or limit if it exists) for positive sequences:
+\[
+\lim_{n\to\infty} \sqrt[n]{a_n} \le \lim_{n\to\infty} \frac{a_{n+1}}{a_n}.
+\]
+    \item This inequality explains why the Root Test can detect convergence in some cases where the Ratio Test might fail.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Counterexample: Root Test Works, Ratio Test Fails}
+Consider the positive-term series $\sum_{n=1}^{\infty}a_n$, where
+\[
+    a_n=\frac{2+(-1)^n}{2^n}.
+\]
+\begin{block}{Root Test: conclusive}
+\[
+  \lim_{n\to\infty}\sqrt[n]{a_n}
+  =\frac12\lim_{n\to\infty}\sqrt[n]{2+(-1)^n}
+  =\frac12<1.
+\]
+\small Hence $\sum a_n$ \textbf{converges}.
+\end{block}
+\begin{block}{Ratio Test: inconclusive}
+\[
+ \frac{a_{n+1}}{a_n}
+ =\frac{2+(-1)^{n+1}}{2(2+(-1)^n)}
+ =\begin{cases}
+   \frac16,&n\text{ even},\\[2pt]
+   \frac32,&n\text{ odd}.
+ \end{cases}
+\]
+\small The ratios oscillate below and above $1$; the Ratio Test yields \textbf{no conclusion}.
+\end{block}
+\end{frame}
+\section{Power Series}
+\begin{frame}{Formal Power Series and Convergence}
+
+\begin{definition}[Formal Power Series]
+For any complex sequence $(a_k)$, the expression $\sum_{k=0}^{\infty} a_k z^k$ (or simply $\sum a_k z^k$) is called a \textbf{formal power series} or \textbf{power series}.
+\end{definition}
+
+\medskip
+\begin{definition}[Convergence of a Power Series]
+Let $\sum a_k z^k$ be a power series and $z_0 \in \mathbb{C}$. It is \textbf{(absolutely) convergent at $z_0$} if the series of numbers $\sum a_k z_0^k$ converges (absolutely).  
+
+The \textbf{domain of convergence} is the set of all $z \in \mathbb{C}$ for which the series converges.
+\end{definition}
+
+\end{frame}
+\begin{frame}{Addition of Power Series}
+
+Let $\sum a_k z^k$ and $\sum b_k z^k$ be formal power series.  
+
+\begin{itemize}
+    \item If both converge absolutely at $z_0 \in \mathbb{C}$, then
+    \[
+        \sum_{k=0}^{\infty} a_k z_0^k + \sum_{k=0}^{\infty} b_k z_0^k = \sum_{k=0}^{\infty} (a_k + b_k) z_0^k.
+    \]
+    \item Independent of convergence, we define the sum of two formal power series as
+    \[
+        \sum_{k=0}^{\infty} a_k z^k + \sum_{k=0}^{\infty} b_k z^k := \sum_{k=0}^{\infty} (a_k + b_k) z^k.
+    \]
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Multiplication of Power Series}
+
+Let $\sum a_k z^k$ and $\sum b_k z^k$ converge absolutely at $z_0 \in \mathbb{C}$.  
+Then their product is given by the \textbf{Cauchy product}:
+\[
+\left(\sum_{k=0}^{\infty} a_k z^k\right)\left(\sum_{k=0}^{\infty} b_k z^k\right)
+= \sum_{k=0}^{\infty} \left(\sum_{i+j=k} a_i b_j\right) z^k.
+\]
+
+\medskip
+\begin{itemize}
+    \item Converges absolutely if the original series do.
+    \item We define the product of formal power series by
+    \[
+        \left(\sum a_k z^k\right)\left(\sum b_k z^k\right) := \sum_{k=0}^{\infty} (a * b)_k z^k,
+    \]
+    where $*$ denotes the \textbf{convolution of sequences}.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}
+
+\begin{definition}[Radius of Convergence]
+Let $\sum a_k z^k$ be a complex power series. There exists a unique number $R \in [0,\infty]$ such that:
+\begin{enumerate}
+    \item The series converges absolutely for all $z_0 \in \mathbb{C}$ with $|z_0| < R$.
+    \item The series diverges for all $z_0 \in \mathbb{C}$ with $|z_0| > R$.
+\end{enumerate}
+This number $R$ is called the \textbf{radius of convergence}.
+\end{definition}
+
+\medskip
+\begin{theorem}[Hadamard's Formula]
+The radius of convergence $R$ is given by
+\[
+R = \frac{1}{\limsup_{k \to \infty} |a_k|^{1/k}}.
+\]
+Special cases:
+\[
+\limsup_{k\to\infty} |a_k|^{1/k} = 0 \implies R = \infty, \quad
+\limsup_{k\to\infty} |a_k|^{1/k} = \infty \implies R = 0.
+\]
+\end{theorem}
+
+\end{frame}
+
+\begin{frame}{Properties of Power Series within the Radius of Convergence}
+
+Let $\sum_{k=0}^{\infty} a_k z^k$ be a complex power series with radius of convergence $R$.
+
+\begin{lemma}
+$\sum_{k=1}^{\infty} k a_k z^{k-1}$ has the same radius of convergence $R$.
+\end{lemma}
+
+\begin{lemma}
+For any $r < R$, $\sum a_k z^k$ converges uniformly on $B_r(0) := \{ z \in \mathbb{C} : |z| < r \}$.
+\end{lemma}
+
+\begin{corollary}
+$\sum_{k=0}^{\infty} a_k z^k$ defines a continuous function $f : B_R(0) \to \mathbb{C}, \ f(z) := \sum_{k=0}^{\infty} a_k z^k$.
+\end{corollary}
+Local uniform convergence + continuity of partial sums $\implies$ continuity of the limit function.
+\end{frame}
+\begin{frame}{Counterexample: Uniform Convergence on the Full Disc}
+\small
+Consider the geometric power series
+\[
+    \sum_{n=0}^{\infty}x^n=\frac{1}{1-x},\qquad |x|<1.
+\]
+Its radius of convergence is $R=1$, and the sum is continuous on $(-1,1)$.
+\medskip
+\begin{block}{Why uniform convergence on $(-1,1)$ fails}
+Uniform convergence of $\sum x^n$ would require $x^n\to0$ uniformly.
+However,
+\[
+   \sup_{|x|<1}|x^n|=1\qquad(n\ge1),
+\]
+so the terms do \emph{not} converge uniformly to zero.
+\end{block}
+\smallskip
+\textbf{Nevertheless,} for every $0<r<1$, the \textbf{Weierstrass M-Test}
+gives uniform convergence on $(-r,r)$ because $|x^n|\le r^n$.
+\par\smallskip
+\textbf{Takeaway:} Local uniform convergence suffices for continuity.
+\end{frame}
+
+\begin{frame}{Differentiability of Power Series}
+
+\begin{theorem}
+Let $\sum_{k=0}^{\infty} a_k z^k$ be a power series with radius of convergence $R$.  
+Then the series defines a complex differentiable function
+\[
+f : B_R(0) \to \mathbb{C}, \quad f(z) := \sum_{k=0}^{\infty} a_k z^k.
+\]
+
+Moreover, for any $z_0 \in B_R(0)$, the derivative is given by
+\[
+f'(z_0) = \sum_{k=1}^{\infty} k a_k z_0^{k-1},
+\]
+where the series on the right has the same radius of convergence $R$.
+\end{theorem}
+
+\end{frame}
+
+\begin{frame}{Point of View from Complex Analysis}
+
+\begin{theorem}
+Let $f$ be a holomorphic function on an open set $\Omega \subset \mathbb{C}$.  
+Let $D$ be an open disc centered at $z_0$ whose closure is contained in $\Omega$.  
+
+Then $f$ admits a power series expansion at $z_0$:
+\[
+f(z) = \sum_{n=0}^{\infty} a_n (z - z_0)^n, \quad \forall z \in D,
+\]
+where the coefficients are given by
+\[
+a_n = \frac{f^{(n)}(z_0)}{n!}, \quad n \in \mathbb{N}.
+\]
+\end{theorem}
+
+\end{frame}
+
+\begin{frame}{Exercise: Convergence and Exponential Series}
+
+\begin{exercise}
+\begin{enumerate}
+    \item Find the intervals of convergence for the following power series (with $n$ starting at $0$ or $1$):
+    \[
+    \sum_{n=1}^{\infty} \frac{(x-1)^n}{2^n n}, \quad 
+    \sum_{n=1}^{\infty} \frac{x^{2n}}{3^{2n}-n}, \quad
+    \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n} x^n.
+    \]
+
+    \item Suppose $F(x) := \sum_{k=0}^{\infty} \frac{x^k}{k!}$. Show that
+    \[
+    F(x) \cdot F(y) = F(x+y).
+    \]
+\end{enumerate}
+\end{exercise}
+
+\end{frame}
+
+
+\begin{frame}{Exercise: Sum of a Power Series}
+\begin{exercise}
+For $|x|<1$, find the sum of the power series
+\[
+  \frac{x^2}{2}-\frac{x^3}{3\cdot 2}
+  +\frac{x^4}{4\cdot 3}-\frac{x^5}{5\cdot 4}+\cdots.
+\]
+\end{exercise}
+\medskip
+\small\emph{Source: M. Spivak, Calculus, 3rd ed., Chapter 24, Problem 4(iii).}
+\end{frame}
+
+\begin{frame}{Exercise: Convergence of a Series Defined by a Recurrence Relation}
+\begin{exercise}
+Let $(x_n)_{n\ge 0}$ be defined by
+\[
+  x_0=\frac13,\qquad
+  x_{n+1}=\frac{x_n^2}{1-x_n+x_n^2}\quad(n\ge0).
+\]
+Prove that the infinite series
+\[
+  \sum_{n=0}^{\infty}x_n
+\]
+converges.
+\end{exercise}
+\end{frame}
+
+\section{The Exponential Function}
+
+\begin{frame}{The Exponential Function}
+
+We define the exponential function by its power series
+\[
+\exp(z) := \sum_{n=0}^{\infty} \frac{z^n}{n!},
+\]
+which satisfies the properties
+\[
+\exp(a)\,\exp(b) = \exp(a+b), \qquad \exp(0) = 1, \qquad \exp'(x) = \exp(x).
+\]
+
+By showing that
+\[
+\exp(z) = \lim_{n \to \infty} \left(1 + \frac{z}{n}\right)^n,
+\]
+we define the Euler number
+\[
+e := \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n.
+\]
+
+Therefore, we can use the notation \( e^z = \exp(z) \) to represent the exponential function.
+
+\end{frame}
+
+\begin{frame}{Logarithm}
+
+The logarithm is the inverse of the exponential function 
+(its existence follows from the fact that the exponential function 
+is strictly increasing and continuous). It satisfies
+\[
+\ln(u \cdot v) = \ln(u) + \ln(v), 
+\qquad 
+e^{\ln(x)} = x.
+\]
+
+\textbf{Important limits:}
+
+For any $n \in \mathbb{N}$,
+\[
+\lim_{x \to \infty} \frac{e^x}{x^n} = \infty,
+\]
+
+and for any $\omega > 0$,
+\[
+\lim_{x \to \infty} \frac{\ln x}{x^\omega} = 0.
+\]
+
+\end{frame}
+
+
+\begin{frame}{Exercise: Limit Involving a Differentiable Function}
+
+\begin{exercise}
+
+Let 
+\[
+f : (-1,1) \to (0,\infty)
+\]
+be differentiable at \(x = 0\) and satisfy \(f(0) = 1\).  
+
+\medskip
+\textbf{Task:} Show that
+\[
+\lim_{x \to 0} f(x)^{1/x} = \exp\big(f'(0)\big).
+\]
+
+\medskip
+\textbf{Hint:} Use the fact that
+\[
+f(x)^{1/x} = \exp\Big(\frac{\ln f(x)}{x}\Big)
+\]
+and apply the definition of derivative at \(x = 0\).
+
+\end{exercise}
+
+\end{frame}
+
+\begin{frame}{References and What's Next}
+\large \textbf{References:}
+\vspace{0.5em}
+\begin{itemize}
+  \item Horst Hohberger, \textit{math186\_all\_lecture\_slides (2026)}
+  \item Wenxin Chen, \textit{MATH1860J RC}, 25 Fall
+  \item Leqi Tang, \textit{MATH1860J RC}, 25 Fall
+  \item Michael Spivak, \textit{Calculus}, 3rd edition, 1994
+\end{itemize}
+\vspace{1cm}
+\large \textbf{To be continued...} \\
+\vspace{0.5em}
+\begin{itemize}
+    \item Trigonometric Functions
+    \item Integration
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+    \begin{center}
+    \huge \textbf{Thanks for Listening!} \\
+    \vspace{0.5cm}
+    \large \textbf{Any questions? Please feel free to ask!} \\
+    \end{center}
+\end{frame}
+
+\end{document}

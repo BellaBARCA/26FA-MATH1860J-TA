@@ -1,6 +1,0 @@
-\beamer@sectionintoc {1}{Continuity at a Point}{3}{0}{1}
-\beamer@sectionintoc {2}{Calculus of Continuity}{8}{0}{2}
-\beamer@sectionintoc {3}{Intermediate Values, Fixed Points, Extrema}{11}{0}{3}
-\beamer@sectionintoc {4}{Inverse Functions and Images}{17}{0}{4}
-\beamer@sectionintoc {5}{Uniform Continuity and Compactness}{20}{0}{5}
-\beamer@sectionintoc {6}{Exercises}{24}{0}{6}
